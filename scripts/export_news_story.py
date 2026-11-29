@@ -1,0 +1,64 @@
+"""Rebuild the News chapter JSON from the project price and release caches.
+
+Run `python -m scripts.export_news_story /path/to/site-checkout/docs`.
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+from src.analysis.news_study import run_news_study
+from src.data.load import build_prices, download_data, load_prices
+from src.data.metadata import load_metadata
+from src.data.quality import flag_suspicious
+from src.data.sample import study_sample
+from src.features.returns import add_dollar_volume, add_price_night, add_returns
+
+
+def write_news_story(result: dict, docs: Path) -> None:
+    timing = result["timing"].rename_axis("group").reset_index().to_dict("records")
+    gap_cols = ["gap (%)", "CI low", "CI high", "stock-days", "dates", "change (pp)", "coverage (%)"]
+    gaps = result["gaps"].loc[:, gap_cols].round(2).reset_index()
+    gaps = gaps.groupby("overnight return", sort=False)
+    corporate = result["gaps"].loc["With dividends"]
+    regression = result["regressions"].loc["With dividends"]
+    spy = result["spy_gaps"].loc["With dividends"]
+    content = {
+        "timing": timing,
+        "gaps": {name: group.drop(columns="overnight return").to_dict("records") for name, group in gaps},
+    }
+    headline = {
+        "start": result["period"][0],
+        "end": result["period"][1],
+        "all_outside": round(float(result["timing"].loc["all 8-Ks", "night"]), 1),
+        "earnings_outside": round(float(result["timing"].loc["earnings (item 2.02)", "night"]), 1),
+        "earnings_absolute": round(float(regression.loc[("|r_night|", "earnings 8-K"), "coef (bp)"]), 1),
+        "earnings_signed": round(float(regression.loc[("r_night", "earnings 8-K"), "coef (bp)"]), 1),
+        "all_gap": round(float(corporate.loc["All covered", "gap (%)"]), 2),
+        "quiet_gap": round(float(corporate.loc["Quiet ±2", "gap (%)"]), 2),
+        "combined_gap": round(float(corporate.loc["Exclude both", "gap (%)"]), 2),
+        "spy_gap": round(float(spy.loc["All SPY", "gap (%)"]), 2),
+        "spy_no_macro": round(float(spy.loc["Exclude macro", "gap (%)"]), 2),
+    }
+    for path, payload in {
+        docs / "assets/data/news/exhibits.json": content, docs / "_data/news.json": headline,
+    }.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+
+
+def study_prices() -> tuple:
+    """Load flagged prices with the shared notebook transformations."""
+    download_data()
+    build_prices()
+    prices = flag_suspicious(add_dollar_volume(add_price_night(add_returns(load_prices()))))
+    study = study_sample(prices, load_metadata())
+    return prices, study
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("docs", type=Path)
+    args = parser.parse_args()
+    prices, study = study_prices()
+    write_news_story(run_news_study(study, prices), args.docs)
