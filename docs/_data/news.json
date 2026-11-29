@@ -1,0 +1,13 @@
+{
+  "start": "2003-01-01",
+  "end": "2020-04-01",
+  "all_outside": 73.9,
+  "earnings_outside": 80.2,
+  "earnings_absolute": 255.6,
+  "earnings_signed": -1.4,
+  "all_gap": 8.42,
+  "quiet_gap": 6.86,
+  "combined_gap": 11.55,
+  "spy_gap": 2.63,
+  "spy_no_macro": 3.12
+}
