@@ -5,7 +5,7 @@ import statsmodels.api as sm
 from src.analysis.crime import block_bootstrap_ci, night_indicator_regression
 from src.config import STUDY_START_YEAR
 from src.features.calendar import build_night_calendar
-from src.features.returns import cumulative_wealth
+from src.features.returns import TRADING_DAYS_PER_YEAR, cumulative_wealth
 
 # Return units: x100 for %, x10000 for bp; rounding only controls displayed precision.
 
@@ -37,20 +37,22 @@ def assign_sessions(filings: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFram
     filings = filings.copy()
     known = filings["time_known"].to_numpy()
 
-    closes = windows["market_close"].to_numpy()
-    by_time = np.searchsorted(closes, filings["accepted"].to_numpy(), side="right")
-    by_date = np.searchsorted(windows["date"].to_numpy(), filings["filing_date"].to_numpy(), side="left")
+    accepted = filings["accepted"].dt.as_unit("ns").astype("int64").to_numpy()
+    closes = windows["market_close"].dt.as_unit("ns").astype("int64").to_numpy()
+    by_time = np.searchsorted(closes, accepted, side="right")
+    by_date = windows["date"].searchsorted(filings["filing_date"], side="left")
     i = np.where(known, by_time, by_date)
 
     first_close = windows["previous_close"].iloc[0]
     first_date = first_close.tz_convert("America/New_York").tz_localize(None).normalize()
-    after_start = np.where(known, filings["accepted"] > first_close, filings["filing_date"] > first_date)
+    after_start = np.where(known, filings["accepted"] >= first_close, filings["filing_date"] > first_date)
     inside = (i < len(windows)) & after_start
     filings, i, known = filings[inside].copy(), i[inside], known[inside]
 
     filings["i"] = i
     filings["date"] = windows["date"].to_numpy()[i]
-    during_session = filings["accepted"].to_numpy() >= windows["market_open"].to_numpy()[i]
+    opens = windows["market_open"].dt.as_unit("ns").astype("int64").to_numpy()
+    during_session = accepted[inside] >= opens[i]
     filings["timing"] = "night"
     filings.loc[during_session, "timing"] = "day"
     filings.loc[~known, "timing"] = "unknown"
@@ -122,7 +124,7 @@ def build_news_panel(
     panel = stocks.merge(verified, on="ticker")
     after_first_filing = panel["date"] >= pd.to_datetime(panel["first_filing"])
     panel = panel[(panel["date"].dt.year >= start_year) & after_first_filing]
-    panel = panel.merge(windows[["date", "i"]], on="date", how="left")
+    panel = panel.merge(windows[["date", "i"]], on="date", how="inner", validate="many_to_one")
 
     eight_k = assigned[assigned["form"] == "8-K"]
     is_night = eight_k["timing"] == "night"
@@ -133,21 +135,17 @@ def build_news_panel(
         "news_night": is_night,
         "news_day": is_day,
         "earnings_night": is_night & eight_k["earnings"],
+        "earnings_day": is_day & eight_k["earnings"],
         "unknown": eight_k["timing"] == "unknown",
     })
     flags = flags.groupby(["cik", "i"]).any().reset_index()
     panel = panel.merge(flags, on=["cik", "i"], how="left")
-    flag_cols = ["news_night", "news_day", "earnings_night", "unknown"]
+    flag_cols = ["news_night", "news_day", "earnings_night", "earnings_day", "unknown"]
     panel[flag_cols] = panel[flag_cols].eq(True)
-
-    filing_sessions = assigned[["cik", "i"]].drop_duplicates()
-    shifts = range(-quiet_window, quiet_window + 1)
-    near = pd.concat([filing_sessions.assign(i=filing_sessions["i"] + k) for k in shifts]).drop_duplicates()
-    near["near_filing"] = True
-    panel = panel.merge(near, on=["cik", "i"], how="left")
-    panel["quiet"] = panel["near_filing"].isna()
+    panel["filing_distance"] = filing_session_distance(panel, assigned)
+    panel["quiet"] = panel["filing_distance"].gt(quiet_window)
     panel["timed"] = panel["date"].dt.year >= TIMED_START_YEAR
-    return panel.drop(columns=["near_filing", "first_filing"])
+    return panel.drop(columns="first_filing")
 
 
 def daily_mean(df: pd.DataFrame) -> pd.DataFrame:
@@ -260,13 +258,13 @@ def timing_validation(panel: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame.from_dict(rows, orient="index").round(1)
 
 
-def news_regression(panel: pd.DataFrame) -> pd.DataFrame:
-    """Effect of an 8-K on the overnight return and its absolute value, in bp, with date fixed effects (from 2003).
+def news_regression(panel: pd.DataFrame, night_col: str = "r_night") -> pd.DataFrame:
+    """Overnight 8-K associations with signed and absolute returns, in bp, from 2003.
 
     The fixed effects are removed by subtracting the mean of each date; errors are clustered by date and stock.
     """
-    days = panel[panel["timed"]].dropna(subset=["r_night"])
-    r = 10000 * days["r_night"].astype(float)
+    days = panel[panel["timed"] & ~panel["unknown"]].dropna(subset=[night_col])
+    r = 10000 * days[night_col].astype(float)
     earnings = days["earnings_night"]
     other = days["news_night"] & ~earnings
     clusters = np.column_stack([pd.factorize(days["date"])[0], pd.factorize(days["ticker"])[0]])
@@ -308,3 +306,149 @@ def gap_by_issuer_group(stocks: pd.DataFrame, identity: pd.DataFrame) -> pd.Data
         rows[name] = {"tickers": group["ticker"].nunique(), "stock-days": len(group)}
         rows[name].update({k: v for k, v in test.items() if k != "dates"})
     return pd.DataFrame.from_dict(rows, orient="index").round(3)
+
+
+def filing_session_distance(panel: pd.DataFrame, assigned: pd.DataFrame) -> np.ndarray:
+    """Distance to the nearest observed filing, including amendments and untimed filings."""
+    distances = np.full(len(panel), np.inf, dtype="float32")
+    sessions = {
+        cik: np.unique(group["i"]) for cik, group in assigned.groupby("cik", sort=False)
+    }
+    offsets = panel["i"].to_numpy()
+    for cik, rows in panel.groupby("cik", sort=False).indices.items():
+        events = sessions.get(cik)
+        if events is None:
+            continue
+        dates = offsets[rows]
+        right = np.searchsorted(events, dates)
+        before = events[np.maximum(right - 1, 0)]
+        after = events[np.minimum(right, len(events) - 1)]
+        distances[rows] = np.minimum(abs(dates - before), abs(dates - after))
+    return distances
+
+
+def corporate_news_flags(
+    keys: pd.DataFrame, identity: pd.DataFrame, assigned: pd.DataFrame, windows: pd.DataFrame,
+) -> pd.DataFrame:
+    """Retrospective ticker-session flags, preserving all keys and missing coverage.
+
+    The acceptance-time flags apply from 2003 when the issuer-session has no
+    untimed original filing. Before then, use observed_filing or quiet_2.
+    """
+    keys = keys[["ticker", "date"]].drop_duplicates()
+    marked = build_news_panel(keys, identity, assigned, windows)
+    timed = marked["timed"] & ~marked["unknown"]
+    flags = marked[["ticker", "date"]].assign(
+        observed_filing=marked["filing_distance"].eq(0).astype("boolean"),
+        quiet_2=marked["quiet"].astype("boolean"),
+        news_night=marked["news_night"].astype("boolean").where(timed),
+        news_day=marked["news_day"].astype("boolean").where(timed),
+        earnings=(marked["earnings_night"] | marked["earnings_day"]).astype("boolean").where(timed),
+    )
+    return keys.merge(flags, on=["ticker", "date"], how="left", validate="one_to_one")
+
+
+def session_gap_table(
+    daily: dict[str, pd.DataFrame], sessions: pd.Series, baseline: str = "All covered",
+    n: int = 1000, seed: int = 0,
+) -> pd.DataFrame:
+    """Paired moving-block inference on consecutive NYSE sessions.
+
+    Dates excluded by a filter stay on the sampling grid and contribute no
+    observation to that portfolio's conditional mean. Both portfolios use the
+    same block draws for differences. Columns prefixed abs are optional.
+    """
+    days = pd.DatetimeIndex(sessions).sort_values().unique()
+    if len(days) < 21:
+        raise ValueError("At least 21 calendar sessions are required")
+    values = []
+    rows = []
+    annualise = 100 * TRADING_DAYS_PER_YEAR
+    base_n = daily[baseline].loc[daily[baseline]["date"].isin(days), "n"].sum()
+    for name, book in daily.items():
+        aligned = book.set_index("date").reindex(days)
+        gap = (aligned["r_night"] - aligned["r_day"]).to_numpy()
+        metrics = ["r_night", "r_day", "abs_night", "abs_day"]
+        estimates = aligned.reindex(columns=metrics).to_numpy(dtype=float).T
+        values.append(np.vstack([annualise * gap, 1e4 * estimates]))
+        row = {
+            "sample": name, "stock-days": int(aligned["n"].sum()),
+            "dates": int(np.isfinite(gap).sum()),
+            "coverage (%)": 100 * aligned["n"].sum() / base_n,
+            "night (bp)": 1e4 * aligned["r_night"].mean(),
+            "day (bp)": 1e4 * aligned["r_day"].mean(),
+            "gap (%)": annualise * np.nanmean(gap) if np.isfinite(gap).any() else np.nan,
+        }
+        for col in ("abs_night", "abs_day"):
+            if col in aligned:
+                row[f"{col} (bp)"] = 1e4 * aligned[col].mean()
+        rows.append(row)
+    values = np.array(values)
+    rng = np.random.default_rng(seed)
+    boot = np.empty((n, len(rows), values.shape[1]))
+    for draw in range(n):
+        starts = rng.integers(0, len(days) - 20, size=int(np.ceil(len(days) / 21)))
+        sample = values[:, :, (starts[:, None] + np.arange(21)).ravel()[:len(days)]]
+        counts = np.isfinite(sample).sum(axis=2)
+        boot[draw] = np.divide(
+            np.nansum(sample, axis=2), counts,
+            out=np.full(counts.shape, np.nan), where=counts > 0,
+        )
+    base = list(daily).index(baseline)
+    for i, row in enumerate(rows):
+        row["change (pp)"] = row["gap (%)"] - rows[base]["gap (%)"]
+        intervals = {"CI": boot[:, i, 0], "change CI": boot[:, i, 0] - boot[:, base, 0]}
+        if "abs_night (bp)" in row:
+            for j, label in enumerate(("night", "day", "abs_night", "abs_day"), 1):
+                intervals[f"{label} CI"] = boot[:, i, j]
+        for label, draws in intervals.items():
+            known = draws[np.isfinite(draws)]
+            lo, hi = np.percentile(known, [2.5, 97.5]) if len(known) else (np.nan, np.nan)
+            row[f"{label} low"], row[f"{label} high"] = lo, hi
+    return pd.DataFrame(rows).set_index("sample")
+
+
+def corporate_gap_books(panel: pd.DataFrame, macro_dates=(), night_col: str = "r_night") -> dict:
+    """Equal-weight portfolios with common paired dividend-inclusive and price observations."""
+    cols = ["date", "r_night", "r_night_price", "r_day"]
+    valid = np.isfinite(panel[cols[1:]]).all(axis=1)
+    distance = panel["filing_distance"]
+    no_macro = ~panel["date"].isin(macro_dates)
+    masks = {
+        "All covered": valid,
+        **{f"Quiet ±{k}": valid & distance.gt(k) for k in (1, 2, 5)},
+        "Exclude macro": valid & no_macro,
+        "Exclude both": valid & no_macro & distance.gt(2),
+    }
+    return {
+        name: daily_mean(panel.loc[mask, ["date", night_col, "r_day"]].rename(columns={night_col: "r_night"}))
+        for name, mask in masks.items()
+    }
+
+
+def corporate_event_books(panel: pd.DataFrame, night_col: str = "r_night") -> tuple[dict[str, pd.DataFrame], pd.Series]:
+    """Exhaustive filing categories where timing is known, with earnings taking precedence.
+
+    A same-session amendment alone is in residual. Quiet uses the primary ±2
+    session window. Contributions use stock-day sums, gaps use daily portfolios.
+    """
+    eligible = panel["timed"] & ~panel["unknown"]
+    eligible &= np.isfinite(panel[["r_night", "r_night_price", "r_day"]]).all(axis=1)
+    earnings = panel["earnings_night"] | panel["earnings_day"]
+    other = (panel["news_night"] | panel["news_day"]) & ~earnings
+    quiet = panel["filing_distance"].gt(QUIET_WINDOW)
+    masks = {
+        "All covered": eligible, "Earnings 8-K": eligible & earnings,
+        "Other 8-K": eligible & other, "Quiet ±2": eligible & quiet,
+        "Nearby or amendment": eligible & ~(earnings | other | quiet),
+    }
+    books, contributions = {}, {}
+    total = panel.loc[eligible, night_col].astype(float).sum()
+    for name, mask in masks.items():
+        sub = panel.loc[mask, ["date", night_col, "r_day"]].rename(columns={night_col: "r_night"})
+        book = daily_mean(sub)
+        magnitude = sub.set_index("date").abs().groupby(level=0).mean()
+        book[["abs_night", "abs_day"]] = magnitude.reindex(book["date"]).to_numpy()
+        books[name] = book
+        contributions[name] = 100 * sub["r_night"].astype(float).sum() / total if total else np.nan
+    return books, pd.Series(contributions, name="Share of summed night returns (%)")

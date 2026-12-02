@@ -61,3 +61,19 @@ def plot_macro_paths(paths: dict[str, pd.DataFrame]) -> plt.Figure:
     handles, labels = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.04), fontsize=10)
     return fig
+
+
+def plot_news_exclusions(gaps: pd.DataFrame) -> plt.Figure:
+    """Annualized gaps and their 21-session block-bootstrap intervals."""
+    fig, ax = plt.subplots(figsize=(8.2, 4.5), layout="constrained")
+    baseline = gaps.loc["With dividends"]
+    y = list(range(len(baseline)))[::-1]
+    for offset, label, color in [(0.12, "With dividends", NIGHT), (-0.12, "Price only", DAY)]:
+        data = gaps.loc[label]
+        ax.hlines([i + offset for i in y], data["CI low"], data["CI high"], color=color)
+        ax.plot(data["gap (%)"], [i + offset for i in y], "o", color=color, label=label)
+    ax.axvline(0, color=BUY_HOLD, ls="--", lw=1)
+    ax.set(yticks=y, yticklabels=baseline.index,
+           xlabel="Annualized overnight − intraday gap (%) · 95% interval")
+    ax.legend()
+    return fig

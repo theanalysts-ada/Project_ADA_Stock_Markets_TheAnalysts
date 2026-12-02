@@ -95,3 +95,15 @@ def bls_release_dates(start: str, end: str, out_dir: Path = MACRO_DIR) -> pd.Dat
     release = table["date"].dt.strftime("%Y-%m-%d") + " 08:30"
     table["release"] = pd.to_datetime(release).dt.tz_localize("America/New_York")
     return table
+
+
+def news_release_calendar(start: str, end: str, out_dir: Path = MACRO_DIR) -> pd.DataFrame:
+    """Part IV publication calendar. Eastern agency times are converted by the NYSE mapper."""
+    cached = pd.read_csv(out_dir / "p3_releases.csv", parse_dates=["released_et"])
+    cached["date"] = cached["released_et"].dt.normalize()
+    cached["release"] = cached["released_et"].dt.tz_localize("America/New_York")
+    events = pd.concat([
+        bls_release_dates(start, end, out_dir).assign(scheduled=True),
+        cached[["event", "date", "release", "scheduled"]],
+    ], ignore_index=True)
+    return events.loc[events["date"].between(start, end)].drop_duplicates(["event", "release"])

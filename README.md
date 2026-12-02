@@ -8,19 +8,19 @@ Buy an S&P 500 fund at every close and sell it at the next open: from 1998 to 20
 
 1. **Crime:** do overnight returns beat intraday returns, even after cleaning and testing?
 2. **Risk:** do longer closures earn more overnight?
-3. **News:** do 8-Ks arrive after the close, and do nights without news still earn more?
+3. **News:** do corporate disclosures cluster outside trading hours, and how much of the return gap persists away from observed releases?
 4. **Crowd:** does an attention spike bring an overnight gain, then an intraday loss?
 5. **Proof:** does a stock mistaken for a famous one gain more overnight after that company's attention spikes than after placebo spikes?
 
 ## Proposed additional datasets
 
-### SEC EDGAR 8-K filings (Part IV)
+### Corporate disclosures (Part IV)
 
-Listed US firms must file an **8-K** within four business days of any important event. `scripts/collect_news.py` links stocks to their SEC identifier (CIK), also by name for firms renamed or delisted since 2020: **4,197 stocks** (75.9 % of rows) are matched. Filing times exist from 2003, and the **557,104** 8-Ks since then are placed in a night or a session. Foreign firms file 6-Ks and are excluded.
+[SEC Form 8-K](https://www.sec.gov/files/form8-k.pdf) is a current report that public companies use to disclose material events, including earnings. `scripts/collect_news.py` verifies ticker-to-issuer matches and retrieves filings from SEC EDGAR. Acceptance timestamps support night-versus-day comparisons from 2003. Filing dates support a longer quiet-day check.
 
 ### Macroeconomic calendar (Part IV)
 
-On SPY, firm news averages out, so we add the **jobs report** and the **CPI** (8:30, during the night; FRED API) and **FOMC** statements (14:00, during the session; Federal Reserve website): **267, 267 and 177** releases over 1998–2020.
+We use SPY to compare returns around the jobs report, CPI, PPI, retail sales, GDP, and FOMC decisions. The expanded comparison covers 2003 through April 2020. The [release calendar notes](external/macro/README.md) document publication dates, source times, coverage, and cache regeneration.
 
 ### NYSE trading calendar (Part III)
 
@@ -46,7 +46,11 @@ We test two predictions: a return **per hour** (a weekend earning 3.7 times a we
 
 ### News (Part IV)
 
-Press releases often come before the 8-K, so we test whether the gap survives on **quiet stock-days**, with no filing within two sessions. A stock-level regression with **date fixed effects** measures an 8-K's effect on the overnight return and its size; macro release days use **HAC standard errors**.
+We compare equal-weight overnight and intraday returns for verified issuers in the shared domestic sample. The primary quiet window excludes stock-days within two NYSE sessions of an observed filing. Gap intervals and paired changes use a 21-session block bootstrap. Price-only returns check the role of dividends. Date fixed effects with date and ticker clustering compare returns around overnight filings, and SPY macro regressions use HAC errors.
+
+In 2003–2020, 73.9% of observed Form 8-K filings arrived outside trading hours. An overnight earnings filing was associated with a 256 bp larger absolute move, with an imprecise signed-return estimate. The main covered-stock gap fell from 8.42% to 6.86% annualized after the corporate exclusion. The quiet gap's 95% interval includes zero, and its point estimate depends on the quality screen. Excluding tracked macro sessions left SPY's gap estimate broadly similar.
+
+The [integration guide](NEWS_INTEGRATION.md) shows how to join nullable corporate filing flags to attention spikes and confused-ticker events.
 
 ### Crowd (Part V)
 
@@ -85,5 +89,4 @@ Each member carries out the P3 next steps of their part (see the notebook):
 
 ## Questions for TAs
 
-1. Foreign firms earn 20.9 % a year against 3.5 % for US firms (Part IV), but their US night overlaps their home session. Should we drop them everywhere?
-2. Given these limitations, some suspects may stay unresolved. Should we seek other suspects, or deepen our analyses?
+1. Given these limitations, some suspects may stay unresolved. Should we seek other suspects, or deepen our analyses?
