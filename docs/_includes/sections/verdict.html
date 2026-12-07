@@ -1,0 +1,31 @@
+{% comment %} 8 · The verdict (09:30). The cost result and the ruling come with the verdict chapter. {% endcomment %}
+<section class="chapter verdict" id="verdict" data-clock="09:30" aria-labelledby="verdict-title">
+  <p class="clock">09:30 · The market opens · The verdict</p>
+  <h2 id="verdict-title">The verdict</h2>
+  <p class="exhibit-label">Evidence board · Who did it?</p>
+  <p class="prose">All the evidence, pinned on one board. A red thread ties a piece of evidence to the suspect it points to, and each stamp shows where the interrogation ended. For now, the threads only show the leads found at the crime scene; the interrogations will add the rest. Click a card to go back to it.</p>
+  <div class="board board--verdict" id="verdict-board" data-threads='{{ site.data.verdicts.threads | jsonify }}'>
+    <svg class="threads" aria-hidden="true"></svg>
+    <a class="pinned" data-card="exhibit-a" href="#chart-spy"><span class="paper-label">Exhibit A</span>SPY: the night earns, the day loses</a>
+    <a class="pinned" data-card="exhibit-b" href="#chart-gaps"><span class="paper-label">Exhibit B</span>The same crime, everywhere</a>
+    <a class="pinned" data-card="exhibit-c" href="#chart-covid"><span class="paper-label">Exhibit C</span>The crash happened at night</a>
+    <a class="pinned" data-card="exhibit-d" href="#chart-intervals"><span class="paper-label">Exhibit D</span>Not chance, partly dividends</a>
+    <a class="pinned" data-card="report" href="#scene"><span class="paper-label">Police report</span>The most traded stocks carry the gap</a>
+    <a class="pinned" data-card="exhibit-h" href="#chart-rolling"><span class="paper-label">Exhibit H</span>Twenty-two years of nights</a>
+    {% for s in site.data.verdicts.suspects %}
+    <a class="pinned pinned--suspect" data-card="{{ s.id }}" href="#{{ s.id }}"><span class="paper-label">Suspect</span><span class="name">{{ s.name }}</span>{% include stamp.html state=s.state text=s.stamp %}</a>
+    {% endfor %}
+    <a class="pinned pinned--cold" data-card="cold-case" href="#suspects"><span class="paper-label">Cold case</span>The ETF riddle{% include stamp.html state="open" text="Open" %}</a>
+  </div>
+  <div class="paper-box">
+    <p class="callback" id="verdict-callback"
+       data-none="Did the night really pay? Here is what it leaves after trading costs."
+       data-night="You bet on the night. Here is what it would have left you after costs."
+       data-day="You bet on the day. The night would have paid. But after costs?">Did the night really pay? Here is what it leaves after trading costs.</p>
+    <label for="cost">Trading cost per round trip: <span id="cost-label">2 bp</span></label>
+    <input id="cost" type="range" min="0" max="20" step="1" value="2" aria-describedby="cost-help">
+    <p id="cost-help" class="small">One basis point (bp) is 0.01% of the amount traded. A night-only investor buys at every close and sells at every open.</p>
+    <p>Your night dollar after costs: <strong>[computed in the verdict]</strong></p>
+    <p class="small">[Then the selective strategy (machine learning) and the final ruling.]</p>
+  </div>
+</section>

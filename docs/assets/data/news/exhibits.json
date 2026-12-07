@@ -1,0 +1,151 @@
+{
+  "timing": [
+    {
+      "group": "all 8-Ks",
+      "night": 73.9,
+      "day": 26.1,
+      "unknown": 0.0,
+      "n": 540512
+    },
+    {
+      "group": "earnings (item 2.02)",
+      "night": 80.2,
+      "day": 19.8,
+      "unknown": 0.0,
+      "n": 164874
+    },
+    {
+      "group": "other 8-Ks",
+      "night": 71.2,
+      "day": 28.8,
+      "unknown": 0.0,
+      "n": 375638
+    }
+  ],
+  "gaps": {
+    "With dividends": [
+      {
+        "sample": "All covered",
+        "gap (%)": 8.420000076293945,
+        "CI low": 1.03,
+        "CI high": 16.64,
+        "stock-days": 9053042,
+        "dates": 4342,
+        "change (pp)": 0.0,
+        "coverage (%)": 100.0
+      },
+      {
+        "sample": "Quiet ±1",
+        "gap (%)": 7.199999809265137,
+        "CI low": 0.1,
+        "CI high": 15.24,
+        "stock-days": 7864692,
+        "dates": 4342,
+        "change (pp)": -1.2200000286102295,
+        "coverage (%)": 86.87
+      },
+      {
+        "sample": "Quiet ±2",
+        "gap (%)": 6.860000133514404,
+        "CI low": -0.01,
+        "CI high": 14.94,
+        "stock-days": 7186643,
+        "dates": 4342,
+        "change (pp)": -1.5499999523162842,
+        "coverage (%)": 79.38
+      },
+      {
+        "sample": "Quiet ±5",
+        "gap (%)": 6.449999809265137,
+        "CI low": -0.31,
+        "CI high": 14.56,
+        "stock-days": 5538217,
+        "dates": 4342,
+        "change (pp)": -1.9600000381469727,
+        "coverage (%)": 61.18
+      },
+      {
+        "sample": "Exclude macro",
+        "gap (%)": 13.279999732971191,
+        "CI low": 3.92,
+        "CI high": 23.43,
+        "stock-days": 6819641,
+        "dates": 3269,
+        "change (pp)": 4.860000133514404,
+        "coverage (%)": 75.33
+      },
+      {
+        "sample": "Exclude both",
+        "gap (%)": 11.550000190734863,
+        "CI low": 2.63,
+        "CI high": 21.52,
+        "stock-days": 5418962,
+        "dates": 3269,
+        "change (pp)": 3.130000114440918,
+        "coverage (%)": 59.86
+      }
+    ],
+    "Price only": [
+      {
+        "sample": "All covered",
+        "gap (%)": 5.920000076293945,
+        "CI low": -1.47,
+        "CI high": 14.15,
+        "stock-days": 9053042,
+        "dates": 4342,
+        "change (pp)": 0.0,
+        "coverage (%)": 100.0
+      },
+      {
+        "sample": "Quiet ±1",
+        "gap (%)": 4.639999866485596,
+        "CI low": -2.42,
+        "CI high": 12.72,
+        "stock-days": 7864692,
+        "dates": 4342,
+        "change (pp)": -1.2799999713897705,
+        "coverage (%)": 86.87
+      },
+      {
+        "sample": "Quiet ±2",
+        "gap (%)": 4.289999961853027,
+        "CI low": -2.59,
+        "CI high": 12.35,
+        "stock-days": 7186643,
+        "dates": 4342,
+        "change (pp)": -1.6299999952316284,
+        "coverage (%)": 79.38
+      },
+      {
+        "sample": "Quiet ±5",
+        "gap (%)": 3.880000114440918,
+        "CI low": -2.85,
+        "CI high": 12.0,
+        "stock-days": 5538217,
+        "dates": 4342,
+        "change (pp)": -2.0399999618530273,
+        "coverage (%)": 61.18
+      },
+      {
+        "sample": "Exclude macro",
+        "gap (%)": 10.930000305175781,
+        "CI low": 1.52,
+        "CI high": 21.02,
+        "stock-days": 6819641,
+        "dates": 3269,
+        "change (pp)": 5.010000228881836,
+        "coverage (%)": 75.33
+      },
+      {
+        "sample": "Exclude both",
+        "gap (%)": 9.140000343322754,
+        "CI low": 0.16,
+        "CI high": 19.06,
+        "stock-days": 5418962,
+        "dates": 3269,
+        "change (pp)": 3.2200000286102295,
+        "coverage (%)": 59.86
+      }
+    ]
+  }
+}
