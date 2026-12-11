@@ -16,9 +16,7 @@ from src.data.sample import sample_steps
 from src.features.returns import add_dollar_volume, add_price_night, add_returns
 from src.features.volume import abnormal_volume
 
-# Same screens as Part V: the shared sample of Part I (as a flag), and no stale opens
 FLAGS = ["out_of_sample", "open_equals_prev_close", "open_equals_close"]
-
 
 def crowd_studies(prices, meta):
     """The event studies of Part V, with the same steps as the notebook.
@@ -36,19 +34,25 @@ def crowd_studies(prices, meta):
     prices = add_news_flags(prices)
 
     studies = {
-        "All spikes": event_study(prices, drop_flags=FLAGS),
-        "Market-adjusted": event_study(prices, drop_flags=FLAGS, night_col="r_night_mkt", day_col="r_day_mkt"),
-        "With an 8-K": event_study(prices, drop_flags=FLAGS, event_col="spike_news"),
-        "Quiet (no 8-K)": event_study(prices, drop_flags=FLAGS, event_col="spike_quiet"),
-        "Without dividends": event_study(prices, drop_flags=FLAGS, night_col="r_night_price"),
+        "all spikes": event_study(prices, drop_flags=FLAGS),
+        "market-adjusted": event_study(prices, drop_flags=FLAGS, night_col="r_night_mkt", day_col="r_day_mkt"),
+        "with an 8-K": event_study(prices, drop_flags=FLAGS, event_col="spike_news"),
+        "quiet (no 8-K)": event_study(prices, drop_flags=FLAGS, event_col="spike_quiet"),
+        "without dividends": event_study(prices, drop_flags=FLAGS, night_col="r_night_price"),
     }
     for t in [2, 5]:
-        studies[f"Threshold {t}"] = event_study(abnormal_volume(prices, threshold=t), drop_flags=FLAGS)
+        studies[f"threshold {t}"] = event_study(abnormal_volume(prices, threshold=t), drop_flags=FLAGS)
     return studies
 
-
 def curve(res):
-    """Mean night and day returns (%) and their clustered 95 % CI, from day -5 to day +5."""
+    """Mean night and day returns (%) and their 95 % CI, from day -5 to day +5.
+
+    Args:
+        res: Output of event_study.
+
+    Returns:
+        A dictionary with the days, the means and CIs of the night and the day, and the number of events.
+    """
     night = res[res["return"] == "r_night"].sort_values("day")
     day = res[res["return"] == "r_day"].sort_values("day")
     return {
@@ -62,13 +66,23 @@ def curve(res):
 
 
 def write_crowd_story(studies, end, docs):
-    """Write the chart data (assets/data/crowd/exhibits.json) and the numbers of the text (_data/crowd.json)."""
+    """Write the chart data (assets/data/crowd/exhibits.json) and the numbers of the text (_data/crowd.json).
+
+    Args:
+        studies: Output of crowd_studies.
+        end: Last date of the data.
+        docs: The docs/ folder of the site.
+    """
     table = hangover_table(studies)
 
-    # Exhibit J: day +1 compared with the usual level, for each kind of spike
-    groups = ["Threshold 2", "All spikes", "Threshold 5", "With an 8-K", "Quiet (no 8-K)"]
+    # 1. Chart of the event study: one curve per group of spikes (for the menu)
+    curves = {}
+    for name in ["all spikes", "market-adjusted", "with an 8-K", "quiet (no 8-K)"]:
+        curves[name] = curve(studies[name])
+
+    # 2. Chart of day +1: extra return compared with the usual level, for each group
     excess = []
-    for name in groups:
+    for name in ["threshold 2", "all spikes", "threshold 5", "with an 8-K", "quiet (no 8-K)"]:
         row = table.loc[name]
         excess.append({
             "group": name,
@@ -79,35 +93,36 @@ def write_crowd_story(studies, end, docs):
             "events": int(row["events"]),
         })
 
-    content = {
-        "curves": {name: curve(studies[name]) for name in ["All spikes", "Market-adjusted", "With an 8-K", "Quiet (no 8-K)"]},
-        "excess": excess,
-    }
+    content = {"curves": curves, "excess": excess}
 
+    # 3. Numbers quoted in the text, rounded to 2 decimals
     def two(x):
-        return round(float(x), 2)
+        return f"{float(x):.2f}"
 
     headline = {
         "start": STUDY_START_YEAR,
         "end": int(end.year),
-        "events": f"{int(table.loc['All spikes', 'events']):,}",
-        "night_before": two(table.loc["All spikes", "night before"]),
-        "night_plus1": two(table.loc["All spikes", "night +1"]),
-        "night_excess": two(table.loc["All spikes", "night +1 excess"]),
-        "market_excess": two(table.loc["Market-adjusted", "night +1 excess"]),
-        "news_excess": two(table.loc["With an 8-K", "night +1 excess"]),
-        "quiet_excess": two(table.loc["Quiet (no 8-K)", "night +1 excess"]),
-        "quiet_day_loss": two(-table.loc["Quiet (no 8-K)", "day +1 excess"]),
-        "t2_excess": two(table.loc["Threshold 2", "night +1 excess"]),
-        "t5_excess": two(table.loc["Threshold 5", "night +1 excess"]),
-        "nodiv_excess": two(table.loc["Without dividends", "night +1 excess"]),
+        "events": f"{int(table.loc['all spikes', 'events']):,}",
+        "night_before": two(table.loc["all spikes", "night before"]),
+        "night_plus1": two(table.loc["all spikes", "night +1"]),
+        "night_excess": two(table.loc["all spikes", "night +1 excess"]),
+        "market_excess": two(table.loc["market-adjusted", "night +1 excess"]),
+        "news_excess": two(table.loc["with an 8-K", "night +1 excess"]),
+        "quiet_excess": two(table.loc["quiet (no 8-K)", "night +1 excess"]),
+        "quiet_day_loss": two(-table.loc["quiet (no 8-K)", "day +1 excess"]),
+        "t2_excess": two(table.loc["threshold 2", "night +1 excess"]),
+        "t5_excess": two(table.loc["threshold 5", "night +1 excess"]),
+        "nodiv_excess": two(table.loc["without dividends", "night +1 excess"]),
     }
 
+    # 4. Write the two files (same as export_news_story.py)
     for path, payload in {
-        docs / "assets/data/crowd/exhibits.json": content, docs / "_data/crowd.json": headline,
+        docs / "assets/data/crowd/exhibits.json": content,
+        docs / "_data/crowd.json": headline,
     }.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+
 
 
 if __name__ == "__main__":
