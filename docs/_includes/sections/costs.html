@@ -1,0 +1,19 @@
+{% comment %}
+The price tag (08:30), notebook Part VII.3d. Owner: Rania.
+Numbers come from docs/_data/costs.json, written by scripts/export_costs_story.py.
+{% endcomment %}
+{% assign costs = site.data.costs %}
+<section class="chapter" id="costs" data-clock="08:30" aria-labelledby="costs-title">
+  <p class="clock">08:30 · The price tag</p>
+  <h2 id="costs-title">Can anyone collect the loot?</h2>
+  <p class="prose">If the night pays so much, why has nobody emptied it? A night-only investor buys at every close and sells at every open. Each round trip pays a hidden price: the gap between what a stock costs to buy and what it brings when sold, called the bid–ask spread. Our data has no buying or selling prices, so we estimate each stock's spread from its daily highs and lows.</p>
+  <p class="prose">Choosing the nights helps before costs: the quiet spikes of the crowd chapter earn {{ costs.quiet_gross }} basis points per night (one basis point is 0.01%). But these are small stocks, and they cost about {{ costs.quiet_spread }} basis points to trade, against {{ costs.all_spread }} for the median stock and {{ costs.large_spread }} for large ones.</p>
+  {% include exhibit.html id="chart-costs" label="Exhibit K · 08:30 · The price tag"
+     title="Once each stock pays its own spread, every strategy loses"
+     aria="Mean night return of four strategies before costs and after each stock's estimated bid-ask spread, in basis points, with 95 percent intervals."
+     height=320 caption="Mean return per night, 2006–2020, equal-weighted, in basis points. After costs, each stock pays the mean of its estimated spreads over the last 21 sessions. Intervals use blocks of 21 trading sessions." %}
+  <p class="prose">Once each stock pays its own spread, every strategy loses money, from {{ costs.worst_net }} to {{ costs.best_net }} basis points per night. The night gain is real, but it sits where trading costs as much as it earns. That is why nobody has stopped the crime.</p>
+  {% include stamp.html state="verdict" text="Too costly to rob" %}
+  {% include forensics-box.html text="We estimate each stock's bid-ask spread with the method of Corwin and Schultz (2012): the high of a day is often a buy at the ask and the low a sell at the bid, and over two days the price moves grow while the spread does not. Daily estimates are averaged over the last 21 sessions, so they are known at the close. The estimate is noisy and tends to overstate the smallest spreads, so the costs of large stocks are on the high side." section="Part VII" %}
+  <script src="{{ '/assets/js/costs.js' | relative_url }}" defer></script>
+</section>
