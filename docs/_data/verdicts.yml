@@ -5,8 +5,8 @@
 suspects:
   - id: risk
     name: Risk
-    state: pending
-    stamp: Under interrogation
+    state: verdict
+    stamp: No clear weekend bonus
   - id: news
     name: News
     state: pending

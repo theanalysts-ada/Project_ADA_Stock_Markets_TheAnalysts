@@ -1,14 +1,41 @@
-{% comment %}
-Interrogation chapter, notebook Part III. Owner: Omar.
-Replace the bracketed placeholders and keep the rhythm: motive, exhibit, alibi check, stamp,
-forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
-{% endcomment %}
+{% assign risk = site.data.risk %}
+{% assign ruling = site.data.verdicts.suspects | where: "id", "risk" | first %}
 <section class="chapter" id="risk" data-clock="00:30" aria-labelledby="risk-title">
   <p class="clock">00:30 · Interrogation n°1 · Risk</p>
   <h2 id="risk-title">Do longer nights pay more?</h2>
-  <p class="prose"><span class="tag">Motive ·</span> [One-sentence hypothesis, risk chapter.]</p>
-  {% include placeholder.html text="[Exhibit E · key interactive chart, risk chapter]" %}
-  <p class="prose"><span class="tag">Alibi check ·</span> [To be written by the chapter owner.]</p>
-  {% include stamp.html text="[Verdict stamp]" %}
-  {% include placeholder.html text="[Forensics lab: method in a few sentences and a link to the notebook, Part III]" height=80 %}
+  <p class="prose"><span class="tag">Motive ·</span> If the night pays you for taking a risk while the market is closed, a whole weekend should pay you more.</p>
+
+  <p class="prose">It’s 4 p.m. on a Thursday in New York. You bet your dollar on the night. You buy at the close and sell at Friday’s open, 17½ hours later. Place the same bet on Friday and you wait 65½ hours for Monday’s open. If you get paid by the hour, Friday’s bet should earn almost four times as much.</p>
+  <p class="prose">We split your dollar equally across stocks. An ordinary weeknight earns {{ risk.weekday }} basis points on average. The weekend earns {{ risk.weekend }}. One basis point (bp) is 0.01%.</p>
+
+  <div class="btn-row" role="group" aria-label="Portfolio for the weekend comparison">
+    <label for="risk-portfolio">Portfolio</label>
+    <select id="risk-portfolio" class="btn">
+      {% for name in risk.portfolios %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% include exhibit.html id="chart-risk-length" label="Exhibit E1 · 00:30 · The Friday bet"
+     title="Two extra days bring no clear bonus"
+     aria="Mean overnight returns and 95 percent intervals by market closure, from weekday nights to long weekends."
+     height=330 caption="Average hours from close to open and mean return per closure. The lines show 95% intervals. Move over a dot to see how many nights went into it." %}
+  <p class="prose" id="risk-gap" aria-live="polite"></p>
+
+  <p class="prose"><span class="tag">Alibi check ·</span> Maybe waiting until Monday is no riskier than waiting until Friday. What happened to your dollar on the worst weekends?</p>
+  <p class="prose">With the same amount in each stock, we line up the weekends from worst to best and take the bottom 5%. We do the same for weeknights. The average loss goes from {{ risk.loss.Weekday }} basis points on bad weeknights to {{ risk.loss.Weekend }} on bad weekends. Switch to “All observations” and see what you earned for taking that chance.</p>
+
+  <div class="btn-row" role="group" aria-label="Returns shown for equal-weighted stocks" id="risk-measure">
+    <button type="button" class="btn btn--night" data-measure="worst" aria-pressed="true">Worst 5%</button>
+    <button type="button" class="btn btn--night" data-measure="mean" aria-pressed="false">All observations</button>
+  </div>
+  {% include exhibit.html id="chart-risk-losses" label="Exhibit E2 · 00:30 · The bad nights"
+     title="The weekend costs more when things go wrong"
+     aria="Mean returns for equal-weighted stocks during the day, overnight, on weekday nights and on weekends."
+     height=310 caption="Equal-weighted stocks. We compare day and night on the same dates, then split out ordinary weeknights and weekends. Each group has its own worst 5%." %}
+
+  <p class="prose">Remember the COVID crash? SPY took its losses at night. Go back to “Worst 5%” and look at the first two rows. Across the whole sample, the worst nights lost {{ risk.loss.Overnight }} basis points on average. The worst trading days lost {{ risk.loss.Intraday }}.</p>
+
+  {% include stamp.html state=ruling.state text=ruling.stamp %}
+  <p class="prose">On a bad weekend, you stand to lose more. On an average weekend, you earn about the same. So what else happens between the two bells? At 4:05 p.m., a company can tell the world how much it earned. How much of the night’s gain comes from announcements like that?</p>
+  {% include forensics-box.html text="We use the New York Stock Exchange calendar, including early closes and clock changes. We set aside five exceptional closures and estimate how much each extra hour earns. In all four portfolios, the 95% interval for the return per extra hour includes zero. We also test whether doubling the hours doubles the expected return. All four portfolios reject that prediction. We resample blocks of 21 trading sessions 1,000 times, comparing weekends and weeknights within each draw." section="Part III" %}
+  <script src="{{ '/assets/js/risk.js' | relative_url }}" defer></script>
 </section>

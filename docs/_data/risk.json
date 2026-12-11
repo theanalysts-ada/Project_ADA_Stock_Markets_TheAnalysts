@@ -1,0 +1,11 @@
+{
+    "portfolios":["Stocks, equal-weighted","Stocks, dollar-volume","ETFs, equal-weighted","ETFs, dollar-volume"],
+    "weekday":3.9,
+    "weekend":4.0,
+    "loss":{
+        "Overnight":143,
+        "Intraday":234,
+        "Weekday":133,
+        "Weekend":172
+    }    
+}
