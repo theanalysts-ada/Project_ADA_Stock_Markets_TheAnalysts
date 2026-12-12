@@ -5,7 +5,9 @@
   <h2 id="news-title">Does the night gain survive the news exclusions?</h2>
   <p class="prose"><span class="tag">Motive ·</span> Companies often report earnings and other major events after Wall Street closes. If those announcements drive the overnight premium, the gap should shrink substantially when we set those stock-days aside.</p>
 
-  <p class="prose">An SEC Form 8-K is a report companies file to disclose material events. Among the covered companies, {{ news.all_outside }}% of observed 8-Ks arrived outside NYSE trading hours. For earnings filings, the share rose to {{ news.earnings_outside }}%. Move across the bars to compare when each type of filing reached EDGAR.</p>
+  <p class="prose"><span class="tag">Evidence ·</span> We use two kinds of news, both public. The first is company news: {{ news.n_8k }} Form 8-K filings from the SEC's EDGAR database, filed from {{ news.start | date: "%Y" }} to {{ news.end | date: "%B %Y" }} by {{ news.covered_tickers }} of the {{ news.shared_tickers }} stocks in our sample. A company files an 8-K to disclose a material event, such as its earnings, a merger or a new chief executive. Each filing records the minute the SEC received it and the list of events it reports. We use that time and that list, not the text of the filing. The second is economic news: {{ news.macro_releases }} scheduled releases (jobs report, consumer and producer prices, retail sales, GDP and Fed decisions), dated from the official agency calendars.</p>
+
+  <p class="prose">Among the covered companies, {{ news.all_outside }}% of observed 8-Ks arrived outside NYSE trading hours. For earnings filings, the share rose to {{ news.earnings_outside }}%. Move across the bars to compare when each type of filing reached EDGAR.</p>
   {% include exhibit.html id="chart-news-timing" label="Exhibit F · 03:00 · Filing times"
      title="Most earnings filings arrive while the market is closed"
      aria="Shares of earnings and other 8-K filings received during the overnight interval and the trading session."

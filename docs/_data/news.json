@@ -1,4 +1,8 @@
 {
+  "n_8k": "540,512",
+  "covered_tickers": "4,161",
+  "shared_tickers": "5,065",
+  "macro_releases": "1,183",
   "start": "2003-01-01",
   "end": "2020-04-01",
   "all_outside": 73.9,
