@@ -1,0 +1,99 @@
+"""Rebuild the "price tag" chapter JSON (estimated trading costs of the strategies of Part VII).
+
+Run `python -m scripts.export_costs_story /path/to/site-checkout/docs`.
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+from src.analysis.costs import add_spread, net_books, picked_spreads
+from src.analysis.witness import decision_inputs, decision_panel, strategy_books, strategy_table, walk_forward
+from src.data.load import build_prices, download_data, load_prices
+from src.data.quality import flag_suspicious
+from src.features.returns import add_dollar_volume, add_price_night, add_returns
+
+# Short names for the chart, in the order of the chart
+LABELS = {
+    "All stocks": "Every stock",
+    "Quiet spikes": "Quiet spikes",
+    "Quiet spikes, most traded fifth": "Quiet spikes, large stocks",
+    "Model, top 10 %": "Model's top 10 %",
+}
+
+
+def costs_studies(prices):
+    """Gross and net results of the strategies of Part VII, with the same steps as the notebook.
+
+    Args:
+        prices: Flagged prices (add_returns, add_price_night, add_dollar_volume, flag_suspicious).
+
+    Returns:
+        (gross, net, spreads): strategy_table before costs, strategy_table after each stock's
+        estimated spread, and picked_spreads.
+    """
+    panel = decision_panel(prices, *decision_inputs(prices))
+    scores, _, _ = walk_forward(panel)
+
+    stocks = prices.loc[prices["asset_type"].eq("stock") & prices["date"].ge("2002-10-01"),
+                        ["ticker", "date", "high_adj", "low_adj", "close_adj"]]
+    spreads = add_spread(stocks)
+
+    gross = strategy_table(strategy_books(panel, scores), costs_bp=())
+    net = strategy_table(net_books(panel, scores, spreads), costs_bp=())
+    return gross, net, picked_spreads(panel, scores, spreads)
+
+
+def write_costs_story(gross, net, spreads, docs):
+    """Write the chart data (assets/data/verdict/costs.json) and the numbers of the text (_data/costs.json).
+
+    Args:
+        gross: strategy_table before costs.
+        net: strategy_table after each stock's spread.
+        spreads: Output of picked_spreads.
+        docs: The docs/ folder of the site.
+    """
+    # 1. Chart: for each strategy, the gain before costs, the median spread, and the result after costs
+    rows = []
+    for name, label in LABELS.items():
+        rows.append({
+            "strategy": label,
+            "gross": round(float(gross.loc[name, "mean night (bp)"]), 1),
+            "spread": round(float(spreads.loc[name, "median spread (bp)"]), 1),
+            "net": round(float(net.loc[name, "mean night (bp)"]), 1),
+            "net_low": round(float(net.loc[name, "low"]), 1),
+            "net_high": round(float(net.loc[name, "high"]), 1),
+        })
+
+    # 2. Numbers quoted in the text, with one decimal
+    def one(x):
+        return f"{float(x):.1f}"
+
+    headline = {
+        "quiet_gross": one(gross.loc["Quiet spikes", "mean night (bp)"]),
+        "quiet_spread": one(spreads.loc["Quiet spikes", "median spread (bp)"]),
+        "quiet_net": one(net.loc["Quiet spikes", "mean night (bp)"]),
+        "all_spread": one(spreads.loc["All stocks", "median spread (bp)"]),
+        "large_spread": one(spreads.loc["Quiet spikes, most traded fifth", "median spread (bp)"]),
+        "best_net": one(net["mean night (bp)"].max()),
+        "worst_net": one(net["mean night (bp)"].min()),
+    }
+
+    # 3. Write the two files (same as export_news_story.py)
+    for path, payload in {
+        docs / "assets/data/verdict/costs.json": {"strategies": rows},
+        docs / "_data/costs.json": headline,
+    }.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("docs", type=Path)
+    args = parser.parse_args()
+    download_data()
+    build_prices()
+    prices = flag_suspicious(add_dollar_volume(add_price_night(add_returns(load_prices()))))
+    gross, net, spreads = costs_studies(prices)
+    write_costs_story(gross, net, spreads, args.docs)

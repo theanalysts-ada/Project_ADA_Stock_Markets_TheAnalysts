@@ -13,8 +13,8 @@ suspects:
     stamp: Under interrogation
   - id: crowd
     name: The crowd
-    state: pending
-    stamp: Under interrogation
+    state: verdict
+    stamp: Prime suspect
 
 # Red threads on the verdict board: pairs of card ids. Card ids are exhibit-a, exhibit-b,
 # exhibit-c, exhibit-d, exhibit-h, report, risk, news, crowd and cold-case.
