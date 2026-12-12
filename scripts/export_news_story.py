@@ -45,6 +45,10 @@ def write_news_story(result: dict, docs: Path) -> None:
         "types": types.to_dict("records"),
     }
     headline = {
+        "n_8k": f"{int(result['timing'].loc['all 8-Ks', 'n']):,}",
+        "covered_tickers": f"{int(result['coverage'].loc['tickers', 'covered stocks']):,}",
+        "shared_tickers": f"{int(result['coverage'].loc['tickers', 'shared stocks']):,}",
+        "macro_releases": f"{int(result['macro_counts'].to_numpy().sum()):,}",
         "start": result["period"][0],
         "end": result["period"][1],
         "all_outside": round(float(result["timing"].loc["all 8-Ks", "night"]), 1),
