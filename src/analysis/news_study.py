@@ -1,4 +1,4 @@
-"""Part IV specifications shared by the notebook and the story export."""
+"""Run Part IV for the notebook and website."""
 
 import numpy as np
 import pandas as pd
@@ -10,6 +10,7 @@ from src.analysis.news import (
     TIMED_START_YEAR, assign_sessions, build_news_panel, corporate_event_books, corporate_gap_books,
     daily_mean, filing_session_distance, filing_time_profile, news_regression, session_gap_table, session_windows, timing_summary,
 )
+from src.analysis.news_types import run_news_types
 from src.config import STUDY_START_YEAR
 from src.data.edgar import EDGAR_DIR, load_filings, verify_identity
 from src.data.macro import news_release_calendar
@@ -23,7 +24,7 @@ TIMED = f"{TIMED_START_YEAR}-01-01"
 
 
 def news_inputs(end: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Verified identities and assigned filings, padded for the symmetric quiet windows."""
+    """Load verified issuers and include filings beyond the last price date."""
     identity = verify_identity(
         pd.read_parquet(EDGAR_DIR / "mapping.parquet"), pd.read_parquet(EDGAR_DIR / "issuers.parquet"),
     )
@@ -48,7 +49,7 @@ def _night_share(panel: pd.DataFrame, col: str) -> pd.Series:
 
 
 def run_news_study(study: pd.DataFrame, prices: pd.DataFrame) -> dict:
-    """Run Part IV on the shared domestic study sample and the flagged parent price table."""
+    """Use the shared study sample and the full price table for the filter checks."""
     end = study["date"].max()
     identity, windows, assigned = news_inputs(end)
     date_grid = windows.loc[windows["date"].between(FIRST, end), "date"]
@@ -89,13 +90,13 @@ def run_news_study(study: pd.DataFrame, prices: pd.DataFrame) -> dict:
     }.items():
         result[name] = pd.concat(tables, names=["overnight return"])
     result["night_shares"] = pd.DataFrame(night_shares).T
+    result["news_types"] = run_news_types(panel, assigned)
 
-    # Use dates for all filings here, even where timestamps exist.
+    # Ignore acceptance times for the date-only check.
     date_filings = assigned[["cik", "filing_date"]].drop_duplicates()
     positions = windows["date"].searchsorted(date_filings["filing_date"])
     exists = positions < len(windows)
     date_filings = date_filings.loc[exists].assign(i=positions[exists])
-    # This check changes only the filing clock, holding the portfolio rows fixed.
     panel["filing_distance"] = filing_session_distance(panel, date_filings)
     result["date_only"] = pd.concat({
         "1998–2020": session_gap_table(_quiet_only(corporate_gap_books(panel)), date_grid),
@@ -108,7 +109,7 @@ def run_news_study(study: pd.DataFrame, prices: pd.DataFrame) -> dict:
     }, common_grid)
     del stocks, panel
 
-    # Vary the observation filter on the same covered issuer universe as the domestic study.
+    # Keep the same issuers when changing the quality filter.
     sensitivity = {"liquidity": gaps["With dividends"].loc[["All covered", "Quiet ±1", "Quiet ±2", "Quiet ±5"]]}
     keys = prices["ticker"].isin(covered_tickers) & prices["asset_type"].eq("stock")
     for name in ("light", "stale"):
@@ -121,9 +122,8 @@ def run_news_study(study: pd.DataFrame, prices: pd.DataFrame) -> dict:
     spy = study.loc[study["ticker"].eq("SPY"), ["date", *RETURNS]].sort_values("date")
     spy = spy[np.isfinite(spy[RETURNS]).all(axis=1)]
     spy_common = spy[spy["date"].ge(TIMED)]
-    result["macro_counts"] = pd.crosstab(
-        placed.loc[placed["date"].ge(TIMED), "event"], placed.loc[placed["date"].ge(TIMED), "timing"],
-    )
+    common_releases = placed[placed["date"].ge(TIMED)]
+    result["macro_counts"] = pd.crosstab(common_releases["event"], common_releases["timing"])
     result["macro_returns"] = expanded_macro_returns(spy_common, macro_flags)
     result["macro_contribution"] = macro_night_contribution(spy_common, macro_flags)
     result["legacy_bls"] = macro_night_contribution(spy, macro_flags).loc["BLS night"]

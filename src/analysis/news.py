@@ -2,10 +2,9 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-from src.analysis.crime import block_bootstrap_ci, night_indicator_regression
 from src.config import STUDY_START_YEAR
 from src.features.calendar import build_night_calendar
-from src.features.returns import TRADING_DAYS_PER_YEAR, cumulative_wealth
+from src.features.returns import TRADING_DAYS_PER_YEAR
 
 # Return units: x100 for %, x10000 for bp; rounding only controls displayed precision.
 
@@ -13,8 +12,6 @@ from src.features.returns import TRADING_DAYS_PER_YEAR, cumulative_wealth
 TIMED_START_YEAR = 2003
 # Exclude filings within two sessions on either side: allow for delayed 8-K reporting.
 QUIET_WINDOW = 2
-# Keep coverage tables in the same order, from verified to unavailable identities.
-STATUS_ORDER = ["verified", "unmatched", "name_mismatch", "foreign_filer", "no_8k", "download_failed"]
 
 
 def session_windows(start_date: str, end_date: str) -> pd.DataFrame:
@@ -59,14 +56,6 @@ def assign_sessions(filings: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFram
     return filings.reset_index(drop=True)
 
 
-def filing_time_share_by_year(filings: pd.DataFrame) -> pd.DataFrame:
-    """Number of 8-Ks per year and share of them with a recorded time."""
-    eight_k = filings[filings["form"] == "8-K"]
-    by_year = eight_k.groupby(eight_k["filing_date"].dt.year)
-    table = pd.DataFrame({"filings": by_year.size(), "share_time_known (%)": 100 * by_year["time_known"].mean()})
-    return table.rename_axis("year").round(1)
-
-
 def filing_time_profile(assigned: pd.DataFrame) -> pd.DataFrame:
     """Share of 8-Ks accepted in each 30-minute slot of the New York clock."""
     keep = (assigned["form"] == "8-K") & assigned["time_known"] & (assigned["date"].dt.year >= TIMED_START_YEAR)
@@ -98,17 +87,6 @@ def timing_summary(assigned: pd.DataFrame) -> pd.DataFrame:
             "n": len(group),
         }
     return pd.DataFrame.from_dict(rows, orient="index").round(1)
-
-
-def coverage_table(identity: pd.DataFrame, stocks: pd.DataFrame) -> pd.DataFrame:
-    """Number of stocks and share of the study sample in each identity status."""
-    rows_per_ticker = stocks.groupby("ticker", observed=True).size().rename("rows")
-    table = identity.merge(rows_per_ticker, left_on="ticker", right_index=True)
-    table = table.groupby("status").agg(tickers=("ticker", "size"), rows=("rows", "sum"))
-    table["share of tickers (%)"] = 100 * table["tickers"] / table["tickers"].sum()
-    table["share of rows (%)"] = 100 * table["rows"] / table["rows"].sum()
-    order = [s for s in STATUS_ORDER if s in table.index]
-    return table.loc[order].drop(columns="rows").round(1)
 
 
 def build_news_panel(
@@ -155,109 +133,6 @@ def daily_mean(df: pd.DataFrame) -> pd.DataFrame:
     return daily.reset_index()
 
 
-def news_portfolios(panel: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    """Daily equal-weighted portfolios of all, news (8-K that day, from 2003) and quiet stock-days."""
-    covered = panel.dropna(subset=["r_night", "r_day"])
-    with_news = covered["timed"] & (covered["news_night"] | covered["news_day"])
-    return {
-        "all": daily_mean(covered),
-        "news": daily_mean(covered[with_news]),
-        "quiet": daily_mean(covered[covered["quiet"]]),
-    }
-
-
-def news_paths(portfolios: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Value of $1 invested overnight only or intraday only, in the all and quiet portfolios."""
-    paths = []
-    for name in ["all", "quiet"]:
-        daily = portfolios[name]
-        paths.append(pd.DataFrame({
-            "date": daily["date"],
-            "group": name,
-            "night": cumulative_wealth(daily["r_night"]).to_numpy(),
-            "day": cumulative_wealth(daily["r_day"]).to_numpy(),
-        }))
-    return pd.concat(paths, ignore_index=True)
-
-
-def news_decomposition(panel: pd.DataFrame) -> pd.DataFrame:
-    """Share of the nights with an 8-K and their share of the summed overnight return (from 2003).
-
-    No share for the days: the summed intraday return is close to zero.
-    """
-    days = panel[panel["timed"]].dropna(subset=["r_night", "r_day"])
-    r_night = days["r_night"].astype("float64")
-    r_day = days["r_day"].astype("float64")
-    night_8k, day_8k = days["news_night"], days["news_day"]
-    parts = {
-        "night with 8-K": r_night[night_8k],
-        "other night": r_night[~night_8k],
-        "day with 8-K": r_day[day_8k],
-        "other day": r_day[~day_8k],
-    }
-    rows = {}
-    for name, r in parts.items():
-        rows[name] = {
-            "observations": len(r),
-            "share of observations (%)": 100 * len(r) / len(days),
-            "mean (bp)": 10000 * r.mean(),
-            "share of summed return (%)": 100 * r.sum() / r_night.sum() if "night" in name else np.nan,
-        }
-    return pd.DataFrame.from_dict(rows, orient="index").round(2)
-
-
-def gap_test(daily: pd.DataFrame) -> dict:
-    """Annualised night - day gap with its clustered CI and p-value (Part II regression)."""
-    reg = night_indicator_regression(daily).iloc[0]
-    return {
-        "gap annualised (%)": reg["beta annualised (%)"],
-        "CI low": reg["CI 95% low"],
-        "CI high": reg["CI 95% high"],
-        "p-value": reg["p-value"],
-        "dates": int(reg["n days"]),
-    }
-
-
-def quiet_gap_tests(portfolios: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Night - day gap of the all, quiet and news portfolios, with the two tests of Part II."""
-    labels = {"all": "all covered", "quiet": "quiet (no filing within 2 sessions)", "news": "with an 8-K"}
-    rows = {}
-    for name, label in labels.items():
-        daily = portfolios[name]
-        test = gap_test(daily)
-        boot = block_bootstrap_ci(daily["r_night"] - daily["r_day"]).iloc[0]
-        rows[label] = {
-            "stock-days": int(daily["n"].sum()),
-            "dates": test["dates"],
-            "gap annualised (%)": test["gap annualised (%)"],
-            "CI low (clustered)": test["CI low"],
-            "CI high (clustered)": test["CI high"],
-            "p-value": test["p-value"],
-            "CI low (bootstrap)": boot["CI 95% low"],
-            "CI high (bootstrap)": boot["CI 95% high"],
-        }
-    return pd.DataFrame.from_dict(rows, orient="index").round(3)
-
-
-def timing_validation(panel: pd.DataFrame) -> pd.DataFrame:
-    """Mean absolute night and day returns with no 8-K, a night 8-K or a day 8-K (from 2003)."""
-    days = panel[panel["timed"]].dropna(subset=["r_night", "r_day"])
-    night_8k, day_8k = days["news_night"], days["news_day"]
-    groups = {
-        "no 8-K": ~(night_8k | day_8k | days["unknown"]),
-        "night 8-K only": night_8k & ~day_8k,
-        "day 8-K only": day_8k & ~night_8k,
-    }
-    rows = {}
-    for name, mask in groups.items():
-        rows[name] = {
-            "|r_night| (bp)": 10000 * days.loc[mask, "r_night"].abs().mean(),
-            "|r_day| (bp)": 10000 * days.loc[mask, "r_day"].abs().mean(),
-            "n": int(mask.sum()),
-        }
-    return pd.DataFrame.from_dict(rows, orient="index").round(1)
-
-
 def news_regression(panel: pd.DataFrame, night_col: str = "r_night") -> pd.DataFrame:
     """Overnight 8-K associations with signed and absolute returns, in bp, from 2003.
 
@@ -287,25 +162,6 @@ def news_regression(panel: pd.DataFrame, night_col: str = "r_night") -> pd.DataF
                 "observations": int(fit.nobs),
             })
     return pd.DataFrame(rows).set_index(["outcome", "regressor"]).round(3)
-
-
-def gap_by_issuer_group(stocks: pd.DataFrame, identity: pd.DataFrame) -> pd.DataFrame:
-    """Night - day gap of equal-weighted portfolios for each kind of company."""
-    verified = identity["status"] == "verified"
-    groups = {
-        "US filer, same ticker today": verified & (identity["match"] == "ticker"),
-        "US filer, delisted or renamed since 2020": verified & (identity["match"] == "name"),
-        "foreign filer (6-K / 20-F)": identity["status"] == "foreign_filer",
-        "not linked to EDGAR": ~identity["status"].isin(["verified", "foreign_filer"]),
-    }
-    rows = {}
-    for name, mask in groups.items():
-        tickers = identity.loc[mask, "ticker"]
-        group = stocks[stocks["ticker"].isin(tickers)].dropna(subset=["r_night", "r_day"])
-        test = gap_test(daily_mean(group))
-        rows[name] = {"tickers": group["ticker"].nunique(), "stock-days": len(group)}
-        rows[name].update({k: v for k, v in test.items() if k != "dates"})
-    return pd.DataFrame.from_dict(rows, orient="index").round(3)
 
 
 def filing_session_distance(panel: pd.DataFrame, assigned: pd.DataFrame) -> np.ndarray:
@@ -364,7 +220,8 @@ def session_gap_table(
     values = []
     rows = []
     annualise = 100 * TRADING_DAYS_PER_YEAR
-    base_n = daily[baseline].loc[daily[baseline]["date"].isin(days), "n"].sum()
+    baseline_book = daily[baseline]
+    base_n = baseline_book.loc[baseline_book["date"].isin(days), "n"].sum()
     for name, book in daily.items():
         aligned = book.set_index("date").reindex(days)
         gap = (aligned["r_night"] - aligned["r_day"]).to_numpy()
@@ -388,7 +245,8 @@ def session_gap_table(
     boot = np.empty((n, len(rows), values.shape[1]))
     for draw in range(n):
         starts = rng.integers(0, len(days) - 20, size=int(np.ceil(len(days) / 21)))
-        sample = values[:, :, (starts[:, None] + np.arange(21)).ravel()[:len(days)]]
+        sampled_days = (starts[:, None] + np.arange(21)).ravel()[:len(days)]
+        sample = values[:, :, sampled_days]
         counts = np.isfinite(sample).sum(axis=2)
         boot[draw] = np.divide(
             np.nansum(sample, axis=2), counts,
@@ -409,7 +267,7 @@ def session_gap_table(
 
 
 def corporate_gap_books(panel: pd.DataFrame, macro_dates=(), night_col: str = "r_night") -> dict:
-    """Equal-weight portfolios with common paired dividend-inclusive and price observations."""
+    """Use the same stock-days for total returns and price-only returns."""
     cols = ["date", "r_night", "r_night_price", "r_day"]
     valid = np.isfinite(panel[cols[1:]]).all(axis=1)
     distance = panel["filing_distance"]

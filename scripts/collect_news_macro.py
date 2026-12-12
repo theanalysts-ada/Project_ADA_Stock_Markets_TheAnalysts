@@ -70,9 +70,10 @@ def build_cache(source_dir: Path) -> pd.DataFrame:
         "Retail Sales": retail_dates(source_dir / "retail.xlsx"),
         "GDP": gdp_dates(source_dir / "gdp.xlsx"),
     }.items():
-        # Agency release/embargo schedules (Eastern time), see external/macro/README.md.
+        # The agencies schedule these releases for 8:30 a.m. Eastern.
+        release_time = pd.DatetimeIndex(dates).as_unit("ns") + pd.Timedelta(hours=8, minutes=30)
         frames.append(pd.DataFrame({
-            "event": event, "released_et": pd.DatetimeIndex(dates).as_unit("ns") + pd.Timedelta(hours=8, minutes=30),
+            "event": event, "released_et": release_time,
             "scheduled": True,
         }))
     fomc = pd.read_excel(source_dir / "fomc.xlsx", sheet_name="Statements")
@@ -81,7 +82,9 @@ def build_cache(source_dir: Path) -> pd.DataFrame:
     }))
     table = pd.concat(frames, ignore_index=True)
     dates = table["released_et"].dt.normalize()
-    keep = dates.between(START, END) | (table["event"].eq("FOMC") & dates.between("1998-01-01", END))
+    # The pre-FOMC comparison goes back to 1998.
+    fomc_history = table["event"].eq("FOMC") & dates.between("1998-01-01", END)
+    keep = dates.between(START, END) | fomc_history
     return table[keep].drop_duplicates().sort_values(["released_et", "event"])
 
 

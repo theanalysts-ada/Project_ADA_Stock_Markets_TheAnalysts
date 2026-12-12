@@ -249,6 +249,7 @@ def load_filings(out_dir: Path = EDGAR_DIR) -> pd.DataFrame:
     filings["accepted_ny"] = filings["accepted"].dt.tz_convert("America/New_York")
     midnight = filings["accepted_ny"].dt.strftime("%H:%M:%S") == "00:00:00"
     filings["time_known"] = filings["accepted"].notna() & ~midnight
-    items = raw["items"].fillna("").astype(str).str.split(",")
+    filings["items"] = raw["items"].fillna("").astype(str)
+    items = filings["items"].str.split(",")
     filings["earnings"] = items.apply(lambda codes: "2.02" in codes or "12" in codes)
     return filings

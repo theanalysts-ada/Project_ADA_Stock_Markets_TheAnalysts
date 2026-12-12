@@ -1,6 +1,5 @@
 import json
 import os
-import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -9,12 +8,10 @@ import pandas as pd
 from src.config import ROOT_DIR
 
 MACRO_DIR = ROOT_DIR / "external" / "macro"
-FOMC_URL = "https://www.federalreserve.gov/monetarypolicy/fomchistorical{year}.htm"
 FRED_URL = "https://api.stlouisfed.org/fred/"
 # CPI release dates on FRED include seasonal revisions, so we use the unadjusted series.
 # FRED identifiers for employment release dates and CPI vintage dates.
 FRED_QUERIES = {"jobs report": "release/dates?release_id=50", "CPI": "series/vintagedates?series_id=CPIAUCNS"}
-MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 
 
 def download_text(url: str) -> str:
@@ -23,48 +20,6 @@ def download_text(url: str) -> str:
     # 60 seconds bounds the wait for each remote page or API response.
     with urlopen(request, timeout=60) as response:
         return response.read().decode("utf-8", errors="ignore")
-
-
-def parse_fomc_headers(headers: list[str]) -> pd.DataFrame:
-    """Statement dates from the meeting titles of a Fed history page.
-
-    The statement comes on the last day written in the title ("Jan/Feb 31-1 Meeting - 2017").
-    Unscheduled or cancelled meetings and conference calls are dropped.
-    """
-    dates = []
-    for title in headers:
-        if "Meeting" not in title or "unscheduled" in title or "cancelled" in title:
-            continue
-        days, year = title.split("Meeting")
-        # Three-letter month prefixes match the MONTHS lookup table.
-        words = [w[:3].lower() for w in re.findall(r"[A-Za-z]+", days)]
-        month = [MONTHS.index(w) + 1 for w in words if w in MONTHS][-1]
-        day = int(re.findall(r"\d+", days)[-1])
-        dates.append(pd.Timestamp(int(re.findall(r"\d{4}", year)[0]), month, day))
-    return pd.DataFrame({"date": dates})
-
-
-def fomc_dates(start_year: int, end_year: int, out_dir: Path = MACRO_DIR) -> pd.DataFrame:
-    """Scheduled FOMC statements, released at 14:15 New York time until 2012 and at 14:00 after."""
-    path = out_dir / "fomc.csv"
-    if not path.exists():
-        out_dir.mkdir(parents=True, exist_ok=True)
-        frames = []
-        for year in range(start_year, end_year + 1):
-            html = download_text(FOMC_URL.format(year=year))
-            titles = re.findall(r"<h5[^>]*>(.*?)</h5>", html, re.S)
-            titles = [re.sub(r"<[^>]+>", "", t).strip() for t in titles]
-            frames.append(parse_fomc_headers(titles))
-        pd.concat(frames).to_csv(path, index=False)
-
-    dates = pd.read_csv(path, parse_dates=["date"])["date"].sort_values().reset_index(drop=True)
-    # Sept 2003: two meetings listed for one statement.
-    next_day_meeting = dates.shift(-1) - dates == pd.Timedelta(days=1)
-    dates = dates[~next_day_meeting].reset_index(drop=True)
-    # Historical statement-time convention used here: 14:15 before 2013, 14:00 after.
-    time = dates.dt.year.map(lambda year: "14:15" if year < 2013 else "14:00")
-    release = pd.to_datetime(dates.dt.strftime("%Y-%m-%d") + " " + time).dt.tz_localize("America/New_York")
-    return pd.DataFrame({"event": "FOMC", "date": dates, "release": release})
 
 
 def bls_release_dates(start: str, end: str, out_dir: Path = MACRO_DIR) -> pd.DataFrame:
