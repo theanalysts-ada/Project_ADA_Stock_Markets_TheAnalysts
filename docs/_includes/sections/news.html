@@ -1,5 +1,5 @@
 {% assign news = site.data.news %}
-{% capture news_timing_caption %}Acceptance times for covered issuers, {{ news.start | date: "%B %Y" }} to {{ news.end | date: "%B %Y" }}.{% endcapture %}
+{% capture news_timing_caption %}Share of 8-Ks received by the SEC in each half-hour of the New York clock, covered issuers, {{ news.start | date: "%B %Y" }} to {{ news.end | date: "%B %Y" }}. The area of each wedge is proportional to the share; both views use the same scale.{% endcapture %}
 <section class="chapter" id="news" data-clock="03:00" aria-labelledby="news-title">
   <p class="clock">03:00 · Interrogation n°2 · News</p>
   <h2 id="news-title">Does the night gain survive the news exclusions?</h2>
@@ -7,11 +7,15 @@
 
   <p class="prose"><span class="tag">Evidence ·</span> We use two kinds of news, both public. The first is company news: {{ news.n_8k }} Form 8-K filings from the SEC's EDGAR database, filed from {{ news.start | date: "%Y" }} to {{ news.end | date: "%B %Y" }} by {{ news.covered_tickers }} of the {{ news.shared_tickers }} stocks in our sample. A company files an 8-K to disclose a material event, such as its earnings, a merger or a new chief executive. Each filing records the minute the SEC received it and the list of events it reports. We use that time and that list, not the text of the filing. The second is economic news: {{ news.macro_releases }} scheduled releases (jobs report, consumer and producer prices, retail sales, GDP and Fed decisions), dated from the official agency calendars.</p>
 
-  <p class="prose">Among the covered companies, {{ news.all_outside }}% of observed 8-Ks arrived outside NYSE trading hours. For earnings filings, the share rose to {{ news.earnings_outside }}%. Move across the bars to compare when each type of filing reached EDGAR.</p>
-  {% include exhibit.html id="chart-news-timing" label="Exhibit F · 03:00 · Filing times"
-     title="Most earnings filings arrive while the market is closed"
-     aria="Shares of earnings and other 8-K filings received during the overnight interval and the trading session."
-     height=310 caption=news_timing_caption %}
+  <p class="prose">Among the covered companies, {{ news.all_outside }}% of observed 8-Ks arrived outside NYSE trading hours. For earnings filings, the share rose to {{ news.earnings_outside }}%. The clock shows when: a burst in the half-hour after the 4 p.m. close, a second wave before the 9:30 open, and little in between.</p>
+  <div class="btn-row" role="group" aria-label="Filings shown on the clock">
+    <button class="btn btn--night news-clock-kind" type="button" data-kind="earnings" aria-pressed="true">Earnings 8-Ks</button>
+    <button class="btn btn--night news-clock-kind" type="button" data-kind="other" aria-pressed="false">Other 8-Ks</button>
+  </div>
+  {% include exhibit.html id="chart-news-timing" label="Exhibit F · 03:00 · The filing clock"
+     title="Companies speak when the market sleeps"
+     aria="24-hour clock of the share of 8-K filings received in each half-hour, New York time, colored by whether the NYSE is open. Earnings filings peak in the half-hour just after the 4 p.m. close."
+     height=480 caption=news_timing_caption %}
   <p class="prose">The timing gives news a motive. The direction of the returns is a different matter. An overnight earnings filing was associated with a {{ news.earnings_absolute }} basis-point increase in the size of the overnight price move, versus a signed-return estimate of {{ news.earnings_signed }} basis points. A large move can go either way. One hundred basis points equal one percentage point.</p>
 
   <p class="prose"><span class="tag">Alibi check ·</span> The covered-stock gap was {{ news.all_gap }}% annualized. It was {{ news.quiet_gap }}% on stock-days with no observed filing within two trading sessions, and {{ news.combined_gap }}% after also dropping sessions with a tracked economic release. Toggle dividends or change the exclusion to see how the estimate and sample size move together.</p>
@@ -33,11 +37,11 @@
      height=260 caption="Each interval uses blocks of 21 trading sessions. The estimates describe changing portfolios of stock-days." %}
   <p class="prose" id="news-selection" aria-live="polite"></p>
 
-  <p class="prose"><span class="tag">Line-up ·</span> "Earnings" and "other" are our labels, not the data's. Each 8-K lists the events it reports, and firms often report several together. We let a clustering algorithm group {{ news.types_filings }} filings by the combination of events they report, with no categories given in advance. It finds {{ news.n_types }} types of news. The biggest overnight move comes with <em>{{ news.top_type }}</em>: {{ news.top_abs_night }} basis points larger than for the average stock on the same date. <em>{{ news.ratio_type }}</em> nights hold {{ news.ratio }} times their share of stock-days in the summed overnight return. Hover over a bar to see how often each type is filed at night.</p>
+  <p class="prose"><span class="tag">Line-up ·</span> "Earnings" and "other" are our labels, not the data's. Each 8-K lists the events it reports, and firms often report several together. We let a clustering algorithm group {{ news.types_filings }} filings by the combination of events they report, with no categories given in advance. It finds {{ news.n_types }} types of news. The biggest overnight move comes with <em>{{ news.top_type }}</em>: {{ news.top_abs_night }} basis points larger than for the average stock on the same date. <em>{{ news.ratio_type }}</em> nights hold {{ news.ratio }} times their share of stock-days in the summed overnight return. Hover over a point to see how often each type is filed at night.</p>
   {% include exhibit.html id="chart-news-types" label="Exhibit G2 · 03:00 · The line-up"
-     title="Some types of news move prices much more than others"
-     aria="Extra absolute return for each news type found by clustering, for filings made at night and during the trading day, with 95 percent intervals."
-     height=420 caption="Types come from k-means on the TF-IDF-weighted item codes of each 8-K, with exhibits removed. Each bar compares stocks with that news against the average stock on the same date. Intervals cluster by date and stock." %}
+     title="Some types of news move prices much more than others, and more at night"
+     aria="Dot plot of the extra absolute return for each news type found by clustering, for filings made at night and during the trading day, with 95 percent intervals, sorted by the overnight move."
+     height=420 caption="Types come from k-means on the TF-IDF-weighted item codes of each 8-K, with exhibits removed. Each point compares stocks with that news against the average stock on the same date; lines are 95% intervals clustered by date and stock. Types are sorted by the overnight move." %}
 
   {% include stamp.html state="verdict" text="Bigger moves. A gap remains." %}
   <p class="prose">SPY's estimated gap was {{ news.spy_gap }}% before excluding the tracked macro releases and {{ news.spy_no_macro }}% afterward. Both SPY intervals span zero. The covered-stock estimate is also sensitive to how we screen illiquid stocks and stale opening prices. A filing can arrive after the first public announcement, and filings miss information that travels through other channels. The next suspect is the crowd. Some spikes in attention arrive with observed corporate filings, which gives us a way to check how much the two overlap.</p>
