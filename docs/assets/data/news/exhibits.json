@@ -147,5 +147,127 @@
         "coverage (%)": 59.86
       }
     ]
-  }
+  },
+  "types": [
+    {
+      "type": "Earnings",
+      "filings": 128193,
+      "night_share": 79.5,
+      "abs_night": 248.09,
+      "abs_night_low": 238.98,
+      "abs_night_high": 257.19,
+      "abs_day": 119.65,
+      "abs_day_low": 110.19,
+      "abs_day_high": 129.11,
+      "overnight_ratio": 0.95
+    },
+    {
+      "type": "Other events",
+      "filings": 100152,
+      "night_share": 67.8,
+      "abs_night": 69.95,
+      "abs_night_low": 64.21,
+      "abs_night_high": 75.68,
+      "abs_day": 32.75,
+      "abs_day_low": 26.76,
+      "abs_day_high": 38.74,
+      "overnight_ratio": 1.69
+    },
+    {
+      "type": "Investor disclosure",
+      "filings": 73163,
+      "night_share": 70.4,
+      "abs_night": 46.05,
+      "abs_night_low": 40.65,
+      "abs_night_high": 51.45,
+      "abs_day": 33.21,
+      "abs_day_low": 25.64,
+      "abs_day_high": 40.78,
+      "overnight_ratio": 0.51
+    },
+    {
+      "type": "Executive change",
+      "filings": 72448,
+      "night_share": 75.2,
+      "abs_night": 26.3,
+      "abs_night_low": 23.65,
+      "abs_night_high": 28.94,
+      "abs_day": 7.87,
+      "abs_day_low": 3.18,
+      "abs_day_high": 12.56,
+      "overnight_ratio": -0.72
+    },
+    {
+      "type": "Material agreement",
+      "filings": 41737,
+      "night_share": 72.6,
+      "abs_night": 55.55,
+      "abs_night_low": 50.38,
+      "abs_night_high": 60.73,
+      "abs_day": 40.67,
+      "abs_day_low": 33.13,
+      "abs_day_high": 48.22,
+      "overnight_ratio": 4.86
+    },
+    {
+      "type": "Mixed (Material agreement)",
+      "filings": 33360,
+      "night_share": 75.7,
+      "abs_night": 91.57,
+      "abs_night_low": 84.34,
+      "abs_night_high": 98.81,
+      "abs_day": 53.64,
+      "abs_day_low": 43.86,
+      "abs_day_high": 63.43,
+      "overnight_ratio": -0.54
+    },
+    {
+      "type": "Shareholder vote",
+      "filings": 25915,
+      "night_share": 69.5,
+      "abs_night": 11.74,
+      "abs_night_low": 8.76,
+      "abs_night_high": 14.73,
+      "abs_day": 0.57,
+      "abs_day_low": -4.61,
+      "abs_day_high": 5.75,
+      "overnight_ratio": 0.61
+    },
+    {
+      "type": "New debt + Material agreement",
+      "filings": 23201,
+      "night_share": 76.0,
+      "abs_night": 21.55,
+      "abs_night_low": 17.99,
+      "abs_night_high": 25.1,
+      "abs_day": -8.47,
+      "abs_day_low": -14.53,
+      "abs_day_high": -2.42,
+      "overnight_ratio": 1.8
+    },
+    {
+      "type": "Earnings + Investor disclosure",
+      "filings": 22798,
+      "night_share": 84.5,
+      "abs_night": 212.99,
+      "abs_night_low": 198.22,
+      "abs_night_high": 227.76,
+      "abs_day": 121.82,
+      "abs_day_low": 100.86,
+      "abs_day_high": 142.78,
+      "overnight_ratio": 0.12
+    },
+    {
+      "type": "Bylaws change",
+      "filings": 15040,
+      "night_share": 70.9,
+      "abs_night": 35.9,
+      "abs_night_low": 29.73,
+      "abs_night_high": 42.07,
+      "abs_day": 14.12,
+      "abs_day_low": 4.92,
+      "abs_day_high": 23.33,
+      "overnight_ratio": 1.27
+    }
+  ]
 }

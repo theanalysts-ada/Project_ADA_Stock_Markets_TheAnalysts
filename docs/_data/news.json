@@ -9,5 +9,11 @@
   "quiet_gap": 6.86,
   "combined_gap": 11.55,
   "spy_gap": 2.63,
-  "spy_no_macro": 3.12
+  "spy_no_macro": 3.12,
+  "n_types": 10,
+  "types_filings": "536,007",
+  "top_type": "Earnings",
+  "top_abs_night": 248.1,
+  "ratio_type": "Material agreement",
+  "ratio": 4.86
 }

@@ -31,6 +31,12 @@
      height=260 caption="Each interval uses blocks of 21 trading sessions. The estimates describe changing portfolios of stock-days." %}
   <p class="prose" id="news-selection" aria-live="polite"></p>
 
+  <p class="prose"><span class="tag">Line-up ·</span> "Earnings" and "other" are our labels, not the data's. Each 8-K lists the events it reports, and firms often report several together. We let a clustering algorithm group {{ news.types_filings }} filings by the combination of events they report, with no categories given in advance. It finds {{ news.n_types }} types of news. The biggest overnight move comes with <em>{{ news.top_type }}</em>: {{ news.top_abs_night }} basis points larger than for the average stock on the same date. <em>{{ news.ratio_type }}</em> nights hold {{ news.ratio }} times their share of stock-days in the summed overnight return. Hover over a bar to see how often each type is filed at night.</p>
+  {% include exhibit.html id="chart-news-types" label="Exhibit G2 · 03:00 · The line-up"
+     title="Some types of news move prices much more than others"
+     aria="Extra absolute return for each news type found by clustering, for filings made at night and during the trading day, with 95 percent intervals."
+     height=420 caption="Types come from k-means on the TF-IDF-weighted item codes of each 8-K, with exhibits removed. Each bar compares stocks with that news against the average stock on the same date. Intervals cluster by date and stock." %}
+
   {% include stamp.html state="verdict" text="Bigger moves. A gap remains." %}
   <p class="prose">SPY's estimated gap was {{ news.spy_gap }}% before excluding the tracked macro releases and {{ news.spy_no_macro }}% afterward. Both SPY intervals span zero. The covered-stock estimate is also sensitive to how we screen illiquid stocks and stale opening prices. A filing can arrive after the first public announcement, and filings miss information that travels through other channels. The next suspect is the crowd. Some spikes in attention arrive with observed corporate filings, which gives us a way to check how much the two overlap.</p>
   {% include forensics-box.html text="We use verified EDGAR issuers from the shared domestic stock sample. The macro calendar covers employment, consumer and producer prices, retail sales, GDP and FOMC decisions. We compare daily equal-weight stock returns, keeping the same sample when stripping out dividends." section="Part IV" %}

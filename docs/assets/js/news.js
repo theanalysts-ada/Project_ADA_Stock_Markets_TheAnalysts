@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const exclusion = document.getElementById('news-exclusion');
   const dividends = document.getElementById('news-dividends');
   const selection = document.getElementById('news-selection');
+  const types = document.getElementById('chart-news-types');
   const exhibitData = () => NH.getJSON('news/exhibits.json');
 
   NH.whenVisible(timing, (el) => {
@@ -68,6 +69,32 @@ document.addEventListener('DOMContentLoaded', () => {
         redraw();
       });
       return draw();
+    }).catch((error) => NH.fail(el, error));
+  });
+
+  NH.whenVisible(types, (el) => {
+    exhibitData().then((data) => {
+      const rows = data.types;
+      const trace = (half, name, color) => ({
+        type: 'bar', orientation: 'h', name, marker: { color },
+        y: rows.map((row) => row.type), x: rows.map((row) => row[`abs_${half}`]),
+        error_x: {
+          type: 'data', symmetric: false, color: NH.colors.neutral,
+          array: rows.map((row) => row[`abs_${half}_high`] - row[`abs_${half}`]),
+          arrayminus: rows.map((row) => row[`abs_${half}`] - row[`abs_${half}_low`]),
+        },
+        customdata: rows.map((row) => [row.filings, row.night_share, row.overnight_ratio]),
+        hovertemplate: '%{x:.0f} bp larger move<br>%{customdata[0]:,} filings · %{customdata[1]:.0f}% at night'
+          + '<br>%{customdata[2]:.2f}× its share of overnight returns<extra>%{fullData.name}</extra>',
+      });
+      return Plotly.newPlot(el, [
+        trace('night', 'Filed at night → overnight move', NH.colors.night),
+        trace('day', 'Filed in the day → intraday move', NH.colors.day),
+      ], NH.layout({
+        barmode: 'group', height: 420,
+        xaxis: { title: { text: 'Extra absolute return vs same-date stocks (bp)' } },
+        yaxis: { autorange: 'reversed', automargin: true }, legend: { orientation: 'h', x: 0, y: -0.2 },
+      }), NH.config);
     }).catch((error) => NH.fail(el, error));
   });
 });
