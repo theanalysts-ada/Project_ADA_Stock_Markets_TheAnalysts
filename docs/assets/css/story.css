@@ -306,6 +306,8 @@ p { margin: 0; }
 .stamp--pending, .stamp--open { color: var(--paper-label); }
 .stamp--verdict { color: var(--stamp-paper); }
 .chapter > .stamp--pending { color: var(--muted); }
+.chapter > .stamp--verdict { color: var(--ink); border-color: var(--stamp); }
+.prose, .exhibit figcaption { text-align: justify; }
 
 /* Placeholders for content not delivered yet */
 .placeholder {
@@ -429,6 +431,54 @@ p { margin: 0; }
 .pinned .name { font: 400 24px/1.1 var(--serif); }
 .pinned--cold { background: var(--paper-grey); }
 
+/* Cost slider rows (VII.3a) */
+.cost-rows { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0; font-size: 17px; }
+.cost-rows dd { margin: 0; font: 600 17px var(--mono); text-align: right; }
+.cost-rows dd span { display: inline-block; min-width: 76px; margin-left: 8px; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 14px; text-align: center; }
+.cost-rows .gain span { background: #2E7D32; }
+.cost-rows .loss span { background: var(--stamp-paper); }
+.cost-verdict { margin: 12px 0 0; padding: 8px 12px; color: #fff; font-weight: 600; }
+.cost-verdict.win { background: var(--night-ink); }
+.cost-verdict.lose { background: var(--stamp-paper); }
+
+/* Play the witness (VII.3b): optional game */
+.game { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px dashed var(--dash); border-radius: 16px; background: rgba(10, 15, 28, 0.45); }
+.game .paper-label { color: var(--day); }
+.game .small { font-size: 15px; color: var(--muted); max-width: 760px; }
+.game-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 760px; }
+.stock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.stock-card:disabled { cursor: default; }
+.stock-card[aria-pressed="true"] { border-color: var(--day-ink); }
+.stock-card .ticker { font: 400 28px/1 var(--serif); }
+.stock-card .company { font-size: 14px; color: var(--paper-label); }
+.stock-card dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; font-size: 15px; }
+.stock-card dt { color: var(--paper-label); }
+.stock-card dd { margin: 0; text-align: right; font: 600 15px var(--mono); }
+.stock-card .outcome { font: 600 15px var(--mono); }
+.stock-card .witness-says { font-size: 14px; color: var(--paper-ink); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.stock-card .up { color: var(--night-ink); }
+.stock-card .down { color: var(--day-ink); }
+.stock-card .badges { font: 600 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--stamp-paper); }
+.game-result { min-height: 1.6em; font-size: 18px; }
+.game-score { font: 400 14px var(--mono); color: var(--muted); }
+
+/* The ruling */
+.ruling p { font-size: 17px; line-height: 1.55; }
+.ruling .callback { font-size: 19px; font-weight: 600; }
+
 @media (max-width: 640px) {
   .clock-face { right: 12px; bottom: 12px; padding: 6px 10px; }
   .clock-face .time { font-size: 18px; }
@@ -436,6 +486,7 @@ p { margin: 0; }
 }
 
 @media (max-width: 640px) {
+  .game-board { grid-template-columns: 1fr; }
   .chapter { padding: 48px 0; }
   .board { padding: 24px 16px; }
   .report, .paper-box { padding: 22px; }
@@ -446,4 +497,65 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
   .stamp, .cold-case, .pinned { transform: none !important; }
   .thread, .mini-board { transition: none; }
+}
+
+/* Opening of the verdict: the case file closes */
+.act { border-top: 1px solid rgba(232, 230, 225, 0.08); }
+.act-break { padding: 72px 0 0; display: flex; flex-direction: column; gap: 24px; }
+.act-title { font-size: clamp(2.6rem, 6vw, 4.2rem); max-width: 860px; }
+.file-board { position: relative; }
+.file-board .suspect-card { filter: grayscale(0.4); }
+.case-closed {
+  position: absolute; left: 50%; top: 50%; z-index: 2;
+  padding: 10px 22px; font-size: clamp(18px, 3vw, 30px);
+  color: var(--stamp-paper); border-width: 5px; background: rgba(239, 232, 216, 0.85);
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+.case-closed { transition: opacity 0.35s ease-in, transform 0.35s ease-in; }
+.file-board.is-open .case-closed { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(2.2); }
+@media (prefers-reduced-motion: reduce) { .case-closed { transition: none; } }
+/* Inside the act, the steps follow each other without a chapter break */
+.act .chapter + .chapter { border-top: 1px dashed rgba(229, 103, 95, 0.35); }
+.act .chapter > .clock { color: var(--ink); }
+
+/* Exhibit L: the identity parade, in front of a height chart */
+.parade { padding-left: 44px; min-height: 380px; }
+.wall {
+  position: relative;
+  height: 340px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  border-bottom: 2px solid var(--ink);
+  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 42.5px), rgba(10, 15, 28, 0.5);
+}
+.wall .tick { position: absolute; left: -44px; transform: translateY(50%); font: 400 13px var(--mono); color: var(--muted); }
+.wall .fair {
+  position: absolute; left: 0; right: 0; bottom: 12.5%;
+  height: 0;
+  border-top: 2px dashed var(--day);
+}
+.wall .tick:first-child { color: var(--day); font-weight: 600; }
+.suspect-col {
+  position: relative; z-index: 1;
+  flex: 1; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  border: 0; background: transparent; color: var(--neutral); cursor: pointer;
+}
+.suspect-col.crowd { color: var(--stamp); }
+.suspect-col.news { color: var(--day); }
+.suspect-col[aria-pressed="true"] .figure { filter: drop-shadow(0 0 10px currentColor); }
+.suspect-col .value { font: 600 16px var(--mono); color: var(--ink); margin-bottom: 6px; }
+.suspect-col .figure { display: block; transition: height 0.6s ease; }
+.suspect-col svg { height: 100%; width: auto; display: block; fill: currentColor; }
+.placards { display: flex; justify-content: space-around; margin-top: 10px; }
+.placards span {
+  flex: 1; margin: 0 6px; padding: 6px 4px;
+  background: var(--paper); color: var(--paper-ink);
+  font: 600 13px var(--mono); text-align: center;
+}
+.rap-sheet { padding: 14px 18px; background: var(--paper); color: var(--paper-ink); font-size: 16px; }
+@media (max-width: 640px) {
+  .wall { height: 260px; background: rgba(10, 15, 28, 0.5); }
+  .placards span { font-size: 11px; margin: 0 2px; }
 }

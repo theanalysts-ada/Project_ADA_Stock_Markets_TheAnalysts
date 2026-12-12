@@ -1,31 +1,35 @@
-{% comment %} 8 · The verdict (09:30). The cost result and the ruling come with the verdict chapter. {% endcomment %}
+{% comment %} 9 · The verdict (09:30), notebook Part VII.4. Stamps and threads come from _data/verdicts.yml. {% endcomment %}
+{% assign v = site.data.verdict %}
 <section class="chapter verdict" id="verdict" data-clock="09:30" aria-labelledby="verdict-title">
-  <p class="clock">09:30 · The market opens · The verdict</p>
-  <h2 id="verdict-title">The verdict</h2>
+  <p class="clock">09:30 · The market opens · The final verdict</p>
+  <h2 id="verdict-title">The final verdict</h2>
   <p class="exhibit-label">Evidence board · Who did it?</p>
-  <p class="prose">All the evidence, pinned on one board. A red thread ties a piece of evidence to the suspect it points to, and each stamp shows where the interrogation ended. For now, the threads only show the leads found at the crime scene; the interrogations will add the rest. Click a card to go back to it.</p>
+  <p class="prose">All the evidence, pinned on one board. A red thread ties a piece of evidence to the suspect it points to, and each stamp shows where the interrogation ended. Click a card to go back to it.</p>
   <div class="board board--verdict" id="verdict-board" data-threads='{{ site.data.verdicts.threads | jsonify }}'>
     <svg class="threads" aria-hidden="true"></svg>
     <a class="pinned" data-card="exhibit-a" href="#chart-spy"><span class="paper-label">Exhibit A</span>SPY: the night earns, the day loses</a>
-    <a class="pinned" data-card="exhibit-b" href="#chart-gaps"><span class="paper-label">Exhibit B</span>The same crime, everywhere</a>
-    <a class="pinned" data-card="exhibit-c" href="#chart-covid"><span class="paper-label">Exhibit C</span>The crash happened at night</a>
     <a class="pinned" data-card="exhibit-d" href="#chart-intervals"><span class="paper-label">Exhibit D</span>Not chance, partly dividends</a>
     <a class="pinned" data-card="report" href="#scene"><span class="paper-label">Police report</span>The most traded stocks carry the gap</a>
-    <a class="pinned" data-card="exhibit-h" href="#chart-rolling"><span class="paper-label">Exhibit H</span>Twenty-two years of nights</a>
+    <a class="pinned" data-card="exhibit-l" href="#lineup"><span class="paper-label">Exhibit L</span>The crowd's nights carry {{ v.crowd_ratio }} times their share</a>
+    <a class="pinned" data-card="exhibit-m" href="#chart-before-after"><span class="paper-label">Exhibit M</span>The crime moved to small stocks</a>
+    <a class="pinned" data-card="exhibit-o" href="#chart-clues"><span class="paper-label">Exhibit O</span>The witness reads the close, not the news</a>
+    <a class="pinned" data-card="exhibit-k" href="#costs"><span class="paper-label">Exhibit K</span>Too costly to rob</a>
     {% for s in site.data.verdicts.suspects %}
     <a class="pinned pinned--suspect" data-card="{{ s.id }}" href="#{{ s.id }}"><span class="paper-label">Suspect</span><span class="name">{{ s.name }}</span>{% include stamp.html state=s.state text=s.stamp %}</a>
     {% endfor %}
-    <a class="pinned pinned--cold" data-card="cold-case" href="#suspects"><span class="paper-label">Cold case</span>The ETF riddle{% include stamp.html state="open" text="Open" %}</a>
   </div>
-  <div class="paper-box">
-    <p class="callback" id="verdict-callback"
-       data-none="Did the night really pay? Here is what it leaves after trading costs."
-       data-night="You bet on the night. Here is what it would have left you after costs."
-       data-day="You bet on the day. The night would have paid. But after costs?">Did the night really pay? Here is what it leaves after trading costs.</p>
-    <label for="cost">Trading cost per round trip: <span id="cost-label">2 bp</span></label>
-    <input id="cost" type="range" min="0" max="20" step="1" value="2" aria-describedby="cost-help">
-    <p id="cost-help" class="small">One basis point (bp) is 0.01% of the amount traded. A night-only investor buys at every close and sells at every open.</p>
-    <p>Your night dollar after costs: <strong>[computed in the verdict]</strong></p>
-    <p class="small">[Then the selective strategy (machine learning) and the final ruling.]</p>
-  </div>
+
+  <article class="report ruling">
+    <p class="paper-label">The ruling</p>
+    <p>The night beats the day, and it has for twenty-two years. The crime has not stopped: it has left the large stocks for the small ones.</p>
+    <p>The prime suspect is the crowd. The nights after a burst of attention carry about {{ v.crowd_ratio }} times their share of the gap, even without news, and the witness points the same way: a close pushed down predicts the night better than any filing. News is an accomplice. Risk is cleared of the night, and so are the macro releases.</p>
+    <p>The witness found one more lead: stocks that close at the bottom of their day rebound at night. Part of it may be the bid-ask spread itself, the last trade of the day landing on the buyers' price. We did not question it with its own test: it is a lead for the next investigation, not a new suspect.</p>
+    <p>But we only see associations: the confused-ticker test could not prove that the crowd alone moves prices. And the loot is out of reach. It sits in small stocks and in nights that cost about as much to trade as they earn.</p>
+    <p class="callback" data-bet-callback
+       data-none="Nobody can cash the night."
+       data-night="You bet on the night: you were right about the crime. But the market keeps the loot."
+       data-day="You bet on the day: the night was the better bet, but nobody could have cashed it.">Nobody can cash the night.</p>
+  </article>
+  <p class="closing">Case closed: a prime suspect, no confession, and a loot nobody can collect.</p>
+  {% include forensics-box.html text="The suspects are compared in VII.1, the change after 2009 in VII.2, the trading costs and the witness in VII.3, and the ruling with its limits in VII.4. Our data has no bid and ask prices, so profits are break-even costs and estimated spreads; only securities still listed in 2020 are in the data, which flatters every strategy; all results are associations, not causes." section="Part VII" %}
 </section>

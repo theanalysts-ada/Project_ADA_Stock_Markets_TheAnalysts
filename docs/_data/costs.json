@@ -4,6 +4,9 @@
   "quiet_net": "-24.4",
   "all_spread": "16.4",
   "large_spread": "7.0",
-  "best_net": "-14.8",
+  "model_large_gross": "17.4",
+  "model_large_spread": "6.3",
+  "model_large_net": "-2.6",
+  "best_net": "-2.6",
   "worst_net": "-27.1"
 }

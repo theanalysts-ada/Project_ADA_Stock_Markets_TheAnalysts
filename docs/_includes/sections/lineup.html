@@ -1,0 +1,25 @@
+{% comment %}
+The identity parade (07:00), notebook Part VII.1. Owner: Sara.
+Numbers come from docs/_data/verdict.json, written by scripts/export_verdict_story.py.
+{% endcomment %}
+{% assign v = site.data.verdict %}
+<section class="chapter" id="lineup" data-clock="07:00" aria-labelledby="lineup-title">
+  <p class="clock">07:00 · The verdict · The line-up</p>
+  <h2 id="lineup-title">All the suspects, side by side</h2>
+  <p class="prose">Each suspect was questioned with its own test. Now they stand in the same line-up, in front of the same height chart. Every day, the night − day gap of the average stock splits exactly between the stocks of each suspect: the nights after an attention spike, the nights near an 8-K, the nights of a macro release, the long weekend closures. A suspect's height is the share of the gap its nights earn, divided by their share of all the nights. An innocent suspect earns its fair share and stands at ×1. The taller, the more guilty. Click a suspect to read its record.</p>
+  <div class="btn-row" id="parade-measure" role="group" aria-label="What the height measures">
+    <button type="button" class="btn" data-measure="gap" aria-pressed="true">Night − day gap</button>
+    <button type="button" class="btn" data-measure="night_return" aria-pressed="false">Night only</button>
+  </div>
+  <figure class="exhibit">
+    <p class="exhibit-label">Exhibit L · 07:00 · The identity parade</p>
+    <h3>The nights of the crowd carry 7 times their share of the gap</h3>
+    <div class="parade" id="parade" role="group" aria-label="Line-up: each suspect's height is its share of the night minus day gap divided by its share of the stock-nights."></div>
+    <p class="rap-sheet" id="rap-sheet" aria-live="polite"></p>
+    <figcaption>Equal-weighted stocks with 8-K data, 2003–2020. Height: the suspect's share of the night − day gap (or of the night return) divided by its share of all stock-nights. Orange dashed line: the fair share (×1). Suspects can overlap.</figcaption>
+  </figure>
+  <p class="prose">The crowd is far ahead of everyone. The nights after an attention spike are only {{ v.crowd_nights }}% of the stock-nights, but they carry {{ v.crowd_gap }}% of the gap, and the quiet ones, with no 8-K, still carry {{ v.quiet_gap }}% on {{ v.quiet_nights }}%. News is an accomplice: {{ v.news_gap }}% of the gap on {{ v.news_nights }}% of the nights. Risk looks guilty too, but switch to the night only and it shrinks below the fair-share line: weekend nights earn no more than the others ({{ v.risk_night_return }}% of the night return on {{ v.risk_nights }}% of the nights). Its gap comes from the Monday session that follows, which loses money.</p>
+  {% include stamp.html state="verdict" text="Prime suspect: the crowd" %}
+  {% include forensics-box.html text="Each day, the return of the equal-weighted portfolio is the mean over its stocks, so it splits exactly into the part earned by the stocks of each suspect. Risk nights follow a closure longer than a weekday night; news nights have an 8-K within two sessions; macro nights have a jobs or CPI release before the open or an FOMC decision during the session; crowd nights follow a day with three times the usual volume. The intervals of the record use blocks of 21 trading days." section="Part VII.1" %}
+  <script src="{{ '/assets/js/verdict.js' | relative_url }}" defer></script>
+</section>

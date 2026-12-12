@@ -5,22 +5,24 @@
 suspects:
   - id: risk
     name: Risk
-    state: pending
-    stamp: Under interrogation
+    state: verdict
+    stamp: Not guilty of the night
   - id: news
     name: News
-    state: pending
-    stamp: Under interrogation
+    state: verdict
+    stamp: Accomplice
   - id: crowd
     name: The crowd
     state: verdict
     stamp: Prime suspect
 
-# Red threads on the verdict board: pairs of card ids. Card ids are exhibit-a, exhibit-b,
-# exhibit-c, exhibit-d, exhibit-h, report, risk, news, crowd and cold-case.
-# For now, only the leads stated in Part II: the most traded stocks carry the gap
-# (a lead for news and the crowd), and the ETF gap is still unexplained.
+# Red threads on the verdict board: pairs of card ids. Card ids are exhibit-a, exhibit-d, report,
+# exhibit-l, exhibit-m, exhibit-o, exhibit-k, risk, news and crowd.
+# The most traded stocks carry the gap (Part II), the identity parade (VII.1) and the witness (VII.3)
+# point to the crowd; news is an accomplice.
 threads:
   - [report, news]
   - [report, crowd]
-  - [exhibit-b, cold-case]
+  - [exhibit-l, crowd]
+  - [exhibit-l, news]
+  - [exhibit-o, crowd]

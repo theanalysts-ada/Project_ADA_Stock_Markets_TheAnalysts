@@ -26,11 +26,19 @@
     },
     {
       "strategy": "Model's top 10 %",
-      "gross": 8.6,
-      "spread": 8.8,
-      "net": -14.8,
-      "net_low": -17.7,
-      "net_high": -12.3
+      "gross": 34.9,
+      "spread": 19.5,
+      "net": -5.2,
+      "net_low": -7.5,
+      "net_high": -3.3
+    },
+    {
+      "strategy": "Model's top 10 %, large stocks",
+      "gross": 17.4,
+      "spread": 6.3,
+      "net": -2.6,
+      "net_low": -5.6,
+      "net_high": -0.3
     }
   ]
 }

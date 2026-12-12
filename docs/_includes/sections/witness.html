@@ -1,0 +1,71 @@
+{% comment %}
+The witness (08:00), notebook Part VII.3a to VII.3c. Owner: Sara.
+Numbers come from docs/_data/verdict.json, written by scripts/export_verdict_story.py.
+{% endcomment %}
+{% assign v = site.data.verdict %}
+<section class="chapter" id="witness" data-clock="08:00" aria-labelledby="witness-title">
+  <p class="clock">08:00 · The verdict · The witness</p>
+  <h2 id="witness-title">Can anyone pick the nights that pay?</h2>
+  <p class="prose">Say you want the loot. The simplest plan: every evening you buy at the close, every morning you sell at the open. But each round trip costs a little: fees, and the gap between the price at which you buy and the price at which you sell. You start with $1 in 1998. Move the cost and watch what is left in 2020.</p>
+
+  <div class="paper-box" id="cost-box">
+    <p class="callback" id="verdict-callback"
+       data-none="Did the night really pay? Here is what it leaves after trading costs."
+       data-night="You bet on the night. Here is what it would have left you after costs."
+       data-day="You bet on the day. The night would have paid. But after costs?">Did the night really pay? Here is what it leaves after trading costs.</p>
+    <label for="cost">Trading cost per round trip: <span id="cost-label">2 bp</span></label>
+    <input id="cost" type="range" min="0" max="20" step="1" value="2" aria-describedby="cost-help">
+    <p id="cost-help" class="small">One basis point (bp) is 0.01% of the amount traded. A night-only investor pays it every night, about 5,600 times from 1998 to 2020. Buy-and-hold trades once, so it pays almost nothing.</p>
+    <dl class="cost-rows" id="cost-rows" aria-live="polite"></dl>
+  </div>
+  <p class="prose">A few basis points are enough to lose: trading SPY every night only makes money if a round trip costs less than {{ v.spy_be }} bp [{{ v.spy_be_low }}; {{ v.spy_be_high }}]. Trading every night is too expensive. To profit, you would have to trade only on the nights that pay, and on the stocks that pay. Can anyone tell them apart at 16:00? We called a witness.</p>
+
+  <h3>The witness: a model that reads the market at 16:00</h3>
+  <p class="prose">The witness is a machine learning model. Every evening at the close, it looks at about 2,500 stocks and ranks them: which ones will do better than the average stock tonight? It only sees what is known at 16:00. It is trained on past years only, then tested on each year from 2006 to 2020, like an investor who could not see the future.</p>
+  <div class="cards">
+    <article class="case-card"><p class="paper-label">1 · 16:00</p><p class="name">It reads the clues</p><p>Where each stock closed in the range of its day, its return of the day, its recent nights, its volume, the 8-Ks and spikes of the interrogations: {{ v.n_rows }} million stock-nights in total.</p></article>
+    <article class="case-card"><p class="paper-label">2 · The model</p><p class="name">It ranks the stocks</p><p>A gradient boosting model (scikit-learn's HistGradientBoostingClassifier, the same family as XGBoost): 300 small decision trees, each one correcting the errors of the previous ones. It gives each stock a probability of beating the average stock tonight. The first witness was a simple logistic regression; we tried 13 models in all.</p></article>
+    <article class="case-card"><p class="paper-label">3 · 09:30</p><p class="name">We check</p><p>The next morning, did the stocks it ranked high beat the others? We count, night after night, on years it never saw.</p></article>
+  </div>
+
+  <div class="game" id="game" aria-labelledby="game-title" data-right="{{ v.auc_right }}">
+    <p class="paper-label">Optional · Play the witness</p>
+    <h3 id="game-title">Can you beat the witness?</h3>
+    <p class="small">A real evening, two large stocks and their clues at 16:00. Which one will have the better night? Pick one and confirm; then you see which one the witness chose (the stock with the higher probability) and what really happened. Or just scroll on: the story continues below.</p>
+    <div class="game-board" id="game-board">
+      <noscript><p class="chart-fallback">The game needs JavaScript.</p></noscript>
+    </div>
+    <p class="game-result" id="game-result" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn--night" id="game-confirm" disabled>Confirm my choice</button>
+      <button type="button" class="btn" id="game-next">Another evening</button>
+      <button type="button" class="btn" id="game-reveal">Just show me the answer</button>
+    </div>
+    <p class="game-score" id="game-score" aria-live="polite"></p>
+  </div>
+
+  {% include exhibit.html id="chart-auc" label="Exhibit N · 08:00 · The verdict · The witness's record"
+     title="The sharper witness beats a coin toss every single year"
+     aria="Bar chart: AUC of the first witness and of the sharper witness each test year from 2006 to 2020, with the coin toss at 0.5."
+     height=340 caption="AUC of each test year: the chance that the witness ranks a stock that beat the average stock above one that did not. 0.5 is a coin toss." %}
+  <p class="prose">One night, the witness is often wrong, as you may have seen. But over {{ v.n_nights }} nights it ranks the right stock first {{ v.auc_right }}% of the time [{{ v.auc_low }}; {{ v.auc_high }}], and it beats the coin on {{ v.nights_above }}% of the nights and in every one of the 15 years. If it were guessing, 15 good years in a row would happen once in about 33,000 tries. The first witness, a logistic regression, barely beat the coin ({{ v.auc_logit }}).</p>
+
+  {% include exhibit.html id="chart-clues" label="Exhibit O · 08:00 · What the witness looks at"
+     title="It reads the close, not the news"
+     aria="Bar chart: drop in the witness's skill when each clue is shuffled, for the eight most useful clues."
+     height=340 caption="Drop in AUC when one clue is shuffled, for the model trained before 2020 and tested on 2020." %}
+  <p class="prose">The witness mostly watches how the stock closed: a stock that ends the day near its low, or that fell during the day, tends to have a better night than the others. Next come its past nights: stocks that gained at night keep gaining at night. The 8-Ks, the spikes and the macro releases add almost nothing once these are known.</p>
+
+  {% include exhibit.html id="chart-morning" label="Exhibit P · 08:00 · The night and the morning after"
+     title="The witness's stocks gain at night, then give half of it back the next day"
+     aria="Bar chart: mean return during the night and during the next session for every stock and for the witness's top 10 percent."
+     height=320 caption="Mean return per night and during the next session, 2006–2020, in basis points. Large stocks: the most traded fifth of the stocks of the night." %}
+  <p class="prose">Now follow the witness's advice. Every evening, buy the 10% of large stocks it ranks highest, and sell them the next morning. Overnight, they gain {{ v.large_night }} bp on average, five times more than the average stock: you could pay up to {{ v.large_be }} bp per round trip and still make money [{{ v.large_low }}; {{ v.large_high }}], against {{ v.all_be }} bp when you buy every stock. But keep them one more day and they lose {{ v.large_after | remove: '-' }} bp, about half of the night. The witness does not find better companies: it finds stocks whose price closed too low, bounced back at the open, then fell back again. You have to sell at the open.</p>
+  {% include exhibit.html id="chart-periods" label="Exhibit Q · 08:00 · A shrinking margin"
+     title="The witness's edge is melting"
+     aria="Bar chart: break-even cost of the witness's top 10 percent of large stocks in 2006-2010, 2011-2015 and 2016-2020, with 95 percent intervals."
+     height=280 caption="Highest cost per round trip at which the witness's top 10% of large stocks still breaks even, in basis points, with 95% intervals (blocks of 21 trading days)." %}
+  <p class="prose">And this margin is melting. The witness could pay about 24 bp per round trip in 2006–2010, but only about 10 in 2016–2020. As in Exhibit M, the crime shrinks where the money is. The last question is the real price of a trade: the next chapter puts a price tag on each stock.</p>
+  {% include stamp.html state="verdict" text="Weak but honest witness" %}
+  {% include forensics-box.html text="The witness predicts whether a stock beats the mean stock of the night. Its clues are known at 16:00: the position of the close in the day's range, the returns of the day and of past nights, volatility, price, volume, recent 8-Ks, spikes and macro releases. Each year from 2006 it is trained on 3 million earlier stock-nights and tests the new year (walk-forward). The skill is measured night by night with a block bootstrap. We tried 13 models, from logistic regressions to gradient boosting, all in scripts/witness_search.py." section="Part VII.3" %}
+</section>

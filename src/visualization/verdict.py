@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.visualization.plots import BUY_HOLD, ETF, NIGHT, STOCK
+from src.visualization.plots import BUY_HOLD, DAY, ETF, NIGHT, STOCK
 
 
 def plot_wealth_after_costs(series, title):
@@ -35,10 +35,40 @@ def plot_witness(auc, coefs, title):
     return fig
 
 
+def plot_lineup(table, title):
+    """Figure V0: share of the stock-nights, of the night return and of the night - day gap of each suspect."""
+    t = table.drop("All stock-nights").iloc[::-1]
+    y = np.arange(len(t))
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    for k, (col, color) in enumerate([("share of the nights (%)", BUY_HOLD), ("share of the night return (%)", STOCK),
+                                      ("share of the gap (%)", NIGHT)]):
+        ax.barh(y + 0.27 * (1 - k), t[col], height=0.27, color=color, label=col.replace(" (%)", "").capitalize())
+    ax.axvline(0, color="black", lw=0.8)
+    ax.set(yticks=y, yticklabels=t.index, xlabel="%", title=title)
+    ax.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3)
+    return fig
+
+
+def plot_sharper_witness(auc_old, auc_new, importance, title):
+    """Figure V3: AUC of the two models each test year, and the clues the new model relies on most."""
+    fig, (left, right) = plt.subplots(1, 2, figsize=(12, 4.6), layout="constrained")
+    left.bar(auc_old.index - 0.2, auc_old, width=0.4, color=BUY_HOLD, label="Logistic regression")
+    left.bar(auc_new.index + 0.2, auc_new, width=0.4, color=NIGHT, label="Gradient boosting")
+    left.axhline(0.5, color="black", lw=0.8)
+    left.set(ylim=(0.45, 0.6), xticks=auc_new.index[::2], title="Predictive power (0.5 = coin toss)",
+             xlabel="Test year", ylabel="AUC")
+    left.legend(fontsize=9)
+    top = importance.sort_values().tail(10)
+    right.barh(top.index, top, color=NIGHT)
+    right.set(title="Most useful clues, 2020", xlabel="Drop in AUC when the clue is shuffled")
+    fig.suptitle(title)
+    return fig
+
+
 def plot_strategies(books, title, cost_bp=5):
     """Figure V3: value of $1 for each strategy, without costs and after cost_bp per round trip."""
     fig, ax = plt.subplots()
-    for (name, r), color in zip(books.items(), [BUY_HOLD, STOCK, ETF, NIGHT]):
+    for (name, r), color in zip(books.items(), [BUY_HOLD, STOCK, ETF, NIGHT, DAY]):
         held, r = r.notna(), r.fillna(0)  # no stock held: cash, no cost
         ax.plot(r.index, (1 + r).cumprod(), color=color, label=f"{name}, no cost")
         ax.plot(r.index, ((1 + r) * (1 - cost_bp / 1e4 * held)).cumprod(), color=color, ls="--",

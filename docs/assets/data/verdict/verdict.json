@@ -1,0 +1,1160 @@
+{
+ "lineup": [
+  {
+   "suspect": "Risk",
+   "nights": 21.7,
+   "night_return": 18.8,
+   "gap": 58.1,
+   "earned": 4.89,
+   "low": 0.92,
+   "high": 9.57,
+   "ratio": 2.68
+  },
+  {
+   "suspect": "News",
+   "nights": 20.5,
+   "night_return": 24.8,
+   "gap": 36.3,
+   "earned": 3.06,
+   "low": 1.3,
+   "high": 5.0,
+   "ratio": 1.78
+  },
+  {
+   "suspect": "Macro",
+   "nights": 12.4,
+   "night_return": 22.4,
+   "gap": 8.4,
+   "earned": 0.71,
+   "low": -2.18,
+   "high": 3.47,
+   "ratio": 0.68
+  },
+  {
+   "suspect": "Crowd",
+   "nights": 2.2,
+   "night_return": 8.4,
+   "gap": 16.3,
+   "earned": 1.37,
+   "low": 1.08,
+   "high": 1.72,
+   "ratio": 7.24
+  },
+  {
+   "suspect": "Crowd, no 8-K",
+   "nights": 1.3,
+   "night_return": 5.8,
+   "gap": 9.7,
+   "earned": 0.82,
+   "low": 0.61,
+   "high": 1.09,
+   "ratio": 7.58
+  },
+  {
+   "suspect": "No suspect",
+   "nights": 51.8,
+   "night_return": 42.3,
+   "gap": 10.1,
+   "earned": 0.85,
+   "low": -3.5,
+   "high": 6.0,
+   "ratio": 0.19
+  }
+ ],
+ "stopped": [
+  {
+   "book": "SPY",
+   "before": 15.8,
+   "after": -0.9,
+   "change": -16.6,
+   "low": -31.9,
+   "high": -0.5
+  },
+  {
+   "book": "Stocks, weighted by traded value",
+   "before": 29.0,
+   "after": 8.9,
+   "change": -20.1,
+   "low": -36.2,
+   "high": -3.2
+  },
+  {
+   "book": "ETFs, weighted by traded value",
+   "before": 25.9,
+   "after": 3.2,
+   "change": -22.7,
+   "low": -37.6,
+   "high": -5.6
+  },
+  {
+   "book": "Stocks, equal-weighted",
+   "before": 5.8,
+   "after": 9.6,
+   "change": 3.8,
+   "low": -7.9,
+   "high": 17.0
+  }
+ ],
+ "wealth": {
+  "SPY": {
+   "night": 4.7422,
+   "nights": 5598,
+   "buy_hold": 3.8
+  },
+  "Stocks": {
+   "night": 8.0313,
+   "nights": 5598,
+   "buy_hold": 9.66
+  },
+  "Witness": {
+   "night": 425.8013,
+   "nights": 3586
+  }
+ },
+ "auc": {
+  "years": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020
+  ],
+  "logit": [
+   0.53,
+   0.52,
+   0.514,
+   0.518,
+   0.525,
+   0.494,
+   0.525,
+   0.53,
+   0.524,
+   0.506,
+   0.509,
+   0.536,
+   0.524,
+   0.519,
+   0.491
+  ],
+  "boost": [
+   0.589,
+   0.582,
+   0.559,
+   0.581,
+   0.577,
+   0.575,
+   0.58,
+   0.588,
+   0.569,
+   0.563,
+   0.568,
+   0.573,
+   0.561,
+   0.561,
+   0.564
+  ]
+ },
+ "importance": [
+  {
+   "clue": "Where it closed in the day's range",
+   "drop": 0.0407
+  },
+  {
+   "clue": "Return of the day",
+   "drop": 0.0211
+  },
+  {
+   "clue": "Mean night, last year",
+   "drop": 0.0045
+  },
+  {
+   "clue": "Last night",
+   "drop": 0.004
+  },
+  {
+   "clue": "High–low range of the day",
+   "drop": 0.0035
+  },
+  {
+   "clue": "Dollars traded",
+   "drop": 0.0033
+  },
+  {
+   "clue": "Abnormal volume",
+   "drop": 0.0033
+  },
+  {
+   "clue": "The night before",
+   "drop": 0.0032
+  }
+ ],
+ "night_after": [
+  {
+   "strategy": "Every stock",
+   "night": 3.6,
+   "after": 0.8
+  },
+  {
+   "strategy": "Witness's top 10 %",
+   "night": 34.9,
+   "after": -14.8
+  },
+  {
+   "strategy": "Witness's top 10 %, large stocks",
+   "night": 17.4,
+   "after": -9.4
+  }
+ ],
+ "periods": [
+  {
+   "period": "2006–2010",
+   "be": 24.0,
+   "low": 19.6,
+   "high": 28.6
+  },
+  {
+   "period": "2011–2015",
+   "be": 15.4,
+   "low": 12.5,
+   "high": 18.4
+  },
+  {
+   "period": "2016–2020",
+   "be": 10.1,
+   "low": 5.5,
+   "high": 15.1
+  }
+ ],
+ "pairs": [
+  {
+   "date": "2017-06-19",
+   "stocks": [
+    {
+     "ticker": "WBA",
+     "name": "Walgreens Boots Alliance",
+     "close": 99.0,
+     "day": 1.08,
+     "nights": -2.7,
+     "night": 0.0,
+     "score": 0.4276
+    },
+    {
+     "ticker": "CHTR",
+     "name": "Charter Communications",
+     "close": 6.0,
+     "day": -0.51,
+     "nights": 5.1,
+     "night": -0.68,
+     "score": 0.5468
+    }
+   ]
+  },
+  {
+   "date": "2015-02-26",
+   "stocks": [
+    {
+     "ticker": "PG",
+     "name": "Procter & Gamble Company (The)",
+     "close": 32.0,
+     "day": -0.29,
+     "nights": 16.3,
+     "night": -0.18,
+     "score": 0.5155
+    },
+    {
+     "ticker": "SLB",
+     "name": "Schlumberger N.V.",
+     "close": 46.0,
+     "day": -0.7,
+     "nights": 8.3,
+     "night": 0.1,
+     "score": 0.4804
+    }
+   ]
+  },
+  {
+   "date": "2018-01-10",
+   "stocks": [
+    {
+     "ticker": "UTX",
+     "name": "United Technologies Corporation",
+     "close": 66.0,
+     "day": 0.58,
+     "nights": 45.0,
+     "night": -0.11,
+     "score": 0.5804
+    },
+    {
+     "ticker": "ABBV",
+     "name": "AbbVie Inc.",
+     "close": 50.0,
+     "day": 0.04,
+     "nights": 7.4,
+     "night": 0.39,
+     "score": 0.5032
+    }
+   ]
+  },
+  {
+   "date": "2016-12-28",
+   "stocks": [
+    {
+     "ticker": "F",
+     "name": "Ford Motor Company",
+     "close": 13.0,
+     "day": -0.97,
+     "nights": 14.2,
+     "night": -0.0,
+     "score": 0.4925
+    },
+    {
+     "ticker": "HON",
+     "name": "Honeywell International Inc.",
+     "close": 3.0,
+     "day": -1.22,
+     "nights": -3.6,
+     "night": 0.32,
+     "score": 0.5389
+    }
+   ]
+  },
+  {
+   "date": "2013-08-01",
+   "stocks": [
+    {
+     "ticker": "AGNC",
+     "name": "AGNC Investment Corp.",
+     "close": 2.0,
+     "day": -2.25,
+     "nights": 25.1,
+     "night": 1.76,
+     "score": 0.6051
+    },
+    {
+     "ticker": "XOM",
+     "name": "Exxon Mobil Corporation",
+     "close": 80.0,
+     "day": 0.04,
+     "nights": 5.8,
+     "night": -0.29,
+     "score": 0.4335
+    }
+   ]
+  },
+  {
+   "date": "2007-06-18",
+   "stocks": [
+    {
+     "ticker": "PGR",
+     "name": "Progressive Corporation (The)",
+     "close": 12.0,
+     "day": -0.42,
+     "nights": -14.0,
+     "night": 0.3,
+     "score": 0.4874
+    },
+    {
+     "ticker": "DVN",
+     "name": "Devon Energy Corporation",
+     "close": 76.0,
+     "day": 1.25,
+     "nights": 26.0,
+     "night": -1.23,
+     "score": 0.5402
+    }
+   ]
+  },
+  {
+   "date": "2014-02-18",
+   "stocks": [
+    {
+     "ticker": "CAT",
+     "name": "Caterpillar",
+     "close": 65.0,
+     "day": 0.74,
+     "nights": 12.2,
+     "night": -0.38,
+     "score": 0.4263
+    },
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 23.0,
+     "day": -0.35,
+     "nights": -1.4,
+     "night": -0.17,
+     "score": 0.5409
+    }
+   ]
+  },
+  {
+   "date": "2017-11-27",
+   "stocks": [
+    {
+     "ticker": "JNJ",
+     "name": "Johnson & Johnson",
+     "close": 75.0,
+     "day": 0.43,
+     "nights": -3.1,
+     "night": 0.14,
+     "score": 0.4766
+    },
+    {
+     "ticker": "CI",
+     "name": "Cigna Corporation",
+     "close": 3.0,
+     "day": -0.49,
+     "nights": 21.7,
+     "night": 0.42,
+     "score": 0.5656
+    }
+   ]
+  },
+  {
+   "date": "2013-01-11",
+   "stocks": [
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 88.0,
+     "day": 0.49,
+     "nights": -2.2,
+     "night": -0.31,
+     "score": 0.3373
+    },
+    {
+     "ticker": "CSCO",
+     "name": "Cisco Systems",
+     "close": 83.0,
+     "day": 0.39,
+     "nights": -8.0,
+     "night": 0.98,
+     "score": 0.381
+    }
+   ]
+  },
+  {
+   "date": "2010-07-20",
+   "stocks": [
+    {
+     "ticker": "FCX",
+     "name": "Freeport-McMoRan",
+     "close": 83.0,
+     "day": 6.03,
+     "nights": 29.3,
+     "night": 5.07,
+     "score": 0.634
+    },
+    {
+     "ticker": "NEM",
+     "name": "Newmont Corporation",
+     "close": 87.0,
+     "day": 3.22,
+     "nights": -0.1,
+     "night": 0.51,
+     "score": 0.477
+    }
+   ]
+  },
+  {
+   "date": "2006-07-11",
+   "stocks": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 77.0,
+     "day": 0.98,
+     "nights": 5.7,
+     "night": -0.86,
+     "score": 0.5968
+    },
+    {
+     "ticker": "MO",
+     "name": "Altria Group",
+     "close": 77.0,
+     "day": 0.26,
+     "nights": 14.8,
+     "night": 0.06,
+     "score": 0.4826
+    }
+   ]
+  },
+  {
+   "date": "2009-02-13",
+   "stocks": [
+    {
+     "ticker": "WBA",
+     "name": "Walgreens Boots Alliance",
+     "close": 3.0,
+     "day": -3.97,
+     "nights": -8.7,
+     "night": -1.53,
+     "score": 0.5072
+    },
+    {
+     "ticker": "EOG",
+     "name": "EOG Resources",
+     "close": 21.0,
+     "day": -1.36,
+     "nights": -10.2,
+     "night": -2.71,
+     "score": 0.4484
+    }
+   ]
+  },
+  {
+   "date": "2006-01-09",
+   "stocks": [
+    {
+     "ticker": "OXY",
+     "name": "Occidental Petroleum Corporation",
+     "close": 96.0,
+     "day": 0.64,
+     "nights": 28.6,
+     "night": -0.43,
+     "score": 0.4734
+    },
+    {
+     "ticker": "KSS",
+     "name": "Kohl's Corporation",
+     "close": 48.0,
+     "day": -0.27,
+     "nights": 9.6,
+     "night": -0.05,
+     "score": 0.5875
+    }
+   ]
+  },
+  {
+   "date": "2008-12-30",
+   "stocks": [
+    {
+     "ticker": "AA",
+     "name": "Alcoa Corporation",
+     "close": 99.0,
+     "day": 8.42,
+     "nights": 82.2,
+     "night": -0.28,
+     "score": 0.5362
+    },
+    {
+     "ticker": "BMY",
+     "name": "Bristol-Myers Squibb Company",
+     "close": 96.0,
+     "day": 0.88,
+     "nights": 56.7,
+     "night": 0.35,
+     "score": 0.4614
+    }
+   ]
+  },
+  {
+   "date": "2015-09-16",
+   "stocks": [
+    {
+     "ticker": "FB",
+     "name": "Facebook",
+     "close": 85.0,
+     "day": 0.59,
+     "nights": -22.8,
+     "night": -0.09,
+     "score": 0.404
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc.",
+     "close": 57.0,
+     "day": -0.0,
+     "nights": 20.9,
+     "night": 0.3,
+     "score": 0.5137
+    }
+   ]
+  },
+  {
+   "date": "2019-08-19",
+   "stocks": [
+    {
+     "ticker": "INTC",
+     "name": "Intel Corporation",
+     "close": 34.0,
+     "day": -0.48,
+     "nights": -16.5,
+     "night": -0.42,
+     "score": 0.4912
+    },
+    {
+     "ticker": "MELI",
+     "name": "MercadoLibre",
+     "close": 14.0,
+     "day": -5.35,
+     "nights": -18.7,
+     "night": 0.0,
+     "score": 0.5013
+    }
+   ]
+  },
+  {
+   "date": "2007-05-17",
+   "stocks": [
+    {
+     "ticker": "SLM",
+     "name": "SLM Corporation",
+     "close": 100.0,
+     "day": 1.21,
+     "nights": -9.6,
+     "night": -0.0,
+     "score": 0.3456
+    },
+    {
+     "ticker": "PEP",
+     "name": "PepsiCo",
+     "close": 62.0,
+     "day": 0.06,
+     "nights": 3.8,
+     "night": 0.41,
+     "score": 0.366
+    }
+   ]
+  },
+  {
+   "date": "2006-05-17",
+   "stocks": [
+    {
+     "ticker": "COP",
+     "name": "ConocoPhillips",
+     "close": 25.0,
+     "day": -1.76,
+     "nights": -9.6,
+     "night": 0.73,
+     "score": 0.5735
+    },
+    {
+     "ticker": "KO",
+     "name": "Coca-Cola Company (The)",
+     "close": 45.0,
+     "day": -0.48,
+     "nights": 4.1,
+     "night": 0.07,
+     "score": 0.4177
+    }
+   ]
+  },
+  {
+   "date": "2007-08-01",
+   "stocks": [
+    {
+     "ticker": "CVS",
+     "name": "CVS Health Corporation",
+     "close": 49.0,
+     "day": 1.98,
+     "nights": 4.5,
+     "night": 2.7,
+     "score": 0.5301
+    },
+    {
+     "ticker": "ADSK",
+     "name": "Autodesk",
+     "close": 79.0,
+     "day": 3.6,
+     "nights": -32.0,
+     "night": -1.81,
+     "score": 0.4603
+    }
+   ]
+  },
+  {
+   "date": "2018-01-18",
+   "stocks": [
+    {
+     "ticker": "AGN",
+     "name": "Allergan plc Ordinary Shares",
+     "close": 92.0,
+     "day": 1.34,
+     "nights": 20.9,
+     "night": 0.68,
+     "score": 0.4936
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corporation",
+     "close": 44.0,
+     "day": 0.33,
+     "nights": 24.3,
+     "night": 0.04,
+     "score": 0.5669
+    }
+   ]
+  },
+  {
+   "date": "2006-05-04",
+   "stocks": [
+    {
+     "ticker": "XOM",
+     "name": "Exxon Mobil Corporation",
+     "close": 28.0,
+     "day": -0.72,
+     "nights": -2.8,
+     "night": 0.93,
+     "score": 0.5259
+    },
+    {
+     "ticker": "CSCO",
+     "name": "Cisco Systems",
+     "close": 90.0,
+     "day": 1.58,
+     "nights": 1.7,
+     "night": 0.14,
+     "score": 0.4409
+    }
+   ]
+  },
+  {
+   "date": "2017-10-02",
+   "stocks": [
+    {
+     "ticker": "GM",
+     "name": "General Motors Company",
+     "close": 80.0,
+     "day": 2.78,
+     "nights": 30.3,
+     "night": 2.3,
+     "score": 0.507
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corporation",
+     "close": 44.0,
+     "day": -0.13,
+     "nights": 2.9,
+     "night": 0.08,
+     "score": 0.5373
+    }
+   ]
+  },
+  {
+   "date": "2012-12-20",
+   "stocks": [
+    {
+     "ticker": "VLO",
+     "name": "Valero Energy Corporation",
+     "close": 100.0,
+     "day": 0.79,
+     "nights": 1.3,
+     "night": -1.31,
+     "score": 0.4416
+    },
+    {
+     "ticker": "CVX",
+     "name": "Chevron Corporation",
+     "close": 72.0,
+     "day": 0.35,
+     "nights": 13.3,
+     "night": -0.73,
+     "score": 0.5022
+    }
+   ]
+  },
+  {
+   "date": "2016-08-10",
+   "stocks": [
+    {
+     "ticker": "BKNG",
+     "name": "Booking Holdings Inc.",
+     "close": 48.0,
+     "day": -0.33,
+     "nights": 7.3,
+     "night": 0.18,
+     "score": 0.446
+    },
+    {
+     "ticker": "WDC",
+     "name": "Western Digital Corporation",
+     "close": 3.0,
+     "day": -4.95,
+     "nights": -6.4,
+     "night": 0.51,
+     "score": 0.5981
+    }
+   ]
+  },
+  {
+   "date": "2015-02-05",
+   "stocks": [
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 54.0,
+     "day": -0.4,
+     "nights": 13.6,
+     "night": 0.81,
+     "score": 0.5095
+    },
+    {
+     "ticker": "INTC",
+     "name": "Intel Corporation",
+     "close": 91.0,
+     "day": 0.77,
+     "nights": -14.8,
+     "night": -0.06,
+     "score": 0.4804
+    }
+   ]
+  },
+  {
+   "date": "2010-10-05",
+   "stocks": [
+    {
+     "ticker": "IRM",
+     "name": "Iron Mountain Incorporated (Delaware)Common Stock REIT",
+     "close": 30.0,
+     "day": -4.17,
+     "nights": 11.3,
+     "night": -0.64,
+     "score": 0.5212
+    },
+    {
+     "ticker": "USB",
+     "name": "U.S. Bancorp",
+     "close": 88.0,
+     "day": 2.01,
+     "nights": 17.0,
+     "night": -0.04,
+     "score": 0.4619
+    }
+   ]
+  },
+  {
+   "date": "2017-08-23",
+   "stocks": [
+    {
+     "ticker": "BKNG",
+     "name": "Booking Holdings Inc.",
+     "close": 31.0,
+     "day": -0.16,
+     "nights": -18.7,
+     "night": 0.0,
+     "score": 0.5149
+    },
+    {
+     "ticker": "NFLX",
+     "name": "Netflix",
+     "close": 80.0,
+     "day": 0.42,
+     "nights": -23.5,
+     "night": 0.47,
+     "score": 0.5314
+    }
+   ]
+  },
+  {
+   "date": "2015-07-24",
+   "stocks": [
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 15.0,
+     "day": -0.86,
+     "nights": 8.4,
+     "night": -0.22,
+     "score": 0.4902
+    },
+    {
+     "ticker": "HAL",
+     "name": "Halliburton Company",
+     "close": 35.0,
+     "day": -1.65,
+     "nights": 5.3,
+     "night": -1.92,
+     "score": 0.4587
+    }
+   ]
+  },
+  {
+   "date": "2018-09-06",
+   "stocks": [
+    {
+     "ticker": "GILD",
+     "name": "Gilead Sciences",
+     "close": 13.0,
+     "day": -2.0,
+     "nights": -7.4,
+     "night": -0.21,
+     "score": 0.5295
+    },
+    {
+     "ticker": "KO",
+     "name": "Coca-Cola Company (The)",
+     "close": 67.0,
+     "day": 0.81,
+     "nights": 3.4,
+     "night": -0.37,
+     "score": 0.4675
+    }
+   ]
+  },
+  {
+   "date": "2011-08-10",
+   "stocks": [
+    {
+     "ticker": "NEM",
+     "name": "Newmont Corporation",
+     "close": 44.0,
+     "day": -0.82,
+     "nights": 59.2,
+     "night": -0.02,
+     "score": 0.5318
+    },
+    {
+     "ticker": "DE",
+     "name": "Deere & Company",
+     "close": 14.0,
+     "day": -2.17,
+     "nights": -5.2,
+     "night": 1.16,
+     "score": 0.5237
+    }
+   ]
+  },
+  {
+   "date": "2019-02-08",
+   "stocks": [
+    {
+     "ticker": "LLY",
+     "name": "Eli Lilly and Company",
+     "close": 54.0,
+     "day": 1.59,
+     "nights": -37.1,
+     "night": -0.33,
+     "score": 0.4997
+    },
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 60.0,
+     "day": -0.6,
+     "nights": -24.2,
+     "night": 0.46,
+     "score": 0.3949
+    }
+   ]
+  },
+  {
+   "date": "2008-12-17",
+   "stocks": [
+    {
+     "ticker": "TFC",
+     "name": "Truist Financial Corporation",
+     "close": 64.0,
+     "day": 3.74,
+     "nights": -38.9,
+     "night": -3.14,
+     "score": 0.6221
+    },
+    {
+     "ticker": "FSLR",
+     "name": "First Solar",
+     "close": 86.0,
+     "day": 13.93,
+     "nights": -76.1,
+     "night": 4.17,
+     "score": 0.5047
+    }
+   ]
+  },
+  {
+   "date": "2016-09-19",
+   "stocks": [
+    {
+     "ticker": "KMI",
+     "name": "Kinder Morgan",
+     "close": 54.0,
+     "day": 1.06,
+     "nights": -28.8,
+     "night": 0.37,
+     "score": 0.4632
+    },
+    {
+     "ticker": "JPM",
+     "name": "JP Morgan Chase & Co.",
+     "close": 43.0,
+     "day": 0.06,
+     "nights": -9.8,
+     "night": 0.85,
+     "score": 0.4716
+    }
+   ]
+  },
+  {
+   "date": "2016-12-09",
+   "stocks": [
+    {
+     "ticker": "AAL",
+     "name": "American Airlines Group",
+     "close": 47.0,
+     "day": 0.75,
+     "nights": 34.5,
+     "night": -0.97,
+     "score": 0.4618
+    },
+    {
+     "ticker": "EOG",
+     "name": "EOG Resources",
+     "close": 67.0,
+     "day": 0.81,
+     "nights": 56.4,
+     "night": 2.49,
+     "score": 0.5093
+    }
+   ]
+  },
+  {
+   "date": "2006-12-28",
+   "stocks": [
+    {
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 61.0,
+     "day": 0.57,
+     "nights": 2.8,
+     "night": 0.45,
+     "score": 0.4159
+    },
+    {
+     "ticker": "F",
+     "name": "Ford Motor Company",
+     "close": 18.0,
+     "day": -1.83,
+     "nights": 11.2,
+     "night": -0.4,
+     "score": 0.5539
+    }
+   ]
+  },
+  {
+   "date": "2011-03-01",
+   "stocks": [
+    {
+     "ticker": "MET",
+     "name": "MetLife",
+     "close": 15.0,
+     "day": -3.07,
+     "nights": -39.2,
+     "night": -2.93,
+     "score": 0.4649
+    },
+    {
+     "ticker": "WBA",
+     "name": "Walgreens Boots Alliance",
+     "close": 2.0,
+     "day": -1.84,
+     "nights": 10.0,
+     "night": 0.23,
+     "score": 0.6097
+    }
+   ]
+  },
+  {
+   "date": "2011-04-01",
+   "stocks": [
+    {
+     "ticker": "CMG",
+     "name": "Chipotle Mexican Grill",
+     "close": 43.0,
+     "day": 0.27,
+     "nights": 4.0,
+     "night": 0.73,
+     "score": 0.5474
+    },
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 15.0,
+     "day": -1.87,
+     "nights": 4.5,
+     "night": -0.07,
+     "score": 0.4968
+    }
+   ]
+  },
+  {
+   "date": "2017-05-30",
+   "stocks": [
+    {
+     "ticker": "DE",
+     "name": "Deere & Company",
+     "close": 51.0,
+     "day": 0.21,
+     "nights": 33.0,
+     "night": 0.65,
+     "score": 0.4901
+    },
+    {
+     "ticker": "SLB",
+     "name": "Schlumberger N.V.",
+     "close": 11.0,
+     "day": -0.69,
+     "nights": 23.0,
+     "night": -0.63,
+     "score": 0.5242
+    }
+   ]
+  },
+  {
+   "date": "2008-02-06",
+   "stocks": [
+    {
+     "ticker": "NEM",
+     "name": "Newmont Corporation",
+     "close": 9.0,
+     "day": -0.89,
+     "nights": -27.9,
+     "night": -0.74,
+     "score": 0.6363
+    },
+    {
+     "ticker": "PFE",
+     "name": "Pfizer",
+     "close": 2.0,
+     "day": -1.35,
+     "nights": -5.6,
+     "night": 0.04,
+     "score": 0.5926
+    }
+   ]
+  },
+  {
+   "date": "2007-12-06",
+   "stocks": [
+    {
+     "ticker": "TXN",
+     "name": "Texas Instruments Incorporated",
+     "close": 52.0,
+     "day": -0.31,
+     "nights": -0.9,
+     "night": 0.37,
+     "score": 0.4963
+    },
+    {
+     "ticker": "GE",
+     "name": "General Electric Company",
+     "close": 96.0,
+     "day": 1.53,
+     "nights": 13.4,
+     "night": -0.03,
+     "score": 0.4404
+    }
+   ]
+  }
+ ]
+}
