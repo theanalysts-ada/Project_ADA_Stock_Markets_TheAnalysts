@@ -13,7 +13,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src.analysis.witness import (CLUES, FEATURES, add_clues, decision_inputs, decision_panel, night_auc,
+from src.analysis.witness import (BOOST, CLUES, FEATURES, add_clues, decision_inputs, decision_panel, night_auc,
                                   strategy_books, strategy_table)
 from src.data.load import load_prices
 from src.data.quality import flag_suspicious
@@ -31,8 +31,7 @@ def logit():
 
 
 def boosting(trees=300):
-    return HistGradientBoostingClassifier(max_iter=trees, learning_rate=0.05, max_leaf_nodes=63,
-                                          min_samples_leaf=2000, l2_regularization=1.0, random_state=0)
+    return HistGradientBoostingClassifier(**{**BOOST, "max_iter": trees})
 
 
 def walk(panel, features, target, model, rows=None, n_train=3_000_000):

@@ -50,34 +50,23 @@ def r(x, digits=1):
 
 
 def wealth(book):
-    """What the cost slider needs: value of $1 overnight without costs, number of nights, buy-and-hold."""
+    """What the cost slider needs: value of $1 overnight without costs, and the number of nights."""
     logs = np.log1p(book.dropna().astype(float).to_numpy())
     return {"night": r(np.exp(logs.sum()), 4), "nights": len(logs)}
 
 
-def game_pairs(panel, scores, names, n=40, seed=0):
-    """Random pairs of large stocks on random nights: one beat the mean stock that night, the other did not."""
-    d = panel.assign(score=scores).dropna(subset=["score"])
-    d = d[d["target"].ne(0) & (d.groupby("next_date")["log_dollar_volume"].rank(ascending=False) <= 100)]
-    rng = np.random.default_rng(seed)
-    pairs = []
-    for night in rng.choice(d["next_date"].unique(), n, replace=False):
-        tonight = d[d["next_date"] == night]
-        up, down = tonight[tonight["target_rel"] > 0], tonight[tonight["target_rel"] < 0]
-        if up.empty or down.empty:
-            continue
-        pair = [up.sample(1, random_state=int(rng.integers(1_000_000_000))).iloc[0], down.sample(1, random_state=int(rng.integers(1_000_000_000))).iloc[0]]
-        rng.shuffle(pair)
-        pairs.append({
-            "date": pair[0]["date"].strftime("%Y-%m-%d"),
-            "stocks": [{
-                "ticker": s["ticker"], "name": names.get(s["ticker"], s["ticker"]),
-                "close": r(100 * s["clv"], 0), "day": r(100 * s["r_day"], 2),
-                "nights": r(1e4 * s["night_mean20"], 1), "night": r(100 * s["target"], 2),
-                "score": r(s["score"], 4),
-            } for s in pair],
-        })
-    return pairs
+def game_pairs(panel, scores, names, n=200, seed=0):
+    """Random nights, two large stocks each: one beat the mean stock that night, the other did not."""
+    d = panel.assign(score=scores, up=panel["target_rel"] > 0).dropna(subset=["score"])
+    d = d[d["target_rel"].ne(0) & (d.groupby("next_date")["log_dollar_volume"].rank(ascending=False) <= 100)]
+    nights = pd.Series(d["next_date"].unique()).sample(n, random_state=seed)
+    d = d[d["next_date"].isin(nights)].groupby(["next_date", "up"]).sample(1, random_state=seed)
+    d = d.sample(frac=1, random_state=seed)  # random order inside each pair
+    stock = lambda s: {"ticker": s["ticker"], "name": names.get(s["ticker"], s["ticker"]),
+                       "close": r(100 * s["clv"], 0), "day": r(100 * s["r_day"], 2),
+                       "nights": r(1e4 * s["night_mean20"], 1), "night": r(100 * s["target"], 2), "score": r(s["score"], 4)}
+    return [{"date": g["date"].iloc[0].strftime("%Y-%m-%d"), "stocks": [stock(s) for _, s in g.iterrows()]}
+            for _, g in d.groupby("next_date") if len(g) == 2]
 
 
 def main(docs: Path) -> None:

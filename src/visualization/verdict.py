@@ -66,7 +66,7 @@ def plot_sharper_witness(auc_old, auc_new, importance, title):
 
 
 def plot_strategies(books, title, cost_bp=5):
-    """Figure V3: value of $1 for each strategy, without costs and after cost_bp per round trip."""
+    """Figure V4: value of $1 for each strategy, without costs and after cost_bp per round trip."""
     fig, ax = plt.subplots()
     for (name, r), color in zip(books.items(), [BUY_HOLD, STOCK, ETF, NIGHT, DAY]):
         held, r = r.notna(), r.fillna(0)  # no stock held: cash, no cost
