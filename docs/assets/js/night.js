@@ -39,7 +39,10 @@
     if (mini && opening) {
       mini.classList.toggle('is-visible', opening.getBoundingClientRect().bottom < 0);
       const current = sections[i].id;
+      // The verdicts show on the mini board only once the reader reaches the verdict
+      const judged = sections.findIndex((sec) => sec.id === 'verdict') <= i;
       mini.querySelectorAll('[data-suspect]').forEach((a) => {
+        a.className = 'mini-suspect mini--' + (judged ? a.dataset.state : 'pending');
         if (a.dataset.suspect === current) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });

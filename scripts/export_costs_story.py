@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from src.analysis.costs import add_spread, net_books, picked_spreads
-from src.analysis.witness import decision_inputs, decision_panel, strategy_books, strategy_table, walk_forward
+from src.analysis.witness import add_clues, boosted_witness, decision_inputs, decision_panel, strategy_books, strategy_table
 from src.data.load import build_prices, download_data, load_prices
 from src.data.quality import flag_suspicious
 from src.features.returns import add_dollar_volume, add_price_night, add_returns
@@ -19,22 +19,22 @@ LABELS = {
     "Quiet spikes": "Quiet spikes",
     "Quiet spikes, most traded fifth": "Quiet spikes, large stocks",
     "Model, top 10 %": "Model's top 10 %",
+    "Model, top 10 % of the most traded fifth": "Model's top 10 %, large stocks",
 }
 
 
-def costs_studies(prices):
+def costs_studies(prices, panel, scores):
     """Gross and net results of the strategies of Part VII, with the same steps as the notebook.
 
     Args:
         prices: Flagged prices (add_returns, add_price_night, add_dollar_volume, flag_suspicious).
+        panel: Output of add_clues(decision_panel(...)).
+        scores: Scores of boosted_witness (the sharper witness of VII.3b).
 
     Returns:
         (gross, net, spreads): strategy_table before costs, strategy_table after each stock's
         estimated spread, and picked_spreads.
     """
-    panel = decision_panel(prices, *decision_inputs(prices))
-    scores, _, _ = walk_forward(panel)
-
     stocks = prices.loc[prices["asset_type"].eq("stock") & prices["date"].ge("2002-10-01"),
                         ["ticker", "date", "high_adj", "low_adj", "close_adj"]]
     spreads = add_spread(stocks)
@@ -75,6 +75,9 @@ def write_costs_story(gross, net, spreads, docs):
         "quiet_net": one(net.loc["Quiet spikes", "mean night (bp)"]),
         "all_spread": one(spreads.loc["All stocks", "median spread (bp)"]),
         "large_spread": one(spreads.loc["Quiet spikes, most traded fifth", "median spread (bp)"]),
+        "model_large_gross": one(gross.loc["Model, top 10 % of the most traded fifth", "mean night (bp)"]),
+        "model_large_spread": one(spreads.loc["Model, top 10 % of the most traded fifth", "median spread (bp)"]),
+        "model_large_net": one(net.loc["Model, top 10 % of the most traded fifth", "mean night (bp)"]),
         "best_net": one(net["mean night (bp)"].max()),
         "worst_net": one(net["mean night (bp)"].min()),
     }
@@ -95,5 +98,7 @@ if __name__ == "__main__":
     download_data()
     build_prices()
     prices = flag_suspicious(add_dollar_volume(add_price_night(add_returns(load_prices()))))
-    gross, net, spreads = costs_studies(prices)
+    panel = add_clues(decision_panel(prices, *decision_inputs(prices)), prices)
+    scores, _, _ = boosted_witness(panel)
+    gross, net, spreads = costs_studies(prices, panel, scores)
     write_costs_story(gross, net, spreads, args.docs)

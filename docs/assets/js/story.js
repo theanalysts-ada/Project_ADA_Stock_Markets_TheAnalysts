@@ -12,12 +12,8 @@
       text.innerHTML = text.dataset[NH.bet];
       result.hidden = false;
       if (callback) callback.textContent = callback.dataset[NH.bet];
+      document.querySelectorAll('[data-bet-callback]').forEach((el) => { el.textContent = el.dataset[NH.bet]; });
     });
   });
 
-  const cost = document.getElementById('cost');
-  const label = document.getElementById('cost-label');
-  if (cost && label) {
-    cost.addEventListener('input', () => { label.textContent = cost.value + ' bp'; });
-  }
 })(window.NightHeist);

@@ -9,6 +9,8 @@ Each chapter is **one file** in `_includes/sections/`, so nobody edits someone e
 | Interrogation n°1, risk | `risk.html` | Omar |
 | Interrogation n°2, news | `news.html` | Ismail |
 | Interrogation n°3, the crowd (and the proof) | `crowd.html` | Rania, Majd |
+| Act II opening, the identity parade, the witness | `act-verdict.html`, `lineup.html`, `witness.html` | Sara |
+| The price tag | `costs.html` | Rania |
 | Suspects board, verdict | `suspects.html`, `verdict.html` | together |
 
 `index.html` only lists the sections in order. The look is in `assets/css/story.css`; do not

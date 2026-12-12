@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hovertemplate: '%{y}: %{x:+.1f} bp per night after costs<extra></extra>',
       };
       return Plotly.newPlot(el, [before, after], NH.layout({
-        height: 320, barmode: 'group',
+        height: 380, barmode: 'group',
         xaxis: { title: { text: 'Mean return per night (basis points)' }, zeroline: true },
         yaxis: { autorange: 'reversed' },
         margin: { l: 16, r: 16, t: 40, b: 16 },

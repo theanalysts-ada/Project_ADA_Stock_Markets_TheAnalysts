@@ -18,15 +18,14 @@
       <nav aria-label="Story sections">
         <a href="#scene">The crime scene</a>
         <a href="#suspects">Suspects</a>
-        <a href="#stopped">Has it stopped?</a>
-        <a href="#verdict">Verdict</a>
+        <a href="#act-verdict">The verdict</a>
       </nav>
     </header>
 
     <nav class="mini-board" id="mini-board" aria-label="Suspects">
       <a class="mini-title" href="#suspects">Suspects</a>
       {% for s in site.data.verdicts.suspects %}
-      <a class="mini-suspect mini--{{ s.state }}" href="#{{ s.id }}" data-suspect="{{ s.id }}"><span class="dot" aria-hidden="true"></span>{{ s.name }}<span class="sr-only">: {{ s.stamp }}</span></a>
+      <a class="mini-suspect mini--pending" href="#{{ s.id }}" data-suspect="{{ s.id }}" data-state="{{ s.state }}"><span class="dot" aria-hidden="true"></span>{{ s.name }}</a>
       {% endfor %}
     </nav>
     <div class="clock-face" aria-hidden="true"><span class="time">16:00</span><span class="city">New York</span></div>
