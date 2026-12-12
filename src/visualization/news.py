@@ -20,49 +20,6 @@ def plot_filing_times(profile: pd.DataFrame) -> plt.Figure:
     return fig
 
 
-def plot_news_wealth(paths: pd.DataFrame, title: str) -> plt.Figure:
-    """Figure N2: value of $1 invested overnight only or intraday only, all and quiet stock-days."""
-    fig, ax = plt.subplots()
-    all_days = paths[paths["group"] == "all"]
-    quiet = paths[paths["group"] == "quiet"]
-    ax.plot(all_days["date"], all_days["night"], color=NIGHT, label="Overnight, all covered stock-days")
-    ax.plot(all_days["date"], all_days["day"], color=DAY, label="Intraday, all covered stock-days")
-    ax.plot(quiet["date"], quiet["night"], color=NIGHT, ls="--", label="Overnight, quiet stock-days")
-    ax.plot(quiet["date"], quiet["day"], color=DAY, ls="--", label="Intraday, quiet stock-days")
-    ax.set(yscale="log", title=title, xlabel="Date", ylabel="Value of $1 (log scale)")
-    ax.legend(loc="upper left", fontsize=9)
-    return fig
-
-
-def plot_gap_tests(tests: pd.DataFrame) -> plt.Figure:
-    """Figure N3: night − day gap and its 95 % CI (clustered by date) for each news portfolio."""
-    fig, ax = plt.subplots(figsize=(8, 3.2))
-    y = list(range(len(tests)))[::-1]
-    gap = tests["gap annualised (%)"]
-    errors = [gap - tests["CI low (clustered)"], tests["CI high (clustered)"] - gap]
-    ax.errorbar(gap, y, xerr=errors, fmt="o", color=NIGHT, capsize=4)
-    ax.axvline(0, color=BUY_HOLD, ls="--", lw=1)
-    ax.set(yticks=y, yticklabels=tests.index, title="Does the gap survive without news?",
-           xlabel="Night − day gap, annualised (%), 95 % CI clustered by date")
-    ax.grid(axis="y", visible=False)
-    return fig
-
-
-def plot_macro_paths(paths: dict[str, pd.DataFrame]) -> plt.Figure:
-    """Figure N4: value of $1 overnight on all nights, overnight without jobs / CPI nights, and intraday."""
-    fig, axes = plt.subplots(1, len(paths), sharey=True, figsize=(5.5 * len(paths), 4.5), squeeze=False)
-    for ax, (name, p) in zip(axes[0], paths.items()):
-        ax.plot(p["date"], p["night"], color=NIGHT, label="Overnight, all nights")
-        label = "Overnight, cash on jobs / CPI nights"
-        ax.plot(p["date"], p["night without releases"], color=NIGHT, ls="--", label=label)
-        ax.plot(p["date"], p["day"], color=DAY, label="Intraday")
-        ax.set(yscale="log", title=name, xlabel="Date")
-    axes[0][0].set_ylabel("Value of $1 (log scale)")
-    handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.04), fontsize=10)
-    return fig
-
-
 def plot_news_exclusions(gaps: pd.DataFrame) -> plt.Figure:
     """Annualized gaps and their 21-session block-bootstrap intervals."""
     fig, ax = plt.subplots(figsize=(8.2, 4.5), layout="constrained")
@@ -76,4 +33,28 @@ def plot_news_exclusions(gaps: pd.DataFrame) -> plt.Figure:
     ax.set(yticks=y, yticklabels=baseline.index,
            xlabel="Annualized overnight − intraday gap (%) · 95% interval")
     ax.legend()
+    return fig
+
+
+def plot_news_types(news_types: dict) -> plt.Figure:
+    """Figure N5: reaction size of each news type, and its weight in the overnight return."""
+    reactions = news_types["reactions"].xs("absolute", level="outcome")["coef (bp)"].unstack("half")
+    premium = news_types["premium"].drop(index="No overnight 8-K", errors="ignore")
+    order = news_types["profile"].index[::-1]
+    reactions, premium = reactions.reindex(order), premium.reindex(order)
+    y = range(len(order))
+
+    fig, (left, right) = plt.subplots(1, 2, sharey=True, figsize=(11, 0.45 * len(order) + 1.5))
+    # Offsets of 0.2 and bar height 0.4 fit the night and day bars inside one row.
+    left.barh([v + 0.2 for v in y], reactions["night"], height=0.4, color=NIGHT, label="Filed at night → overnight return")
+    left.barh([v - 0.2 for v in y], reactions["day"], height=0.4, color=DAY, label="Filed in the day → intraday return")
+    left.set(yticks=list(y), yticklabels=order, title="How big is the price move?",
+             xlabel="Extra absolute return vs same-date stocks (bp)")
+    left.legend(loc="best", fontsize=9)
+    right.barh(list(y), premium["overnight ratio"], color=NIGHT)
+    right.axvline(1, color=BUY_HOLD, ls="--", lw=1)
+    right.set(title="Weight in the overnight return", xlabel="Share of overnight returns / share of stock-days")
+    for ax in (left, right):
+        ax.grid(axis="y", visible=False)
+    fig.tight_layout()
     return fig
