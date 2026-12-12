@@ -1,0 +1,40 @@
+{% comment %}
+Interrogation chapter, notebook Parts V and VI. Owner: Rania and Majd.
+Replace the bracketed placeholders and keep the rhythm: motive, exhibit, alibi check, stamp,
+forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
+{% endcomment %}
+{% assign crowd = site.data.crowd %}
+<section class="chapter" id="crowd" data-clock="06:00" aria-labelledby="crowd-title">
+  <p class="clock">06:00 · Interrogation n°3 · The crowd</p>
+  <h2 id="crowd-title">Is there a hangover after the party?</h2>
+  <p class="prose"><span class="tag">Motive ·</span> Many people do not watch the market during the day. When a company is in the news, they place their orders in the evening, and all these orders arrive together at the 9:30 open, pushing the price up. During the day, professional traders sell and the price falls back. If the crowd did it, a burst of attention should be followed by a high night and a low day: a hangover.</p>
+
+  <p class="prose">We cannot see who reads about a company, but we can see how much it trades. We call a day an attention spike when a stock trades more than three times its usual volume (the average of the 20 sessions before). There are {{ crowd.events }} such spikes between {{ crowd.start }} and {{ crowd.end }}. Switch between the samples to see how the nights and days around a spike change.</p>
+  <div class="btn-row" role="group" aria-label="Spikes shown in the chart">
+    <label for="crowd-sample">Spikes</label>
+    <select id="crowd-sample" class="btn">
+      <option value="all spikes">All spikes</option>
+      <option value="market-adjusted">All spikes, minus the market (SPY)</option>
+      <option value="with an 8-K">With an 8-K filing that day</option>
+      <option value="quiet (no 8-K)">Quiet: no 8-K within two sessions</option>
+    </select>
+  </div>
+  {% include exhibit.html id="chart-crowd-spikes" label="Exhibit I · 06:00 · The morning after"
+     title="After a spike, the next night earns more than usual"
+     aria="Mean overnight and intraday returns from five sessions before to five sessions after an attention spike, with 95 percent intervals."
+     height=360 caption="Mean returns around attention spikes, stocks of the shared sample. Day 0 is the spike; the night of day +1 runs from the spike's close to the next open. Bars are 95 % intervals clustered by date." %}
+  <p class="prose" id="crowd-selection" aria-live="polite"></p>
+  <p class="prose">Before a spike, a night earns {{ crowd.night_before }}% on average. The night right after it earns {{ crowd.night_plus1 }}%, {{ crowd.night_excess }} percentage points more. Part of this is the whole market moving: once SPY's return of the same night is subtracted, {{ crowd.market_excess }} points remain. The day after does fall, but on average the drop stays within its error bars.</p>
+
+  <p class="prose"><span class="tag">Alibi check ·</span> The crowd's alibi is the news: maybe these stocks jumped because the company had something to announce. With the 8-K filings of the previous chapter, we split the spikes in two. When the company filed an 8-K on the spike day, the next night earns nothing extra ({{ crowd.news_excess }} points). When it filed nothing within two sessions, the next night earns {{ crowd.quiet_excess }} points more, and the next day loses {{ crowd.quiet_day_loss }} points. The effect also grows with the size of the spike, from {{ crowd.t2_excess }} points at twice the usual volume to {{ crowd.t5_excess }} points at five times.</p>
+  {% include exhibit.html id="chart-crowd-excess" label="Exhibit J · 06:00 · Who has an alibi?"
+     title="The hangover comes with quiet spikes, not with news"
+     aria="Extra overnight and intraday return on the session after a spike, by size of the spike and by whether the company filed an 8-K."
+     height=340 caption="Return of day +1 minus the usual level (days −5 to −2), in percentage points. Bars are the 95 % intervals of day +1, clustered by date." %}
+
+  {% include stamp.html state="verdict" text="Prime suspect" %}
+  <p class="prose">The crowd leaves fingerprints, not a confession. "Quiet" means no 8-K, not no information: press articles and social media are not in our data, and volume does not tell us who traded. Removing dividends barely changes the night jump ({{ crowd.nodiv_excess }} points). The effect is small, about a tenth of a percentage point per night, and the verdict will show where it can be collected.</p>
+  {% include forensics-box.html text="Abnormal volume is the day's volume divided by its mean over the previous 20 sessions; a spike is a ratio above 3 (2 and 5 as checks). We average overnight and intraday returns from five sessions before to five after each spike, on the shared domestic sample without stale opens. Flagged rows are blanked, not removed, so day +1 is always the next session. Intervals are clustered by date, because spikes on the same day move together." section="Part V" %}
+  {% comment %} The proof of Part VI (confused tickers), if kept as a separate exhibit, goes here. {% endcomment %}
+  <script src="{{ '/assets/js/crowd.js' | relative_url }}" defer></script>
+</section>

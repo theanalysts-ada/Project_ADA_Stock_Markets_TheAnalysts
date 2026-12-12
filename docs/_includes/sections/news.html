@@ -1,0 +1,38 @@
+{% assign news = site.data.news %}
+{% capture news_timing_caption %}Acceptance times for covered issuers, {{ news.start | date: "%B %Y" }} to {{ news.end | date: "%B %Y" }}.{% endcapture %}
+<section class="chapter" id="news" data-clock="03:00" aria-labelledby="news-title">
+  <p class="clock">03:00 · Interrogation n°2 · News</p>
+  <h2 id="news-title">Does the night gain survive the news exclusions?</h2>
+  <p class="prose"><span class="tag">Motive ·</span> Companies often report earnings and other major events after Wall Street closes. If those announcements drive the overnight premium, the gap should shrink substantially when we set those stock-days aside.</p>
+
+  <p class="prose">An SEC Form 8-K is a report companies file to disclose material events. Among the covered companies, {{ news.all_outside }}% of observed 8-Ks arrived outside NYSE trading hours. For earnings filings, the share rose to {{ news.earnings_outside }}%. Move across the bars to compare when each type of filing reached EDGAR.</p>
+  {% include exhibit.html id="chart-news-timing" label="Exhibit F · 03:00 · Filing times"
+     title="Most earnings filings arrive while the market is closed"
+     aria="Shares of earnings and other 8-K filings received during the overnight interval and the trading session."
+     height=310 caption=news_timing_caption %}
+  <p class="prose">The timing gives news a motive. The direction of the returns is a different matter. An overnight earnings filing was associated with a {{ news.earnings_absolute }} basis-point increase in the size of the overnight price move, versus a signed-return estimate of {{ news.earnings_signed }} basis points. A large move can go either way. One hundred basis points equal one percentage point.</p>
+
+  <p class="prose"><span class="tag">Alibi check ·</span> The covered-stock gap was {{ news.all_gap }}% annualized. It was {{ news.quiet_gap }}% on stock-days with no observed filing within two trading sessions, and {{ news.combined_gap }}% after also dropping sessions with a tracked economic release. Toggle dividends or change the exclusion to see how the estimate and sample size move together.</p>
+  <div class="btn-row" role="group" aria-label="News exclusion settings">
+    <label for="news-exclusion">Exclude</label>
+    <select id="news-exclusion" class="btn">
+      <option value="All covered">None · All covered</option>
+      <option value="Quiet ±1">Filings · ±1 session</option>
+      <option value="Quiet ±2">Filings · ±2 sessions</option>
+      <option value="Quiet ±5">Filings · ±5 sessions</option>
+      <option value="Exclude macro">Macro releases</option>
+      <option value="Exclude both">Both · ±2 sessions</option>
+    </select>
+    <button id="news-dividends" class="btn btn--night" type="button" aria-pressed="false">Price only</button>
+  </div>
+  {% include exhibit.html id="chart-news-gaps" label="Exhibit G · 03:00 · The exclusion test"
+     title="The estimated gap persists after the exclusions"
+     aria="Comparison of the baseline and selected annualized overnight minus intraday gaps, with 95 percent intervals."
+     height=260 caption="Each interval uses blocks of 21 trading sessions. The estimates describe changing portfolios of stock-days." %}
+  <p class="prose" id="news-selection" aria-live="polite"></p>
+
+  {% include stamp.html state="verdict" text="Bigger moves. A gap remains." %}
+  <p class="prose">SPY's estimated gap was {{ news.spy_gap }}% before excluding the tracked macro releases and {{ news.spy_no_macro }}% afterward. Both SPY intervals span zero. The covered-stock estimate is also sensitive to how we screen illiquid stocks and stale opening prices. A filing can arrive after the first public announcement, and filings miss information that travels through other channels. The next suspect is the crowd. Some spikes in attention arrive with observed corporate filings, which gives us a way to check how much the two overlap.</p>
+  {% include forensics-box.html text="We use verified EDGAR issuers from the shared domestic stock sample. The macro calendar covers employment, consumer and producer prices, retail sales, GDP and FOMC decisions. We compare daily equal-weight stock returns, keeping the same sample when stripping out dividends." section="Part IV" %}
+  <script src="{{ '/assets/js/news.js' | relative_url }}" defer></script>
+</section>

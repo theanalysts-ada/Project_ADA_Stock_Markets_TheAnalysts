@@ -68,10 +68,15 @@ def _bootstrap_nights(data: pd.DataFrame, block: int, n: int, seed: int) -> pd.D
     if not names:
         raise ValueError("No observed overnight returns with a night type")
 
-    returns = data[["night_type", "r_night"]]
+    return _bootstrap_group_means(data["r_night"], data["night_type"], names, block, n, seed)
+
+
+def _bootstrap_group_means(returns, groups, names, block, n, seed) -> pd.DataFrame:
+    """Average returns by group while resampling the full session grid."""
+    returns = pd.DataFrame({"group": groups, "r_night": returns})
     draws = []
     for sample in _block_samples(returns, block, n, seed):
-        means = sample.groupby("night_type", observed=True)["r_night"].mean()
+        means = sample.groupby("group", observed=True)["r_night"].mean()
         draws.append(means.reindex(names))
     return pd.DataFrame(draws).reset_index(drop=True)
 
@@ -250,3 +255,74 @@ def risk_filter_comparison(prices, calendar, start_year, meta, n=1000, seed=0) -
             row.update(portfolio=name, filter=filter_name)
             results.append(row)
     return pd.DataFrame(results)
+
+
+def risk_profiles(samples: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Compare matched night/day returns and weekday/weekend risk per holding period."""
+    rows = []
+    for name, data in samples.items():
+        data = _routine_nights(_daily_sample(data))
+        paired = data[["r_night", "r_day"]].dropna()
+        periods = {
+            ("Night and day", "Overnight"): paired["r_night"],
+            ("Night and day", "Intraday"): paired["r_day"],
+            ("Routine closures", "Weekday"): data.loc[data["night_type"] == "Weekday", "r_night"],
+            ("Routine closures", "Weekend"): data.loc[data["night_type"] == "Weekend", "r_night"],
+        }
+        for (comparison, period), returns in periods.items():
+            returns = returns.dropna().astype("float64")
+            # Take the worst 5% by rank so ties at the threshold do not change the tail size.
+            tail_count = int(np.ceil(0.05 * len(returns)))
+            mean, volatility = returns.mean(), returns.std()
+            rows.append({
+                "portfolio": name, "comparison": comparison, "period": period,
+                "n periods": len(returns), "mean (bp)": 10000 * mean,
+                "volatility (bp)": 10000 * volatility,
+                "worst 5% mean (bp)": 10000 * returns.nsmallest(tail_count).mean(),
+                "Sharpe": mean / volatility if volatility > 0 else np.nan,
+            })
+    return pd.DataFrame(rows)
+
+
+def _calendar_contrasts(data, groups, reference, block, n, seed) -> pd.DataFrame:
+    """Compare group means with the reference within each session-block draw."""
+    observed = data["r_night"].notna() & groups.notna()
+    grouped = data.loc[observed, "r_night"].groupby(groups[observed], observed=True)
+    counts, means = grouped.size(), grouped.mean()
+    if reference not in means:
+        raise ValueError(f"No observed nights for reference group {reference}")
+    draws = _bootstrap_group_means(data["r_night"], groups, means.index, block, n, seed)
+    gaps = draws.subtract(draws[reference], axis="index").drop(columns=reference)
+    return pd.DataFrame({
+        "n nights": counts,
+        "mean (bp)": 10000 * means,
+        "gap (bp)": 10000 * (means - means[reference]),
+        "CI 95% low": 10000 * gaps.quantile(0.025),
+        "CI 95% high": 10000 * gaps.quantile(0.975),
+    }).rename_axis("group").reset_index()
+
+
+def calendar_comparison(samples: dict[str, pd.DataFrame], block=21, n=1000, seed=0):
+    """Compare equal-duration weekday nights and nights near scheduled holidays."""
+    weekday_names = ["Mon–Tue", "Tue–Wed", "Wed–Thu", "Thu–Fri"]
+    weekdays, holidays = [], []
+    for name, data in samples.items():
+        data = _daily_sample(data)
+        regular = data["night_type"].eq("Weekday") & data["night_hours"].eq(REFERENCE_NIGHT_HOURS)
+        day = data["date"].dt.dayofweek.map(dict(enumerate(weekday_names, start=1)))
+        weekday = pd.Categorical(day.where(regular), categories=weekday_names, ordered=True)
+        weekday = pd.Series(weekday, index=data.index)
+
+        # A holiday closure is dated at reopening; adjacent rows are its neighboring nights.
+        holiday = data["night_type"].isin(["Midweek holiday", "Long weekend"])
+        adjacent = holiday.shift(-1, fill_value=False) | holiday.shift(1, fill_value=False)
+        holiday_group = pd.Series(np.where(adjacent, "Near a holiday", "Other regular nights"),
+                                  index=data.index).where(regular)
+
+        for tables, groups, reference in [
+            (weekdays, weekday, "Mon–Tue"), (holidays, holiday_group, "Other regular nights"),
+        ]:
+            table = _calendar_contrasts(data, groups, reference, block, n, seed)
+            table["portfolio"] = name
+            tables.append(table)
+    return pd.concat(weekdays, ignore_index=True), pd.concat(holidays, ignore_index=True)

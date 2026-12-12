@@ -357,3 +357,32 @@ def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame
     fig.suptitle("Routine closures: fitted overnight returns and 95 % block-bootstrap intervals")
     fig.tight_layout()
     return fig
+
+
+def plot_weekday_contrasts(weekdays: pd.DataFrame) -> plt.Figure:
+    """Plot 17.5-hour night return differences relative to Monday–Tuesday."""
+    contrasts = weekdays.loc[weekdays["group"] != "Mon–Tue"]
+    groups = contrasts["group"].unique()
+    names = contrasts["portfolio"].unique()
+    x = np.arange(len(groups))
+    width = 0.72 / len(names)
+    colors = [STOCK, DAY, ETF, NIGHT]
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+
+    for i, name in enumerate(names):
+        table = contrasts.loc[contrasts["portfolio"] == name].set_index("group").reindex(groups)
+        positions = x + (i - (len(names) - 1) / 2) * width
+        low, high = table["CI 95% low"], table["CI 95% high"]
+        ax.hlines(table["gap (bp)"], positions - width * 0.3, positions + width * 0.3,
+                  color=colors[i], lw=4, label=name, zorder=4)
+        ax.vlines(positions, low, high, color="#262626", lw=1.2, zorder=3)
+        ax.hlines(low, positions - width / 7, positions + width / 7, color="#262626", lw=1.2, zorder=3)
+        ax.hlines(high, positions - width / 7, positions + width / 7, color="#262626", lw=1.2, zorder=3)
+
+    ax.axhline(0, color=BUY_HOLD, ls="--", lw=1)
+    ax.grid(False, axis="x")
+    ax.set(xticks=x, xticklabels=groups, ylabel="Gap vs Mon–Tue (bp)",
+           title="Nights of 17.5 hours: return gaps and 95 % block-bootstrap intervals")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=len(names))
+    fig.tight_layout()
+    return fig

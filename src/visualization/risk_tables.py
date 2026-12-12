@@ -42,3 +42,18 @@ def robustness_table(results: pd.DataFrame, filters: pd.DataFrame) -> pd.DataFra
              "Stale-open filter", "Light filter"]
     table = shown.pivot(index="specification", columns="portfolio", values="slope [95% CI]")
     return table.reindex(index=order, columns=results["portfolio"].unique())
+
+
+def risk_profile_table(profiles: pd.DataFrame, comparison: str) -> pd.DataFrame:
+    """Show risk and return per observed holding period."""
+    table = profiles.loc[profiles["comparison"] == comparison].drop(columns="comparison")
+    return table.set_index(["portfolio", "period"]).round(3)
+
+
+def holiday_table(holidays: pd.DataFrame) -> pd.DataFrame:
+    """Show equal-duration holiday contrasts, retaining counts for both groups."""
+    table = holidays.copy()
+    table["95% CI for gap"] = _interval_text(table["CI 95% low"], table["CI 95% high"])
+    table.loc[table["group"] == "Other regular nights", "95% CI for gap"] = "Reference"
+    columns = ["portfolio", "group", "n nights", "mean (bp)", "gap (bp)", "95% CI for gap"]
+    return table[columns].set_index(["portfolio", "group"]).round(2)
