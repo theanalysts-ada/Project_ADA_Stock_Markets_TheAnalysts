@@ -1,4 +1,8 @@
 {
+  "n_8k": "540,512",
+  "covered_tickers": "4,161",
+  "shared_tickers": "5,065",
+  "macro_releases": "1,183",
   "start": "2003-01-01",
   "end": "2020-04-01",
   "all_outside": 73.9,
@@ -9,5 +13,11 @@
   "quiet_gap": 6.86,
   "combined_gap": 11.55,
   "spy_gap": 2.63,
-  "spy_no_macro": 3.12
+  "spy_no_macro": 3.12,
+  "n_types": 10,
+  "types_filings": "536,007",
+  "top_type": "Earnings",
+  "top_abs_night": 248.1,
+  "ratio_type": "Material agreement",
+  "ratio": 4.86
 }
