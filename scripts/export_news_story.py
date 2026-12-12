@@ -43,6 +43,7 @@ def write_news_story(result: dict, docs: Path) -> None:
         "timing": timing,
         "gaps": {name: group.drop(columns="overnight return").to_dict("records") for name, group in gaps},
         "types": types.to_dict("records"),
+        "clock": result["timing_profile"].rename(columns={"other 8-K": "other"}).round(2).reset_index().to_dict("records"),
     }
     headline = {
         "n_8k": f"{int(result['timing'].loc['all 8-Ks', 'n']):,}",
