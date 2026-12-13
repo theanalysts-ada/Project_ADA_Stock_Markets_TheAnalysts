@@ -20,6 +20,8 @@ FEATURES = ["r_night", "r_day", "log_abn_volume", "spike", "covered", "news_rece
 CLUES = FEATURES + ["clv", "clv_l1", "clv_l2", "clv_mean5", "night_l1", "night_mean5", "night_mean20",
                     "night_mean60", "night_mean120", "night_mean250", "day_mean20", "vol20", "ret5", "range_hl",
                     "log_price", "r_day_rel", "dow", "turn_month"]
+BOOST = dict(max_iter=300, learning_rate=0.05, max_leaf_nodes=63, min_samples_leaf=2000, l2_regularization=1.0,
+             random_state=0)  # settings of the gradient boosting (model J of scripts/witness_search.py)
 
 
 def decision_inputs(prices):
@@ -128,9 +130,7 @@ def boosted_witness(panel, first_test=2006, n_train=3_000_000):
         train = np.flatnonzero((year < test_year) & moved)
         train = np.sort(rng.choice(train, min(n_train, len(train)), replace=False))
         test = year == test_year
-        model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=63,
-                                               min_samples_leaf=2000, l2_regularization=1.0, random_state=0)
-        model.fit(X[train], y[train])
+        model = HistGradientBoostingClassifier(**BOOST).fit(X[train], y[train])
         scores[test] = model.predict_proba(X[test])[:, 1]
         auc[test_year] = roc_auc_score(y[test & moved], scores[test & moved])
     return scores, pd.Series(auc, name="AUC"), model
@@ -153,12 +153,12 @@ def picks(panel, scores):
     """Stock-nights chosen by each strategy over the test years."""
     test = panel.assign(score=scores).dropna(subset=["score"])
     rank = test.groupby("next_date")[["score", "log_dollar_volume"]].rank(pct=True)
-    quiet = test["quiet_spike"].eq(1)
-    liquid = test[rank["log_dollar_volume"] > 0.8]
+    quiet, large = test["quiet_spike"].eq(1), rank["log_dollar_volume"] > 0.8
+    liquid = test[large]
     return {
         "All stocks": test,
         "Quiet spikes": test[quiet],
-        "Quiet spikes, most traded fifth": test[quiet & (rank["log_dollar_volume"] > 0.8)],
+        "Quiet spikes, most traded fifth": test[quiet & large],
         "Model, top 10 %": test[rank["score"] > 0.9],
         "Model, top 10 % of the most traded fifth": liquid[liquid.groupby("next_date")["score"].rank(pct=True) > 0.9],
     }

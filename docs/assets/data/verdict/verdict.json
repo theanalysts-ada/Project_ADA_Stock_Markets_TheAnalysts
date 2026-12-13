@@ -237,209 +237,1566 @@
  ],
  "pairs": [
   {
-   "date": "2017-06-19",
+   "date": "2006-01-19",
    "stocks": [
+    {
+     "ticker": "NEM",
+     "name": "Newmont Corporation",
+     "close": 73.0,
+     "day": -0.26,
+     "nights": 19.5,
+     "night": 0.9,
+     "score": 0.5442
+    },
+    {
+     "ticker": "MSI",
+     "name": "Motorola Solutions",
+     "close": 90.0,
+     "day": 2.01,
+     "nights": 24.6,
+     "night": -3.94,
+     "score": 0.4778
+    }
+   ]
+  },
+  {
+   "date": "2006-01-30",
+   "stocks": [
+    {
+     "ticker": "AXP",
+     "name": "American Express Company",
+     "close": 23.0,
+     "day": -0.88,
+     "nights": -2.9,
+     "night": -0.32,
+     "score": 0.4193
+    },
+    {
+     "ticker": "TXN",
+     "name": "Texas Instruments Incorporated",
+     "close": 38.0,
+     "day": -1.64,
+     "nights": 4.7,
+     "night": 0.03,
+     "score": 0.5901
+    }
+   ]
+  },
+  {
+   "date": "2006-03-01",
+   "stocks": [
+    {
+     "ticker": "AIG",
+     "name": "American International Group",
+     "close": 29.0,
+     "day": -0.11,
+     "nights": 2.9,
+     "night": -0.48,
+     "score": 0.4511
+    },
+    {
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 84.0,
+     "day": 1.78,
+     "nights": 10.0,
+     "night": -0.0,
+     "score": 0.4269
+    }
+   ]
+  },
+  {
+   "date": "2006-03-20",
+   "stocks": [
+    {
+     "ticker": "ANTM",
+     "name": "Anthem",
+     "close": 42.0,
+     "day": 0.21,
+     "nights": -6.8,
+     "night": -0.65,
+     "score": 0.4468
+    },
+    {
+     "ticker": "BA",
+     "name": "Boeing Company (The)",
+     "close": 34.0,
+     "day": -0.41,
+     "nights": 2.0,
+     "night": 0.79,
+     "score": 0.5097
+    }
+   ]
+  },
+  {
+   "date": "2006-03-29",
+   "stocks": [
+    {
+     "ticker": "MMM",
+     "name": "3M Company",
+     "close": 0.0,
+     "day": -0.32,
+     "nights": 18.5,
+     "night": 0.01,
+     "score": 0.6927
+    },
+    {
+     "ticker": "DO",
+     "name": "Diamond Offshore Drilling",
+     "close": 87.0,
+     "day": 2.79,
+     "nights": 7.7,
+     "night": 0.6,
+     "score": 0.4878
+    }
+   ]
+  },
+  {
+   "date": "2006-05-10",
+   "stocks": [
+    {
+     "ticker": "AXP",
+     "name": "American Express Company",
+     "close": 55.0,
+     "day": 0.37,
+     "nights": 3.9,
+     "night": -0.09,
+     "score": 0.4287
+    },
+    {
+     "ticker": "EBAY",
+     "name": "eBay Inc.",
+     "close": 81.0,
+     "day": 1.78,
+     "nights": -7.7,
+     "night": 0.21,
+     "score": 0.6117
+    }
+   ]
+  },
+  {
+   "date": "2006-05-11",
+   "stocks": [
+    {
+     "ticker": "ORCL",
+     "name": "Oracle Corporation",
+     "close": 23.0,
+     "day": -1.97,
+     "nights": -17.7,
+     "night": -1.22,
+     "score": 0.3884
+    },
+    {
+     "ticker": "DIS",
+     "name": "Walt Disney Company (The)",
+     "close": 67.0,
+     "day": -0.17,
+     "nights": 11.1,
+     "night": -0.0,
+     "score": 0.4157
+    }
+   ]
+  },
+  {
+   "date": "2006-06-07",
+   "stocks": [
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc.",
+     "close": 0.0,
+     "day": -1.71,
+     "nights": 17.5,
+     "night": 0.32,
+     "score": 0.7065
+    },
+    {
+     "ticker": "MMM",
+     "name": "3M Company",
+     "close": 0.0,
+     "day": -2.33,
+     "nights": -12.6,
+     "night": -0.67,
+     "score": 0.6091
+    }
+   ]
+  },
+  {
+   "date": "2006-08-22",
+   "stocks": [
+    {
+     "ticker": "BA",
+     "name": "Boeing Company (The)",
+     "close": 44.0,
+     "day": -0.06,
+     "nights": 8.5,
+     "night": 0.06,
+     "score": 0.6238
+    },
+    {
+     "ticker": "DE",
+     "name": "Deere & Company",
+     "close": 98.0,
+     "day": 1.25,
+     "nights": 17.7,
+     "night": 0.01,
+     "score": 0.4815
+    }
+   ]
+  },
+  {
+   "date": "2006-09-01",
+   "stocks": [
+    {
+     "ticker": "COP",
+     "name": "ConocoPhillips",
+     "close": 99.0,
+     "day": 0.37,
+     "nights": 2.9,
+     "night": -0.3,
+     "score": 0.4241
+    },
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 67.0,
+     "day": -0.15,
+     "nights": 22.5,
+     "night": 0.86,
+     "score": 0.5733
+    }
+   ]
+  },
+  {
+   "date": "2006-09-19",
+   "stocks": [
+    {
+     "ticker": "ADBE",
+     "name": "Adobe Inc.",
+     "close": 52.0,
+     "day": 0.03,
+     "nights": 19.0,
+     "night": -0.03,
+     "score": 0.3735
+    },
+    {
+     "ticker": "WMT",
+     "name": "Walmart Inc.",
+     "close": 100.0,
+     "day": 0.54,
+     "nights": 19.8,
+     "night": 0.56,
+     "score": 0.3412
+    }
+   ]
+  },
+  {
+   "date": "2006-11-01",
+   "stocks": [
+    {
+     "ticker": "TXN",
+     "name": "Texas Instruments Incorporated",
+     "close": 15.0,
+     "day": -0.86,
+     "nights": -24.8,
+     "night": -0.4,
+     "score": 0.4652
+    },
+    {
+     "ticker": "MSI",
+     "name": "Motorola Solutions",
+     "close": 4.0,
+     "day": -1.85,
+     "nights": -45.9,
+     "night": -0.09,
+     "score": 0.5767
+    }
+   ]
+  },
+  {
+   "date": "2006-11-22",
+   "stocks": [
+    {
+     "ticker": "PFE",
+     "name": "Pfizer",
+     "close": 44.0,
+     "day": 0.37,
+     "nights": -24.3,
+     "night": -0.7,
+     "score": 0.3813
+    },
+    {
+     "ticker": "EXC",
+     "name": "Exelon Corporation",
+     "close": 88.0,
+     "day": 0.95,
+     "nights": -11.7,
+     "night": -0.2,
+     "score": 0.4167
+    }
+   ]
+  },
+  {
+   "date": "2006-12-05",
+   "stocks": [
+    {
+     "ticker": "CME",
+     "name": "CME Group Inc.",
+     "close": 84.0,
+     "day": 1.27,
+     "nights": -0.8,
+     "night": -0.59,
+     "score": 0.518
+    },
     {
      "ticker": "WBA",
      "name": "Walgreens Boots Alliance",
-     "close": 99.0,
-     "day": 1.08,
-     "nights": -2.7,
-     "night": 0.0,
-     "score": 0.4276
-    },
-    {
-     "ticker": "CHTR",
-     "name": "Charter Communications",
-     "close": 6.0,
-     "day": -0.51,
-     "nights": 5.1,
-     "night": -0.68,
-     "score": 0.5468
+     "close": 88.0,
+     "day": 1.31,
+     "nights": -1.3,
+     "night": 0.09,
+     "score": 0.4576
     }
    ]
   },
   {
-   "date": "2015-02-26",
+   "date": "2007-01-08",
    "stocks": [
     {
-     "ticker": "PG",
-     "name": "Procter & Gamble Company (The)",
-     "close": 32.0,
-     "day": -0.29,
-     "nights": 16.3,
-     "night": -0.18,
-     "score": 0.5155
+     "ticker": "GLW",
+     "name": "Corning Incorporated",
+     "close": 15.0,
+     "day": -2.15,
+     "nights": -10.3,
+     "night": 1.56,
+     "score": 0.6086
     },
     {
-     "ticker": "SLB",
-     "name": "Schlumberger N.V.",
+     "ticker": "BKR",
+     "name": "Baker Hughes Company Class A",
+     "close": 28.0,
+     "day": -0.41,
+     "nights": 14.4,
+     "night": -2.08,
+     "score": 0.611
+    }
+   ]
+  },
+  {
+   "date": "2007-03-06",
+   "stocks": [
+    {
+     "ticker": "VLO",
+     "name": "Valero Energy Corporation",
+     "close": 90.0,
+     "day": 1.51,
+     "nights": -15.5,
+     "night": -0.07,
+     "score": 0.4316
+    },
+    {
+     "ticker": "HPQ",
+     "name": "HP Inc.",
+     "close": 52.0,
+     "day": 0.84,
+     "nights": -24.4,
+     "night": 0.25,
+     "score": 0.4483
+    }
+   ]
+  },
+  {
+   "date": "2007-04-10",
+   "stocks": [
+    {
+     "ticker": "LOW",
+     "name": "Lowe's Companies",
      "close": 46.0,
-     "day": -0.7,
-     "nights": 8.3,
-     "night": 0.1,
-     "score": 0.4804
+     "day": 0.19,
+     "nights": -1.6,
+     "night": 0.22,
+     "score": 0.505
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc.",
+     "close": 24.0,
+     "day": -0.13,
+     "nights": -1.1,
+     "night": -0.09,
+     "score": 0.5324
     }
    ]
   },
   {
-   "date": "2018-01-10",
+   "date": "2007-06-22",
    "stocks": [
+    {
+     "ticker": "FCX",
+     "name": "Freeport-McMoRan",
+     "close": 46.0,
+     "day": -0.3,
+     "nights": 1.5,
+     "night": -0.49,
+     "score": 0.4767
+    },
+    {
+     "ticker": "ACN",
+     "name": "Accenture plc Class A Ordinary Shares (Ireland)",
+     "close": 94.0,
+     "day": 2.03,
+     "nights": 6.1,
+     "night": 0.02,
+     "score": 0.2852
+    }
+   ]
+  },
+  {
+   "date": "2007-06-25",
+   "stocks": [
+    {
+     "ticker": "NBR",
+     "name": "Nabors Industries Ltd.",
+     "close": 44.0,
+     "day": -1.5,
+     "nights": 1.8,
+     "night": 0.5,
+     "score": 0.4887
+    },
     {
      "ticker": "UTX",
      "name": "United Technologies Corporation",
-     "close": 66.0,
-     "day": 0.58,
-     "nights": 45.0,
-     "night": -0.11,
-     "score": 0.5804
+     "close": 37.0,
+     "day": -0.07,
+     "nights": -0.8,
+     "night": 0.13,
+     "score": 0.4739
+    }
+   ]
+  },
+  {
+   "date": "2007-06-27",
+   "stocks": [
+    {
+     "ticker": "HPQ",
+     "name": "HP Inc.",
+     "close": 86.0,
+     "day": 1.41,
+     "nights": -3.9,
+     "night": -0.53,
+     "score": 0.3579
     },
     {
-     "ticker": "ABBV",
-     "name": "AbbVie Inc.",
-     "close": 50.0,
+     "ticker": "NOV",
+     "name": "National Oilwell Varco",
+     "close": 100.0,
+     "day": 5.26,
+     "nights": 7.3,
+     "night": 0.71,
+     "score": 0.5197
+    }
+   ]
+  },
+  {
+   "date": "2007-07-12",
+   "stocks": [
+    {
+     "ticker": "IBM",
+     "name": "International Business Machines Corporation",
+     "close": 74.0,
+     "day": -0.06,
+     "nights": -7.5,
+     "night": -0.48,
+     "score": 0.3646
+    },
+    {
+     "ticker": "UTX#",
+     "name": "United Technologies Corporation",
+     "close": 99.0,
+     "day": 1.27,
+     "nights": 6.3,
+     "night": 0.35,
+     "score": 0.3675
+    }
+   ]
+  },
+  {
+   "date": "2007-07-17",
+   "stocks": [
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc.",
+     "close": 49.0,
+     "day": -0.01,
+     "nights": 20.8,
+     "night": -0.2,
+     "score": 0.572
+    },
+    {
+     "ticker": "QCOM",
+     "name": "QUALCOMM Incorporated",
+     "close": 40.0,
+     "day": 0.0,
+     "nights": -9.0,
+     "night": -0.62,
+     "score": 0.4467
+    }
+   ]
+  },
+  {
+   "date": "2007-08-07",
+   "stocks": [
+    {
+     "ticker": "NUE",
+     "name": "Nucor Corporation",
+     "close": 82.0,
+     "day": 2.0,
+     "nights": 39.3,
+     "night": 0.69,
+     "score": 0.5057
+    },
+    {
+     "ticker": "COF",
+     "name": "Capital One Financial Corporation",
+     "close": 70.0,
+     "day": 2.08,
+     "nights": 8.9,
+     "night": 0.04,
+     "score": 0.5103
+    }
+   ]
+  },
+  {
+   "date": "2007-08-16",
+   "stocks": [
+    {
+     "ticker": "PEP",
+     "name": "PepsiCo",
+     "close": 90.0,
+     "day": 2.8,
+     "nights": -9.5,
+     "night": 1.92,
+     "score": 0.3865
+    },
+    {
+     "ticker": "BKR",
+     "name": "Baker Hughes Company Class A",
+     "close": 76.0,
+     "day": 0.54,
+     "nights": 4.7,
+     "night": 3.79,
+     "score": 0.5237
+    }
+   ]
+  },
+  {
+   "date": "2007-09-06",
+   "stocks": [
+    {
+     "ticker": "CHK",
+     "name": "Chesapeake Energy Corporation",
+     "close": 26.0,
+     "day": 0.35,
+     "nights": -10.1,
+     "night": -1.09,
+     "score": 0.5468
+    },
+    {
+     "ticker": "JPM",
+     "name": "JP Morgan Chase & Co.",
+     "close": 53.0,
+     "day": -0.07,
+     "nights": 13.7,
+     "night": -2.13,
+     "score": 0.5613
+    }
+   ]
+  },
+  {
+   "date": "2007-10-22",
+   "stocks": [
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.com",
+     "close": 85.0,
+     "day": 2.29,
+     "nights": 14.4,
+     "night": 4.37,
+     "score": 0.5663
+    },
+    {
+     "ticker": "NEM",
+     "name": "Newmont Corporation",
+     "close": 46.0,
      "day": 0.04,
+     "nights": -1.4,
+     "night": 0.58,
+     "score": 0.5364
+    }
+   ]
+  },
+  {
+   "date": "2007-10-25",
+   "stocks": [
+    {
+     "ticker": "MMM",
+     "name": "3M Company",
+     "close": 54.0,
+     "day": -0.68,
+     "nights": -3.7,
+     "night": 0.45,
+     "score": 0.5062
+    },
+    {
+     "ticker": "CMCSA",
+     "name": "Comcast Corporation",
+     "close": 25.0,
+     "day": -6.05,
+     "nights": -25.5,
+     "night": 1.22,
+     "score": 0.5343
+    }
+   ]
+  },
+  {
+   "date": "2007-12-13",
+   "stocks": [
+    {
+     "ticker": "FSLR",
+     "name": "First Solar",
+     "close": 44.0,
+     "day": 0.8,
+     "nights": 96.8,
+     "night": -1.69,
+     "score": 0.6532
+    },
+    {
+     "ticker": "DE",
+     "name": "Deere & Company",
+     "close": 93.0,
+     "day": 1.48,
+     "nights": 61.5,
+     "night": 0.71,
+     "score": 0.5734
+    }
+   ]
+  },
+  {
+   "date": "2007-12-27",
+   "stocks": [
+    {
+     "ticker": "MO",
+     "name": "Altria Group",
+     "close": 4.0,
+     "day": -1.18,
      "nights": 7.4,
-     "night": 0.39,
+     "night": 0.3,
+     "score": 0.5353
+    },
+    {
+     "ticker": "UTX#",
+     "name": "United Technologies Corporation",
+     "close": 19.0,
+     "day": -1.59,
+     "nights": 21.3,
+     "night": 0.53,
+     "score": 0.5589
+    }
+   ]
+  },
+  {
+   "date": "2008-01-25",
+   "stocks": [
+    {
+     "ticker": "TXN",
+     "name": "Texas Instruments Incorporated",
+     "close": 9.0,
+     "day": -3.15,
+     "nights": -53.5,
+     "night": -0.07,
+     "score": 0.4975
+    },
+    {
+     "ticker": "MCD",
+     "name": "McDonald's Corporation",
+     "close": 14.0,
+     "day": -0.66,
+     "nights": -17.1,
+     "night": -5.55,
+     "score": 0.5574
+    }
+   ]
+  },
+  {
+   "date": "2008-03-14",
+   "stocks": [
+    {
+     "ticker": "PNC",
+     "name": "PNC Financial Services Group",
+     "close": 37.0,
+     "day": -2.61,
+     "nights": -47.6,
+     "night": -2.62,
+     "score": 0.4226
+    },
+    {
+     "ticker": "SCHW",
+     "name": "Charles Schwab Corporation (The)",
+     "close": 29.0,
+     "day": 0.1,
+     "nights": 5.0,
+     "night": -1.82,
+     "score": 0.4597
+    }
+   ]
+  },
+  {
+   "date": "2008-03-18",
+   "stocks": [
+    {
+     "ticker": "GME",
+     "name": "GameStop Corporation",
+     "close": 80.0,
+     "day": -0.9,
+     "nights": 0.5,
+     "night": 0.58,
+     "score": 0.463
+    },
+    {
+     "ticker": "GOLD",
+     "name": "Barrick Gold Corporation",
+     "close": 4.0,
+     "day": -6.49,
+     "nights": 39.8,
+     "night": -1.19,
+     "score": 0.5967
+    }
+   ]
+  },
+  {
+   "date": "2008-03-26",
+   "stocks": [
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 44.0,
+     "day": -1.74,
+     "nights": 10.9,
+     "night": 0.66,
+     "score": 0.4832
+    },
+    {
+     "ticker": "UPS",
+     "name": "United Parcel Service",
+     "close": 34.0,
+     "day": -0.41,
+     "nights": -49.3,
+     "night": 0.03,
+     "score": 0.3779
+    }
+   ]
+  },
+  {
+   "date": "2008-04-07",
+   "stocks": [
+    {
+     "ticker": "CVS",
+     "name": "CVS Health Corporation",
+     "close": 49.0,
+     "day": 1.18,
+     "nights": 6.6,
+     "night": -0.51,
+     "score": 0.5036
+    },
+    {
+     "ticker": "UPS",
+     "name": "United Parcel Service",
+     "close": 24.0,
+     "day": -0.9,
+     "nights": -25.5,
+     "night": 0.03,
+     "score": 0.4475
+    }
+   ]
+  },
+  {
+   "date": "2008-04-30",
+   "stocks": [
+    {
+     "ticker": "NUE",
+     "name": "Nucor Corporation",
+     "close": 28.0,
+     "day": 0.31,
+     "nights": -4.7,
+     "night": -0.04,
+     "score": 0.5185
+    },
+    {
+     "ticker": "ORCL",
+     "name": "Oracle Corporation",
+     "close": 6.0,
+     "day": -2.98,
+     "nights": -19.6,
+     "night": 0.77,
+     "score": 0.5342
+    }
+   ]
+  },
+  {
+   "date": "2008-06-11",
+   "stocks": [
+    {
+     "ticker": "CME",
+     "name": "CME Group Inc.",
+     "close": 0.0,
+     "day": -1.54,
+     "nights": -1.3,
+     "night": 1.23,
+     "score": 0.5839
+    },
+    {
+     "ticker": "BG",
+     "name": "Bunge Limited Bunge Limited",
+     "close": 60.0,
+     "day": -0.86,
+     "nights": 36.9,
+     "night": -0.16,
+     "score": 0.5372
+    }
+   ]
+  },
+  {
+   "date": "2008-06-16",
+   "stocks": [
+    {
+     "ticker": "PFE",
+     "name": "Pfizer",
+     "close": 26.0,
+     "day": -0.78,
+     "nights": -3.4,
+     "night": 0.45,
+     "score": 0.5011
+    },
+    {
+     "ticker": "AA",
+     "name": "Alcoa Corporation",
+     "close": 44.0,
+     "day": 0.03,
+     "nights": -27.0,
+     "night": 0.08,
+     "score": 0.5448
+    }
+   ]
+  },
+  {
+   "date": "2008-06-25",
+   "stocks": [
+    {
+     "ticker": "PEP",
+     "name": "PepsiCo",
+     "close": 78.0,
+     "day": 2.17,
+     "nights": 1.5,
+     "night": -1.28,
+     "score": 0.46
+    },
+    {
+     "ticker": "APA",
+     "name": "Apache Corporation",
+     "close": 33.0,
+     "day": -3.52,
+     "nights": 27.5,
+     "night": 1.27,
+     "score": 0.5123
+    }
+   ]
+  },
+  {
+   "date": "2008-07-08",
+   "stocks": [
+    {
+     "ticker": "CMCSA",
+     "name": "Comcast Corporation",
+     "close": 100.0,
+     "day": 1.94,
+     "nights": -13.9,
+     "night": -0.05,
+     "score": 0.4327
+    },
+    {
+     "ticker": "NOV",
+     "name": "National Oilwell Varco",
+     "close": 61.0,
+     "day": -1.17,
+     "nights": 16.4,
+     "night": 0.7,
+     "score": 0.5473
+    }
+   ]
+  },
+  {
+   "date": "2008-07-14",
+   "stocks": [
+    {
+     "ticker": "TFC",
+     "name": "Truist Financial Corporation",
+     "close": 13.0,
+     "day": -10.96,
+     "nights": -4.3,
+     "night": -3.4,
+     "score": 0.5665
+    },
+    {
+     "ticker": "WMT",
+     "name": "Walmart Inc.",
+     "close": 29.0,
+     "day": -1.21,
+     "nights": 5.6,
+     "night": -0.59,
+     "score": 0.5427
+    }
+   ]
+  },
+  {
+   "date": "2008-07-17",
+   "stocks": [
+    {
+     "ticker": "HES",
+     "name": "Hess Corporation",
+     "close": 25.0,
+     "day": -5.15,
+     "nights": 44.9,
+     "night": 0.81,
+     "score": 0.5934
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc.",
+     "close": 100.0,
+     "day": 1.85,
+     "nights": -35.3,
+     "night": -1.09,
+     "score": 0.4597
+    }
+   ]
+  },
+  {
+   "date": "2008-07-28",
+   "stocks": [
+    {
+     "ticker": "BK",
+     "name": "The Bank of New York Mellon Corporation",
+     "close": 1.0,
+     "day": -5.52,
+     "nights": 1.9,
+     "night": 1.36,
+     "score": 0.6668
+    },
+    {
+     "ticker": "INTC",
+     "name": "Intel Corporation",
+     "close": 15.0,
+     "day": -0.91,
+     "nights": -10.1,
+     "night": 0.0,
      "score": 0.5032
     }
    ]
   },
   {
-   "date": "2016-12-28",
+   "date": "2008-08-27",
+   "stocks": [
+    {
+     "ticker": "MS",
+     "name": "Morgan Stanley",
+     "close": 87.0,
+     "day": 1.09,
+     "nights": -46.1,
+     "night": 1.15,
+     "score": 0.3913
+    },
+    {
+     "ticker": "BMY",
+     "name": "Bristol-Myers Squibb Company",
+     "close": 60.0,
+     "day": -0.09,
+     "nights": -16.6,
+     "night": -0.09,
+     "score": 0.4541
+    }
+   ]
+  },
+  {
+   "date": "2008-08-28",
+   "stocks": [
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 89.0,
+     "day": 1.75,
+     "nights": 16.2,
+     "night": -0.7,
+     "score": 0.4602
+    },
+    {
+     "ticker": "MRK",
+     "name": "Merck & Company",
+     "close": 75.0,
+     "day": 1.36,
+     "nights": -7.6,
+     "night": -0.25,
+     "score": 0.4019
+    }
+   ]
+  },
+  {
+   "date": "2008-09-19",
+   "stocks": [
+    {
+     "ticker": "MMM",
+     "name": "3M Company",
+     "close": 45.0,
+     "day": -2.1,
+     "nights": -9.3,
+     "night": 0.14,
+     "score": 0.4185
+    },
+    {
+     "ticker": "SPG",
+     "name": "Simon Property Group",
+     "close": 53.0,
+     "day": -2.89,
+     "nights": 50.9,
+     "night": -2.39,
+     "score": 0.556
+    }
+   ]
+  },
+  {
+   "date": "2008-09-22",
+   "stocks": [
+    {
+     "ticker": "NOV",
+     "name": "National Oilwell Varco",
+     "close": 56.0,
+     "day": -2.45,
+     "nights": 6.8,
+     "night": -1.68,
+     "score": 0.5312
+    },
+    {
+     "ticker": "CSX",
+     "name": "CSX Corporation",
+     "close": 5.0,
+     "day": -5.2,
+     "nights": 76.4,
+     "night": 0.73,
+     "score": 0.602
+    }
+   ]
+  },
+  {
+   "date": "2008-09-29",
+   "stocks": [
+    {
+     "ticker": "PG",
+     "name": "Procter & Gamble Company (The)",
+     "close": 21.0,
+     "day": -2.05,
+     "nights": -18.8,
+     "night": 0.66,
+     "score": 0.4621
+    },
+    {
+     "ticker": "MRO",
+     "name": "Marathon Oil Corporation",
+     "close": 24.0,
+     "day": -5.85,
+     "nights": -61.9,
+     "night": 3.18,
+     "score": 0.5459
+    }
+   ]
+  },
+  {
+   "date": "2008-11-17",
+   "stocks": [
+    {
+     "ticker": "MRK",
+     "name": "Merck & Company",
+     "close": 8.0,
+     "day": -2.77,
+     "nights": -55.5,
+     "night": -1.19,
+     "score": 0.6118
+    },
+    {
+     "ticker": "MO",
+     "name": "Altria Group",
+     "close": 23.0,
+     "day": 1.0,
+     "nights": -16.5,
+     "night": 0.37,
+     "score": 0.6848
+    }
+   ]
+  },
+  {
+   "date": "2008-12-04",
+   "stocks": [
+    {
+     "ticker": "USB",
+     "name": "U.S. Bancorp",
+     "close": 22.0,
+     "day": -1.03,
+     "nights": -31.3,
+     "night": -2.05,
+     "score": 0.5599
+    },
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 21.0,
+     "day": -0.81,
+     "nights": -3.4,
+     "night": -0.55,
+     "score": 0.5731
+    }
+   ]
+  },
+  {
+   "date": "2009-01-08",
+   "stocks": [
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.com",
+     "close": 94.0,
+     "day": 3.95,
+     "nights": 9.9,
+     "night": -0.42,
+     "score": 0.3627
+    },
+    {
+     "ticker": "EXC",
+     "name": "Exelon Corporation",
+     "close": 85.0,
+     "day": 0.29,
+     "nights": 2.0,
+     "night": 1.48,
+     "score": 0.4202
+    }
+   ]
+  },
+  {
+   "date": "2009-01-15",
+   "stocks": [
+    {
+     "ticker": "CVS",
+     "name": "CVS Health Corporation",
+     "close": 71.0,
+     "day": 1.2,
+     "nights": -54.0,
+     "night": 0.96,
+     "score": 0.4939
+    },
+    {
+     "ticker": "FSLR",
+     "name": "First Solar",
+     "close": 66.0,
+     "day": 4.07,
+     "nights": -17.2,
+     "night": 3.06,
+     "score": 0.4485
+    }
+   ]
+  },
+  {
+   "date": "2009-05-14",
+   "stocks": [
+    {
+     "ticker": "CHK",
+     "name": "Chesapeake Energy Corporation",
+     "close": 77.0,
+     "day": 2.12,
+     "nights": -44.1,
+     "night": -0.63,
+     "score": 0.5885
+    },
+    {
+     "ticker": "MOS",
+     "name": "Mosaic Company (The)",
+     "close": 90.0,
+     "day": 9.27,
+     "nights": 14.2,
+     "night": 2.27,
+     "score": 0.514
+    }
+   ]
+  },
+  {
+   "date": "2009-05-29",
+   "stocks": [
+    {
+     "ticker": "AZO",
+     "name": "AutoZone",
+     "close": 63.0,
+     "day": 0.84,
+     "nights": 16.5,
+     "night": 1.14,
+     "score": 0.5095
+    },
+    {
+     "ticker": "RIG",
+     "name": "Transocean Ltd (Switzerland)",
+     "close": 58.0,
+     "day": -0.72,
+     "nights": 65.1,
+     "night": 2.44,
+     "score": 0.5706
+    }
+   ]
+  },
+  {
+   "date": "2009-06-18",
+   "stocks": [
+    {
+     "ticker": "CCL",
+     "name": "Carnival Corporation",
+     "close": 64.0,
+     "day": 3.17,
+     "nights": 36.7,
+     "night": 7.91,
+     "score": 0.5353
+    },
+    {
+     "ticker": "ORCL",
+     "name": "Oracle Corporation",
+     "close": 56.0,
+     "day": 0.4,
+     "nights": -9.5,
+     "night": 0.84,
+     "score": 0.4359
+    }
+   ]
+  },
+  {
+   "date": "2009-06-24",
+   "stocks": [
+    {
+     "ticker": "BK",
+     "name": "The Bank of New York Mellon Corporation",
+     "close": 51.0,
+     "day": 0.87,
+     "nights": 36.9,
+     "night": -0.8,
+     "score": 0.53
+    },
+    {
+     "ticker": "ORCL",
+     "name": "Oracle Corporation",
+     "close": 49.0,
+     "day": 1.92,
+     "nights": 31.7,
+     "night": -0.05,
+     "score": 0.5332
+    }
+   ]
+  },
+  {
+   "date": "2009-07-02",
+   "stocks": [
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 5.0,
+     "day": -0.95,
+     "nights": 13.6,
+     "night": -0.5,
+     "score": 0.5422
+    },
+    {
+     "ticker": "C",
+     "name": "Citigroup",
+     "close": 0.0,
+     "day": -2.04,
+     "nights": 37.0,
+     "night": -0.69,
+     "score": 0.6323
+    }
+   ]
+  },
+  {
+   "date": "2009-07-16",
+   "stocks": [
+    {
+     "ticker": "UNH",
+     "name": "UnitedHealth Group Incorporated",
+     "close": 76.0,
+     "day": 1.81,
+     "nights": 15.5,
+     "night": 0.04,
+     "score": 0.508
+    },
+    {
+     "ticker": "CME",
+     "name": "CME Group Inc.",
+     "close": 39.0,
+     "day": -2.54,
+     "nights": 30.4,
+     "night": -0.23,
+     "score": 0.5421
+    }
+   ]
+  },
+  {
+   "date": "2009-07-21",
+   "stocks": [
+    {
+     "ticker": "AA",
+     "name": "Alcoa Corporation",
+     "close": 26.0,
+     "day": -5.5,
+     "nights": 53.0,
+     "night": -1.38,
+     "score": 0.5331
+    },
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 63.0,
+     "day": -0.07,
+     "nights": 65.8,
+     "night": -0.05,
+     "score": 0.4954
+    }
+   ]
+  },
+  {
+   "date": "2009-09-11",
+   "stocks": [
+    {
+     "ticker": "JPM",
+     "name": "JP Morgan Chase & Co.",
+     "close": 2.0,
+     "day": -1.46,
+     "nights": -6.3,
+     "night": -0.99,
+     "score": 0.5207
+    },
+    {
+     "ticker": "MSI",
+     "name": "Motorola Solutions",
+     "close": 94.0,
+     "day": 5.72,
+     "nights": -3.9,
+     "night": 1.96,
+     "score": 0.358
+    }
+   ]
+  },
+  {
+   "date": "2009-09-28",
+   "stocks": [
+    {
+     "ticker": "DIS",
+     "name": "Walt Disney Company (The)",
+     "close": 77.0,
+     "day": 1.66,
+     "nights": 0.2,
+     "night": 0.11,
+     "score": 0.4862
+    },
+    {
+     "ticker": "TXN",
+     "name": "Texas Instruments Incorporated",
+     "close": 64.0,
+     "day": 1.74,
+     "nights": 5.3,
+     "night": 0.21,
+     "score": 0.5251
+    }
+   ]
+  },
+  {
+   "date": "2010-01-06",
+   "stocks": [
+    {
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 12.0,
+     "day": -1.22,
+     "nights": 24.8,
+     "night": -0.11,
+     "score": 0.6343
+    },
+    {
+     "ticker": "LOW",
+     "name": "Lowe's Companies",
+     "close": 55.0,
+     "day": 0.61,
+     "nights": 1.6,
+     "night": 1.13,
+     "score": 0.4556
+    }
+   ]
+  },
+  {
+   "date": "2010-02-11",
    "stocks": [
     {
      "ticker": "F",
      "name": "Ford Motor Company",
-     "close": 13.0,
-     "day": -0.97,
-     "nights": 14.2,
-     "night": -0.0,
-     "score": 0.4925
+     "close": 97.0,
+     "day": 1.64,
+     "nights": 74.3,
+     "night": -2.33,
+     "score": 0.6006
     },
     {
-     "ticker": "HON",
-     "name": "Honeywell International Inc.",
-     "close": 3.0,
-     "day": -1.22,
-     "nights": -3.6,
-     "night": 0.32,
-     "score": 0.5389
+     "ticker": "GILD",
+     "name": "Gilead Sciences",
+     "close": 79.0,
+     "day": 2.07,
+     "nights": 25.6,
+     "night": -0.75,
+     "score": 0.5113
     }
    ]
   },
   {
-   "date": "2013-08-01",
+   "date": "2010-03-03",
    "stocks": [
     {
-     "ticker": "AGNC",
-     "name": "AGNC Investment Corp.",
-     "close": 2.0,
-     "day": -2.25,
-     "nights": 25.1,
-     "night": 1.76,
-     "score": 0.6051
+     "ticker": "AA",
+     "name": "Alcoa Corporation",
+     "close": 41.0,
+     "day": 0.3,
+     "nights": 4.6,
+     "night": 0.15,
+     "score": 0.5842
     },
     {
-     "ticker": "XOM",
-     "name": "Exxon Mobil Corporation",
-     "close": 80.0,
-     "day": 0.04,
-     "nights": 5.8,
-     "night": -0.29,
-     "score": 0.4335
+     "ticker": "UPS",
+     "name": "United Parcel Service",
+     "close": 6.0,
+     "day": -1.27,
+     "nights": 11.3,
+     "night": 0.25,
+     "score": 0.6021
     }
    ]
   },
   {
-   "date": "2007-06-18",
+   "date": "2010-03-26",
    "stocks": [
     {
-     "ticker": "PGR",
-     "name": "Progressive Corporation (The)",
-     "close": 12.0,
-     "day": -0.42,
-     "nights": -14.0,
-     "night": 0.3,
-     "score": 0.4874
+     "ticker": "USB",
+     "name": "U.S. Bancorp",
+     "close": 36.0,
+     "day": -0.76,
+     "nights": 4.7,
+     "night": 0.12,
+     "score": 0.4898
     },
     {
-     "ticker": "DVN",
-     "name": "Devon Energy Corporation",
-     "close": 76.0,
-     "day": 1.25,
-     "nights": 26.0,
-     "night": -1.23,
-     "score": 0.5402
-    }
-   ]
-  },
-  {
-   "date": "2014-02-18",
-   "stocks": [
-    {
-     "ticker": "CAT",
-     "name": "Caterpillar",
-     "close": 65.0,
-     "day": 0.74,
-     "nights": 12.2,
-     "night": -0.38,
-     "score": 0.4263
-    },
-    {
-     "ticker": "WFC",
-     "name": "Wells Fargo & Company",
-     "close": 23.0,
-     "day": -0.35,
-     "nights": -1.4,
-     "night": -0.17,
-     "score": 0.5409
-    }
-   ]
-  },
-  {
-   "date": "2017-11-27",
-   "stocks": [
-    {
-     "ticker": "JNJ",
-     "name": "Johnson & Johnson",
-     "close": 75.0,
-     "day": 0.43,
-     "nights": -3.1,
-     "night": 0.14,
-     "score": 0.4766
-    },
-    {
-     "ticker": "CI",
-     "name": "Cigna Corporation",
-     "close": 3.0,
-     "day": -0.49,
-     "nights": 21.7,
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 33.0,
+     "day": 0.27,
+     "nights": 20.8,
      "night": 0.42,
-     "score": 0.5656
+     "score": 0.5994
     }
    ]
   },
   {
-   "date": "2013-01-11",
+   "date": "2010-03-30",
    "stocks": [
     {
-     "ticker": "WFC",
-     "name": "Wells Fargo & Company",
-     "close": 88.0,
-     "day": 0.49,
-     "nights": -2.2,
-     "night": -0.31,
-     "score": 0.3373
+     "ticker": "NLY",
+     "name": "Annaly Capital Management Inc",
+     "close": 38.0,
+     "day": -0.75,
+     "nights": 5.2,
+     "night": 0.0,
+     "score": 0.5218
     },
     {
-     "ticker": "CSCO",
-     "name": "Cisco Systems",
-     "close": 83.0,
-     "day": 0.39,
-     "nights": -8.0,
-     "night": 0.98,
-     "score": 0.381
+     "ticker": "TMO",
+     "name": "Thermo Fisher Scientific Inc",
+     "close": 63.0,
+     "day": 2.22,
+     "nights": 4.7,
+     "night": -0.43,
+     "score": 0.5271
+    }
+   ]
+  },
+  {
+   "date": "2010-04-19",
+   "stocks": [
+    {
+     "ticker": "PEP",
+     "name": "PepsiCo",
+     "close": 61.0,
+     "day": 0.06,
+     "nights": -11.3,
+     "night": 0.08,
+     "score": 0.389
+    },
+    {
+     "ticker": "APA",
+     "name": "Apache Corporation",
+     "close": 76.0,
+     "day": 1.05,
+     "nights": -15.3,
+     "night": 1.01,
+     "score": 0.366
+    }
+   ]
+  },
+  {
+   "date": "2010-05-07",
+   "stocks": [
+    {
+     "ticker": "SBUX",
+     "name": "Starbucks Corporation",
+     "close": 60.0,
+     "day": 0.67,
+     "nights": -13.0,
+     "night": 2.44,
+     "score": 0.4349
+    },
+    {
+     "ticker": "AIG",
+     "name": "American International Group",
+     "close": 74.0,
+     "day": 1.65,
+     "nights": 38.0,
+     "night": 6.64,
+     "score": 0.5965
+    }
+   ]
+  },
+  {
+   "date": "2010-06-10",
+   "stocks": [
+    {
+     "ticker": "COP",
+     "name": "ConocoPhillips",
+     "close": 88.0,
+     "day": 2.5,
+     "nights": 6.6,
+     "night": -0.94,
+     "score": 0.492
+    },
+    {
+     "ticker": "APA",
+     "name": "Apache Corporation",
+     "close": 97.0,
+     "day": 2.53,
+     "nights": 7.4,
+     "night": -0.84,
+     "score": 0.4586
     }
    ]
   },
@@ -447,620 +1804,229 @@
    "date": "2010-07-20",
    "stocks": [
     {
-     "ticker": "FCX",
-     "name": "Freeport-McMoRan",
-     "close": 83.0,
-     "day": 6.03,
-     "nights": 29.3,
-     "night": 5.07,
-     "score": 0.634
-    },
-    {
-     "ticker": "NEM",
-     "name": "Newmont Corporation",
-     "close": 87.0,
-     "day": 3.22,
-     "nights": -0.1,
-     "night": 0.51,
-     "score": 0.477
-    }
-   ]
-  },
-  {
-   "date": "2006-07-11",
-   "stocks": [
-    {
-     "ticker": "AAPL",
-     "name": "Apple Inc.",
-     "close": 77.0,
-     "day": 0.98,
-     "nights": 5.7,
-     "night": -0.86,
-     "score": 0.5968
-    },
-    {
-     "ticker": "MO",
-     "name": "Altria Group",
-     "close": 77.0,
-     "day": 0.26,
-     "nights": 14.8,
-     "night": 0.06,
-     "score": 0.4826
-    }
-   ]
-  },
-  {
-   "date": "2009-02-13",
-   "stocks": [
-    {
-     "ticker": "WBA",
-     "name": "Walgreens Boots Alliance",
-     "close": 3.0,
-     "day": -3.97,
-     "nights": -8.7,
-     "night": -1.53,
-     "score": 0.5072
-    },
-    {
-     "ticker": "EOG",
-     "name": "EOG Resources",
-     "close": 21.0,
-     "day": -1.36,
-     "nights": -10.2,
-     "night": -2.71,
-     "score": 0.4484
-    }
-   ]
-  },
-  {
-   "date": "2006-01-09",
-   "stocks": [
-    {
-     "ticker": "OXY",
-     "name": "Occidental Petroleum Corporation",
-     "close": 96.0,
-     "day": 0.64,
-     "nights": 28.6,
-     "night": -0.43,
-     "score": 0.4734
-    },
-    {
-     "ticker": "KSS",
-     "name": "Kohl's Corporation",
-     "close": 48.0,
-     "day": -0.27,
-     "nights": 9.6,
-     "night": -0.05,
-     "score": 0.5875
-    }
-   ]
-  },
-  {
-   "date": "2008-12-30",
-   "stocks": [
-    {
-     "ticker": "AA",
-     "name": "Alcoa Corporation",
-     "close": 99.0,
-     "day": 8.42,
-     "nights": 82.2,
-     "night": -0.28,
-     "score": 0.5362
-    },
-    {
-     "ticker": "BMY",
-     "name": "Bristol-Myers Squibb Company",
-     "close": 96.0,
-     "day": 0.88,
-     "nights": 56.7,
-     "night": 0.35,
-     "score": 0.4614
-    }
-   ]
-  },
-  {
-   "date": "2015-09-16",
-   "stocks": [
-    {
-     "ticker": "FB",
-     "name": "Facebook",
-     "close": 85.0,
-     "day": 0.59,
-     "nights": -22.8,
-     "night": -0.09,
-     "score": 0.404
-    },
-    {
-     "ticker": "GOOGL",
-     "name": "Alphabet Inc.",
-     "close": 57.0,
-     "day": -0.0,
-     "nights": 20.9,
-     "night": 0.3,
-     "score": 0.5137
-    }
-   ]
-  },
-  {
-   "date": "2019-08-19",
-   "stocks": [
-    {
-     "ticker": "INTC",
-     "name": "Intel Corporation",
-     "close": 34.0,
-     "day": -0.48,
-     "nights": -16.5,
-     "night": -0.42,
-     "score": 0.4912
-    },
-    {
-     "ticker": "MELI",
-     "name": "MercadoLibre",
-     "close": 14.0,
-     "day": -5.35,
-     "nights": -18.7,
-     "night": 0.0,
-     "score": 0.5013
-    }
-   ]
-  },
-  {
-   "date": "2007-05-17",
-   "stocks": [
-    {
-     "ticker": "SLM",
-     "name": "SLM Corporation",
-     "close": 100.0,
-     "day": 1.21,
-     "nights": -9.6,
-     "night": -0.0,
-     "score": 0.3456
-    },
-    {
-     "ticker": "PEP",
-     "name": "PepsiCo",
-     "close": 62.0,
-     "day": 0.06,
-     "nights": 3.8,
-     "night": 0.41,
-     "score": 0.366
-    }
-   ]
-  },
-  {
-   "date": "2006-05-17",
-   "stocks": [
-    {
-     "ticker": "COP",
-     "name": "ConocoPhillips",
-     "close": 25.0,
-     "day": -1.76,
-     "nights": -9.6,
-     "night": 0.73,
-     "score": 0.5735
-    },
-    {
-     "ticker": "KO",
-     "name": "Coca-Cola Company (The)",
-     "close": 45.0,
-     "day": -0.48,
-     "nights": 4.1,
-     "night": 0.07,
-     "score": 0.4177
-    }
-   ]
-  },
-  {
-   "date": "2007-08-01",
-   "stocks": [
-    {
-     "ticker": "CVS",
-     "name": "CVS Health Corporation",
-     "close": 49.0,
-     "day": 1.98,
-     "nights": 4.5,
-     "night": 2.7,
-     "score": 0.5301
-    },
-    {
-     "ticker": "ADSK",
-     "name": "Autodesk",
-     "close": 79.0,
-     "day": 3.6,
-     "nights": -32.0,
-     "night": -1.81,
-     "score": 0.4603
-    }
-   ]
-  },
-  {
-   "date": "2018-01-18",
-   "stocks": [
-    {
-     "ticker": "AGN",
-     "name": "Allergan plc Ordinary Shares",
+     "ticker": "WMT",
+     "name": "Walmart Inc.",
      "close": 92.0,
-     "day": 1.34,
-     "nights": 20.9,
-     "night": 0.68,
-     "score": 0.4936
+     "day": 3.29,
+     "nights": 16.2,
+     "night": 0.24,
+     "score": 0.4605
     },
     {
-     "ticker": "MSFT",
-     "name": "Microsoft Corporation",
-     "close": 44.0,
-     "day": 0.33,
-     "nights": 24.3,
-     "night": 0.04,
-     "score": 0.5669
+     "ticker": "BA",
+     "name": "Boeing Company (The)",
+     "close": 94.0,
+     "day": 2.6,
+     "nights": 9.7,
+     "night": 0.81,
+     "score": 0.4837
     }
    ]
   },
   {
-   "date": "2006-05-04",
+   "date": "2010-09-01",
    "stocks": [
     {
-     "ticker": "XOM",
-     "name": "Exxon Mobil Corporation",
-     "close": 28.0,
-     "day": -0.72,
-     "nights": -2.8,
-     "night": 0.93,
-     "score": 0.5259
+     "ticker": "BBL",
+     "name": "BHP Group PlcSponsored ADR",
+     "close": 78.0,
+     "day": 1.84,
+     "nights": -46.8,
+     "night": -0.17,
+     "score": 0.535
     },
     {
      "ticker": "CSCO",
      "name": "Cisco Systems",
-     "close": 90.0,
-     "day": 1.58,
-     "nights": 1.7,
-     "night": 0.14,
-     "score": 0.4409
+     "close": 2.0,
+     "day": -0.44,
+     "nights": -64.2,
+     "night": 1.09,
+     "score": 0.6287
     }
    ]
   },
   {
-   "date": "2017-10-02",
+   "date": "2010-09-24",
    "stocks": [
     {
-     "ticker": "GM",
-     "name": "General Motors Company",
-     "close": 80.0,
-     "day": 2.78,
-     "nights": 30.3,
-     "night": 2.3,
-     "score": 0.507
-    },
-    {
-     "ticker": "MSFT",
-     "name": "Microsoft Corporation",
-     "close": 44.0,
-     "day": -0.13,
-     "nights": 2.9,
-     "night": 0.08,
-     "score": 0.5373
-    }
-   ]
-  },
-  {
-   "date": "2012-12-20",
-   "stocks": [
-    {
-     "ticker": "VLO",
-     "name": "Valero Energy Corporation",
-     "close": 100.0,
-     "day": 0.79,
-     "nights": 1.3,
-     "night": -1.31,
-     "score": 0.4416
-    },
-    {
-     "ticker": "CVX",
-     "name": "Chevron Corporation",
-     "close": 72.0,
-     "day": 0.35,
-     "nights": 13.3,
-     "night": -0.73,
-     "score": 0.5022
-    }
-   ]
-  },
-  {
-   "date": "2016-08-10",
-   "stocks": [
-    {
-     "ticker": "BKNG",
-     "name": "Booking Holdings Inc.",
-     "close": 48.0,
-     "day": -0.33,
-     "nights": 7.3,
-     "night": 0.18,
-     "score": 0.446
-    },
-    {
-     "ticker": "WDC",
-     "name": "Western Digital Corporation",
-     "close": 3.0,
-     "day": -4.95,
-     "nights": -6.4,
-     "night": 0.51,
-     "score": 0.5981
-    }
-   ]
-  },
-  {
-   "date": "2015-02-05",
-   "stocks": [
-    {
-     "ticker": "VZ",
-     "name": "Verizon Communications Inc.",
-     "close": 54.0,
-     "day": -0.4,
-     "nights": 13.6,
-     "night": 0.81,
-     "score": 0.5095
-    },
-    {
-     "ticker": "INTC",
-     "name": "Intel Corporation",
-     "close": 91.0,
-     "day": 0.77,
-     "nights": -14.8,
-     "night": -0.06,
-     "score": 0.4804
-    }
-   ]
-  },
-  {
-   "date": "2010-10-05",
-   "stocks": [
-    {
-     "ticker": "IRM",
-     "name": "Iron Mountain Incorporated (Delaware)Common Stock REIT",
-     "close": 30.0,
-     "day": -4.17,
-     "nights": 11.3,
-     "night": -0.64,
-     "score": 0.5212
-    },
-    {
-     "ticker": "USB",
-     "name": "U.S. Bancorp",
-     "close": 88.0,
-     "day": 2.01,
-     "nights": 17.0,
-     "night": -0.04,
-     "score": 0.4619
-    }
-   ]
-  },
-  {
-   "date": "2017-08-23",
-   "stocks": [
-    {
-     "ticker": "BKNG",
-     "name": "Booking Holdings Inc.",
-     "close": 31.0,
-     "day": -0.16,
-     "nights": -18.7,
-     "night": 0.0,
-     "score": 0.5149
-    },
-    {
-     "ticker": "NFLX",
-     "name": "Netflix",
-     "close": 80.0,
-     "day": 0.42,
-     "nights": -23.5,
-     "night": 0.47,
-     "score": 0.5314
-    }
-   ]
-  },
-  {
-   "date": "2015-07-24",
-   "stocks": [
-    {
-     "ticker": "VZ",
-     "name": "Verizon Communications Inc.",
-     "close": 15.0,
-     "day": -0.86,
-     "nights": 8.4,
-     "night": -0.22,
-     "score": 0.4902
-    },
-    {
-     "ticker": "HAL",
-     "name": "Halliburton Company",
-     "close": 35.0,
-     "day": -1.65,
-     "nights": 5.3,
-     "night": -1.92,
-     "score": 0.4587
-    }
-   ]
-  },
-  {
-   "date": "2018-09-06",
-   "stocks": [
-    {
-     "ticker": "GILD",
-     "name": "Gilead Sciences",
-     "close": 13.0,
-     "day": -2.0,
-     "nights": -7.4,
-     "night": -0.21,
-     "score": 0.5295
-    },
-    {
-     "ticker": "KO",
-     "name": "Coca-Cola Company (The)",
-     "close": 67.0,
-     "day": 0.81,
-     "nights": 3.4,
-     "night": -0.37,
-     "score": 0.4675
-    }
-   ]
-  },
-  {
-   "date": "2011-08-10",
-   "stocks": [
-    {
-     "ticker": "NEM",
-     "name": "Newmont Corporation",
-     "close": 44.0,
-     "day": -0.82,
-     "nights": 59.2,
-     "night": -0.02,
-     "score": 0.5318
-    },
-    {
-     "ticker": "DE",
-     "name": "Deere & Company",
+     "ticker": "GOLD",
+     "name": "Barrick Gold Corporation",
      "close": 14.0,
-     "day": -2.17,
-     "nights": -5.2,
-     "night": 1.16,
-     "score": 0.5237
-    }
-   ]
-  },
-  {
-   "date": "2019-02-08",
-   "stocks": [
-    {
-     "ticker": "LLY",
-     "name": "Eli Lilly and Company",
-     "close": 54.0,
-     "day": 1.59,
-     "nights": -37.1,
-     "night": -0.33,
-     "score": 0.4997
+     "day": -2.4,
+     "nights": 55.6,
+     "night": 0.58,
+     "score": 0.5731
     },
     {
-     "ticker": "WFC",
-     "name": "Wells Fargo & Company",
-     "close": 60.0,
-     "day": -0.6,
-     "nights": -24.2,
-     "night": 0.46,
+     "ticker": "PRU",
+     "name": "Prudential Financial",
+     "close": 96.0,
+     "day": 1.87,
+     "nights": -2.1,
+     "night": -0.39,
      "score": 0.3949
     }
    ]
   },
   {
-   "date": "2008-12-17",
+   "date": "2010-09-30",
    "stocks": [
     {
-     "ticker": "TFC",
-     "name": "Truist Financial Corporation",
-     "close": 64.0,
-     "day": 3.74,
-     "nights": -38.9,
-     "night": -3.14,
-     "score": 0.6221
-    },
-    {
-     "ticker": "FSLR",
-     "name": "First Solar",
-     "close": 86.0,
-     "day": 13.93,
-     "nights": -76.1,
-     "night": 4.17,
-     "score": 0.5047
-    }
-   ]
-  },
-  {
-   "date": "2016-09-19",
-   "stocks": [
-    {
-     "ticker": "KMI",
-     "name": "Kinder Morgan",
+     "ticker": "AIG",
+     "name": "American International Group",
      "close": 54.0,
-     "day": 1.06,
-     "nights": -28.8,
-     "night": 0.37,
-     "score": 0.4632
+     "day": -2.13,
+     "nights": 64.2,
+     "night": -0.28,
+     "score": 0.4831
     },
     {
-     "ticker": "JPM",
-     "name": "JP Morgan Chase & Co.",
-     "close": 43.0,
-     "day": 0.06,
-     "nights": -9.8,
-     "night": 0.85,
-     "score": 0.4716
+     "ticker": "BBY",
+     "name": "Best Buy Co.",
+     "close": 45.0,
+     "day": -0.1,
+     "nights": 78.2,
+     "night": 0.96,
+     "score": 0.4953
     }
    ]
   },
   {
-   "date": "2016-12-09",
+   "date": "2010-10-12",
    "stocks": [
     {
-     "ticker": "AAL",
-     "name": "American Airlines Group",
-     "close": 47.0,
-     "day": 0.75,
-     "nights": 34.5,
-     "night": -0.97,
-     "score": 0.4618
+     "ticker": "SYK",
+     "name": "Stryker Corporation",
+     "close": 60.0,
+     "day": -0.93,
+     "nights": 8.7,
+     "night": 0.29,
+     "score": 0.4561
     },
     {
-     "ticker": "EOG",
-     "name": "EOG Resources",
-     "close": 67.0,
-     "day": 0.81,
-     "nights": 56.4,
-     "night": 2.49,
-     "score": 0.5093
+     "ticker": "UNP",
+     "name": "Union Pacific Corporation",
+     "close": 41.0,
+     "day": -1.21,
+     "nights": 10.9,
+     "night": 2.05,
+     "score": 0.5014
     }
    ]
   },
   {
-   "date": "2006-12-28",
+   "date": "2010-10-18",
    "stocks": [
     {
-     "ticker": "T",
-     "name": "AT&T Inc.",
-     "close": 61.0,
-     "day": 0.57,
-     "nights": 2.8,
-     "night": 0.45,
-     "score": 0.4159
+     "ticker": "JNJ",
+     "name": "Johnson & Johnson",
+     "close": 84.0,
+     "day": 0.27,
+     "nights": 7.4,
+     "night": -1.52,
+     "score": 0.4843
     },
     {
-     "ticker": "F",
-     "name": "Ford Motor Company",
-     "close": 18.0,
-     "day": -1.83,
-     "nights": 11.2,
-     "night": -0.4,
-     "score": 0.5539
+     "ticker": "HPQ",
+     "name": "HP Inc.",
+     "close": 85.0,
+     "day": 1.48,
+     "nights": 24.9,
+     "night": -1.02,
+     "score": 0.4096
     }
    ]
   },
   {
-   "date": "2011-03-01",
+   "date": "2010-11-15",
    "stocks": [
     {
-     "ticker": "MET",
-     "name": "MetLife",
-     "close": 15.0,
-     "day": -3.07,
-     "nights": -39.2,
-     "night": -2.93,
-     "score": 0.4649
+     "ticker": "CSX",
+     "name": "CSX Corporation",
+     "close": 23.0,
+     "day": -0.16,
+     "nights": -2.9,
+     "night": -0.54,
+     "score": 0.4957
     },
     {
-     "ticker": "WBA",
-     "name": "Walgreens Boots Alliance",
-     "close": 2.0,
-     "day": -1.84,
-     "nights": 10.0,
-     "night": 0.23,
-     "score": 0.6097
+     "ticker": "GS",
+     "name": "Goldman Sachs Group",
+     "close": 51.0,
+     "day": 0.93,
+     "nights": 0.2,
+     "night": -0.85,
+     "score": 0.485
+    }
+   ]
+  },
+  {
+   "date": "2010-11-19",
+   "stocks": [
+    {
+     "ticker": "NTAP",
+     "name": "NetApp",
+     "close": 9.0,
+     "day": -2.7,
+     "nights": 36.1,
+     "night": -1.05,
+     "score": 0.559
+    },
+    {
+     "ticker": "MOS",
+     "name": "Mosaic Company (The)",
+     "close": 95.0,
+     "day": 2.11,
+     "nights": 55.0,
+     "night": 0.27,
+     "score": 0.5317
+    }
+   ]
+  },
+  {
+   "date": "2011-01-18",
+   "stocks": [
+    {
+     "ticker": "GE",
+     "name": "General Electric Company",
+     "close": 9.0,
+     "day": -2.0,
+     "nights": 23.8,
+     "night": 0.05,
+     "score": 0.6412
+    },
+    {
+     "ticker": "GM",
+     "name": "General Motors Company",
+     "close": 70.0,
+     "day": -0.05,
+     "nights": 12.1,
+     "night": -0.66,
+     "score": 0.4682
+    }
+   ]
+  },
+  {
+   "date": "2011-02-07",
+   "stocks": [
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc.",
+     "close": 55.0,
+     "day": 0.68,
+     "nights": 19.2,
+     "night": 0.1,
+     "score": 0.5534
+    },
+    {
+     "ticker": "UTX#",
+     "name": "United Technologies Corporation",
+     "close": 85.0,
+     "day": 0.98,
+     "nights": 12.3,
+     "night": -0.66,
+     "score": 0.5039
     }
    ]
   },
@@ -1068,91 +2034,2805 @@
    "date": "2011-04-01",
    "stocks": [
     {
-     "ticker": "CMG",
-     "name": "Chipotle Mexican Grill",
-     "close": 43.0,
-     "day": 0.27,
-     "nights": 4.0,
-     "night": 0.73,
-     "score": 0.5474
+     "ticker": "C",
+     "name": "Citigroup",
+     "close": 40.0,
+     "day": -0.22,
+     "nights": 14.1,
+     "night": 0.22,
+     "score": 0.5321
     },
     {
-     "ticker": "AAPL",
-     "name": "Apple Inc.",
-     "close": 15.0,
-     "day": -1.87,
-     "nights": 4.5,
-     "night": -0.07,
-     "score": 0.4968
+     "ticker": "GLW",
+     "name": "Corning Incorporated",
+     "close": 26.0,
+     "day": -1.76,
+     "nights": 6.9,
+     "night": 0.49,
+     "score": 0.5785
     }
    ]
   },
   {
-   "date": "2017-05-30",
+   "date": "2011-04-05",
    "stocks": [
     {
-     "ticker": "DE",
-     "name": "Deere & Company",
-     "close": 51.0,
-     "day": 0.21,
-     "nights": 33.0,
-     "night": 0.65,
-     "score": 0.4901
+     "ticker": "IBM",
+     "name": "International Business Machines Corporation",
+     "close": 34.0,
+     "day": 0.11,
+     "nights": 1.6,
+     "night": 0.21,
+     "score": 0.4354
+    },
+    {
+     "ticker": "NOV",
+     "name": "National Oilwell Varco",
+     "close": 15.0,
+     "day": -0.72,
+     "nights": -4.7,
+     "night": 0.63,
+     "score": 0.5212
+    }
+   ]
+  },
+  {
+   "date": "2011-04-06",
+   "stocks": [
+    {
+     "ticker": "JNPR",
+     "name": "Juniper Networks",
+     "close": 56.0,
+     "day": -0.67,
+     "nights": -19.8,
+     "night": -0.33,
+     "score": 0.4746
+    },
+    {
+     "ticker": "BA",
+     "name": "Boeing Company (The)",
+     "close": 81.0,
+     "day": 0.53,
+     "nights": -13.5,
+     "night": 0.03,
+     "score": 0.4256
+    }
+   ]
+  },
+  {
+   "date": "2011-04-15",
+   "stocks": [
+    {
+     "ticker": "FCX",
+     "name": "Freeport-McMoRan",
+     "close": 25.0,
+     "day": -1.06,
+     "nights": 42.2,
+     "night": -1.23,
+     "score": 0.6174
+    },
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 54.0,
+     "day": 0.87,
+     "nights": 15.1,
+     "night": -1.01,
+     "score": 0.4427
+    }
+   ]
+  },
+  {
+   "date": "2011-04-18",
+   "stocks": [
+    {
+     "ticker": "BKNG",
+     "name": "Booking Holdings Inc.",
+     "close": 90.0,
+     "day": -0.1,
+     "nights": 16.1,
+     "night": 0.04,
+     "score": 0.4305
+    },
+    {
+     "ticker": "WYNN",
+     "name": "Wynn Resorts",
+     "close": 90.0,
+     "day": 2.86,
+     "nights": 37.0,
+     "night": 0.53,
+     "score": 0.565
+    }
+   ]
+  },
+  {
+   "date": "2011-05-04",
+   "stocks": [
+    {
+     "ticker": "LOW",
+     "name": "Lowe's Companies",
+     "close": 19.0,
+     "day": -1.11,
+     "nights": -0.5,
+     "night": -0.16,
+     "score": 0.4868
+    },
+    {
+     "ticker": "PEP",
+     "name": "PepsiCo",
+     "close": 84.0,
+     "day": 0.42,
+     "nights": -7.6,
+     "night": -0.62,
+     "score": 0.34
+    }
+   ]
+  },
+  {
+   "date": "2011-05-17",
+   "stocks": [
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 88.0,
+     "day": 1.67,
+     "nights": -4.1,
+     "night": -0.36,
+     "score": 0.3922
     },
     {
      "ticker": "SLB",
      "name": "Schlumberger N.V.",
-     "close": 11.0,
-     "day": -0.69,
-     "nights": 23.0,
-     "night": -0.63,
-     "score": 0.5242
+     "close": 67.0,
+     "day": 0.8,
+     "nights": 3.0,
+     "night": 0.52,
+     "score": 0.4784
     }
    ]
   },
   {
-   "date": "2008-02-06",
+   "date": "2011-06-28",
    "stocks": [
     {
-     "ticker": "NEM",
-     "name": "Newmont Corporation",
-     "close": 9.0,
-     "day": -0.89,
-     "nights": -27.9,
-     "night": -0.74,
-     "score": 0.6363
+     "ticker": "NKE",
+     "name": "Nike",
+     "close": 87.0,
+     "day": 5.43,
+     "nights": 17.7,
+     "night": -0.27,
+     "score": 0.4128
+    },
+    {
+     "ticker": "NLY",
+     "name": "Annaly Capital Management Inc",
+     "close": 4.0,
+     "day": -1.43,
+     "nights": 17.4,
+     "night": 0.56,
+     "score": 0.6731
+    }
+   ]
+  },
+  {
+   "date": "2011-07-21",
+   "stocks": [
+    {
+     "ticker": "AXP",
+     "name": "American Express Company",
+     "close": 49.0,
+     "day": 0.67,
+     "nights": 6.8,
+     "night": 0.78,
+     "score": 0.5194
+    },
+    {
+     "ticker": "LVS",
+     "name": "Las Vegas Sands Corp.",
+     "close": 56.0,
+     "day": 1.07,
+     "nights": 16.8,
+     "night": -0.26,
+     "score": 0.5735
+    }
+   ]
+  },
+  {
+   "date": "2011-08-10",
+   "stocks": [
+    {
+     "ticker": "BMY",
+     "name": "Bristol-Myers Squibb Company",
+     "close": 12.0,
+     "day": -1.53,
+     "nights": -9.8,
+     "night": 1.13,
+     "score": 0.5083
+    },
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 10.0,
+     "day": -2.64,
+     "nights": -7.0,
+     "night": -0.31,
+     "score": 0.5436
+    }
+   ]
+  },
+  {
+   "date": "2011-08-11",
+   "stocks": [
+    {
+     "ticker": "V",
+     "name": "Visa Inc.",
+     "close": 80.0,
+     "day": 5.45,
+     "nights": -13.2,
+     "night": 0.7,
+     "score": 0.4202
+    },
+    {
+     "ticker": "WYNN",
+     "name": "Wynn Resorts",
+     "close": 80.0,
+     "day": 3.08,
+     "nights": 10.0,
+     "night": 3.06,
+     "score": 0.5594
+    }
+   ]
+  },
+  {
+   "date": "2011-08-12",
+   "stocks": [
+    {
+     "ticker": "GM",
+     "name": "General Motors Company",
+     "close": 26.0,
+     "day": -2.09,
+     "nights": -22.2,
+     "night": 1.09,
+     "score": 0.4911
+    },
+    {
+     "ticker": "SO",
+     "name": "Southern Company (The)",
+     "close": 30.0,
+     "day": -1.11,
+     "nights": -1.6,
+     "night": 0.61,
+     "score": 0.4652
+    }
+   ]
+  },
+  {
+   "date": "2011-09-12",
+   "stocks": [
+    {
+     "ticker": "UTX",
+     "name": "United Technologies Corporation",
+     "close": 95.0,
+     "day": 1.99,
+     "nights": -26.4,
+     "night": 0.65,
+     "score": 0.3847
+    },
+    {
+     "ticker": "CCL",
+     "name": "Carnival Corporation",
+     "close": 96.0,
+     "day": 3.96,
+     "nights": -57.1,
+     "night": -0.32,
+     "score": 0.3672
+    }
+   ]
+  },
+  {
+   "date": "2011-09-19",
+   "stocks": [
+    {
+     "ticker": "TGT",
+     "name": "Target Corporation",
+     "close": 81.0,
+     "day": 1.62,
+     "nights": -1.0,
+     "night": 0.28,
+     "score": 0.4374
+    },
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 66.0,
+     "day": -0.36,
+     "nights": -1.7,
+     "night": 0.52,
+     "score": 0.361
+    }
+   ]
+  },
+  {
+   "date": "2012-01-19",
+   "stocks": [
+    {
+     "ticker": "GOLD",
+     "name": "Barrick Gold Corporation",
+     "close": 24.0,
+     "day": -2.37,
+     "nights": 36.0,
+     "night": -0.15,
+     "score": 0.5304
+    },
+    {
+     "ticker": "NTAP",
+     "name": "NetApp",
+     "close": 94.0,
+     "day": 6.84,
+     "nights": 20.3,
+     "night": -0.05,
+     "score": 0.4186
+    }
+   ]
+  },
+  {
+   "date": "2012-03-23",
+   "stocks": [
+    {
+     "ticker": "MCD",
+     "name": "McDonald's Corporation",
+     "close": 52.0,
+     "day": -0.38,
+     "nights": -19.9,
+     "night": 0.64,
+     "score": 0.4398
+    },
+    {
+     "ticker": "KBH",
+     "name": "KB Home",
+     "close": 48.0,
+     "day": 6.41,
+     "nights": -47.9,
+     "night": 1.75,
+     "score": 0.478
+    }
+   ]
+  },
+  {
+   "date": "2012-04-09",
+   "stocks": [
+    {
+     "ticker": "STX",
+     "name": "Seagate Technology PLC",
+     "close": 84.0,
+     "day": 3.76,
+     "nights": -16.6,
+     "night": 0.53,
+     "score": 0.5652
+    },
+    {
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 30.0,
+     "day": -0.1,
+     "nights": -10.7,
+     "night": -0.39,
+     "score": 0.414
+    }
+   ]
+  },
+  {
+   "date": "2012-04-11",
+   "stocks": [
+    {
+     "ticker": "FSLR",
+     "name": "First Solar",
+     "close": 45.0,
+     "day": 3.69,
+     "nights": -10.5,
+     "night": 0.53,
+     "score": 0.5826
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.com",
+     "close": 23.0,
+     "day": -0.88,
+     "nights": -22.8,
+     "night": 0.05,
+     "score": 0.5275
+    }
+   ]
+  },
+  {
+   "date": "2012-04-24",
+   "stocks": [
+    {
+     "ticker": "VMW",
+     "name": "Vmware",
+     "close": 16.0,
+     "day": -4.04,
+     "nights": -15.7,
+     "night": 1.7,
+     "score": 0.4968
+    },
+    {
+     "ticker": "HPQ",
+     "name": "HP Inc.",
+     "close": 73.0,
+     "day": 0.62,
+     "nights": 2.7,
+     "night": 0.74,
+     "score": 0.3872
+    }
+   ]
+  },
+  {
+   "date": "2012-05-07",
+   "stocks": [
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 83.0,
+     "day": 2.17,
+     "nights": 9.9,
+     "night": -1.1,
+     "score": 0.4343
+    },
+    {
+     "ticker": "HES",
+     "name": "Hess Corporation",
+     "close": 31.0,
+     "day": -1.04,
+     "nights": 0.8,
+     "night": -0.56,
+     "score": 0.458
+    }
+   ]
+  },
+  {
+   "date": "2012-05-17",
+   "stocks": [
+    {
+     "ticker": "V",
+     "name": "Visa Inc.",
+     "close": 0.0,
+     "day": -1.7,
+     "nights": -8.5,
+     "night": -0.14,
+     "score": 0.516
+    },
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 7.0,
+     "day": -0.75,
+     "nights": -18.6,
+     "night": 0.23,
+     "score": 0.4312
+    }
+   ]
+  },
+  {
+   "date": "2012-06-22",
+   "stocks": [
+    {
+     "ticker": "QCOM",
+     "name": "QUALCOMM Incorporated",
+     "close": 63.0,
+     "day": 0.67,
+     "nights": -8.7,
+     "night": -0.92,
+     "score": 0.461
+    },
+    {
+     "ticker": "ARNA",
+     "name": "Arena Pharmaceuticals",
+     "close": 50.0,
+     "day": -17.39,
+     "nights": 153.4,
+     "night": -5.36,
+     "score": 0.5446
+    }
+   ]
+  },
+  {
+   "date": "2012-06-26",
+   "stocks": [
+    {
+     "ticker": "MRK",
+     "name": "Merck & Company",
+     "close": 31.0,
+     "day": 0.6,
+     "nights": 8.3,
+     "night": 0.05,
+     "score": 0.4882
+    },
+    {
+     "ticker": "ZNGA",
+     "name": "Zynga Inc.",
+     "close": 22.0,
+     "day": -6.94,
+     "nights": 62.6,
+     "night": 0.52,
+     "score": 0.5358
+    }
+   ]
+  },
+  {
+   "date": "2012-07-03",
+   "stocks": [
+    {
+     "ticker": "MDLZ",
+     "name": "Mondelez International",
+     "close": 83.0,
+     "day": 0.93,
+     "nights": 17.6,
+     "night": -0.08,
+     "score": 0.4149
+    },
+    {
+     "ticker": "IBM",
+     "name": "International Business Machines Corporation",
+     "close": 71.0,
+     "day": 0.24,
+     "nights": 12.9,
+     "night": -0.54,
+     "score": 0.4401
+    }
+   ]
+  },
+  {
+   "date": "2012-08-03",
+   "stocks": [
+    {
+     "ticker": "GPS",
+     "name": "Gap",
+     "close": 54.0,
+     "day": 1.46,
+     "nights": 36.4,
+     "night": -0.09,
+     "score": 0.465
+    },
+    {
+     "ticker": "SBUX",
+     "name": "Starbucks Corporation",
+     "close": 64.0,
+     "day": 0.18,
+     "nights": -61.2,
+     "night": 1.03,
+     "score": 0.4808
+    }
+   ]
+  },
+  {
+   "date": "2012-08-30",
+   "stocks": [
+    {
+     "ticker": "LLY",
+     "name": "Eli Lilly and Company",
+     "close": 73.0,
+     "day": -0.22,
+     "nights": 27.5,
+     "night": 0.38,
+     "score": 0.4274
+    },
+    {
+     "ticker": "CAT",
+     "name": "Caterpillar",
+     "close": 1.0,
+     "day": -1.27,
+     "nights": 11.0,
+     "night": 0.84,
+     "score": 0.5526
+    }
+   ]
+  },
+  {
+   "date": "2012-10-11",
+   "stocks": [
+    {
+     "ticker": "YUM",
+     "name": "Yum! Brands",
+     "close": 30.0,
+     "day": -1.87,
+     "nights": 42.9,
+     "night": -0.3,
+     "score": 0.4911
+    },
+    {
+     "ticker": "VRTX",
+     "name": "Vertex Pharmaceuticals Incorporated",
+     "close": 52.0,
+     "day": -0.82,
+     "nights": 20.0,
+     "night": 0.4,
+     "score": 0.5368
+    }
+   ]
+  },
+  {
+   "date": "2012-10-18",
+   "stocks": [
+    {
+     "ticker": "MS",
+     "name": "Morgan Stanley",
+     "close": 10.0,
+     "day": -4.15,
+     "nights": 53.0,
+     "night": -1.12,
+     "score": 0.6067
+    },
+    {
+     "ticker": "X",
+     "name": "United States Steel Corporation",
+     "close": 56.0,
+     "day": 1.46,
+     "nights": 30.2,
+     "night": 0.13,
+     "score": 0.5179
+    }
+   ]
+  },
+  {
+   "date": "2012-10-23",
+   "stocks": [
+    {
+     "ticker": "KO",
+     "name": "Coca-Cola Company (The)",
+     "close": 16.0,
+     "day": -0.95,
+     "nights": 14.9,
+     "night": -0.03,
+     "score": 0.5064
+    },
+    {
+     "ticker": "CLF",
+     "name": "Cleveland-Cliffs Inc.",
+     "close": 54.0,
+     "day": -0.46,
+     "nights": 25.1,
+     "night": 1.03,
+     "score": 0.493
+    }
+   ]
+  },
+  {
+   "date": "2012-11-26",
+   "stocks": [
+    {
+     "ticker": "MDT",
+     "name": "Medtronic plc. Ordinary Shares",
+     "close": 42.0,
+     "day": -0.37,
+     "nights": 13.6,
+     "night": -0.14,
+     "score": 0.4845
+    },
+    {
+     "ticker": "CSX",
+     "name": "CSX Corporation",
+     "close": 98.0,
+     "day": 1.94,
+     "nights": 2.6,
+     "night": 0.35,
+     "score": 0.4177
+    }
+   ]
+  },
+  {
+   "date": "2013-01-07",
+   "stocks": [
+    {
+     "ticker": "UTX",
+     "name": "United Technologies Corporation",
+     "close": 32.0,
+     "day": 0.04,
+     "nights": 5.1,
+     "night": -0.21,
+     "score": 0.444
+    },
+    {
+     "ticker": "OXY",
+     "name": "Occidental Petroleum Corporation",
+     "close": 68.0,
+     "day": 0.4,
+     "nights": 12.3,
+     "night": 0.5,
+     "score": 0.4461
+    }
+   ]
+  },
+  {
+   "date": "2013-01-14",
+   "stocks": [
+    {
+     "ticker": "AIG",
+     "name": "American International Group",
+     "close": 64.0,
+     "day": -0.43,
+     "nights": 20.3,
+     "night": -0.68,
+     "score": 0.5068
+    },
+    {
+     "ticker": "MYL",
+     "name": "Mylan N.V.",
+     "close": 0.0,
+     "day": -0.86,
+     "nights": 1.7,
+     "night": -0.15,
+     "score": 0.5724
+    }
+   ]
+  },
+  {
+   "date": "2013-02-15",
+   "stocks": [
+    {
+     "ticker": "BIIB",
+     "name": "Biogen Inc.",
+     "close": 93.0,
+     "day": 2.06,
+     "nights": 47.8,
+     "night": -0.04,
+     "score": 0.4126
+    },
+    {
+     "ticker": "CTL",
+     "name": "CenturyLink",
+     "close": 95.0,
+     "day": 1.6,
+     "nights": -85.6,
+     "night": 1.03,
+     "score": 0.4626
+    }
+   ]
+  },
+  {
+   "date": "2013-04-05",
+   "stocks": [
+    {
+     "ticker": "AXP",
+     "name": "American Express Company",
+     "close": 51.0,
+     "day": -0.71,
+     "nights": -0.8,
+     "night": 0.4,
+     "score": 0.4242
+    },
+    {
+     "ticker": "CMCSA",
+     "name": "Comcast Corporation",
+     "close": 89.0,
+     "day": 0.41,
+     "nights": -11.5,
+     "night": 0.1,
+     "score": 0.3908
+    }
+   ]
+  },
+  {
+   "date": "2013-05-07",
+   "stocks": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 41.0,
+     "day": -1.36,
+     "nights": 22.8,
+     "night": 0.08,
+     "score": 0.4915
+    },
+    {
+     "ticker": "AIG",
+     "name": "American International Group",
+     "close": 62.0,
+     "day": 0.07,
+     "nights": 32.7,
+     "night": -0.81,
+     "score": 0.4765
+    }
+   ]
+  },
+  {
+   "date": "2013-06-11",
+   "stocks": [
+    {
+     "ticker": "VIAC",
+     "name": "ViacomCBS Inc.",
+     "close": 32.0,
+     "day": -0.61,
+     "nights": -21.2,
+     "night": 0.45,
+     "score": 0.4555
+    },
+    {
+     "ticker": "MDLZ",
+     "name": "Mondelez International",
+     "close": 78.0,
+     "day": -0.47,
+     "nights": -4.8,
+     "night": 0.67,
+     "score": 0.4726
+    }
+   ]
+  },
+  {
+   "date": "2013-06-27",
+   "stocks": [
+    {
+     "ticker": "USB",
+     "name": "U.S. Bancorp",
+     "close": 57.0,
+     "day": 0.11,
+     "nights": 6.2,
+     "night": -0.0,
+     "score": 0.5339
+    },
+    {
+     "ticker": "CSCO",
+     "name": "Cisco Systems",
+     "close": 68.0,
+     "day": 0.65,
+     "nights": 5.4,
+     "night": -0.81,
+     "score": 0.537
+    }
+   ]
+  },
+  {
+   "date": "2013-07-11",
+   "stocks": [
+    {
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 58.0,
+     "day": 0.34,
+     "nights": 20.4,
+     "night": 0.03,
+     "score": 0.5428
     },
     {
      "ticker": "PFE",
      "name": "Pfizer",
-     "close": 2.0,
-     "day": -1.35,
-     "nights": -5.6,
-     "night": 0.04,
-     "score": 0.5926
+     "close": 55.0,
+     "day": -0.24,
+     "nights": 37.7,
+     "night": -0.94,
+     "score": 0.5294
     }
    ]
   },
   {
-   "date": "2007-12-06",
+   "date": "2013-08-13",
    "stocks": [
     {
-     "ticker": "TXN",
-     "name": "Texas Instruments Incorporated",
-     "close": 52.0,
+     "ticker": "SLB",
+     "name": "Schlumberger N.V.",
+     "close": 85.0,
+     "day": 1.92,
+     "nights": 19.4,
+     "night": 0.1,
+     "score": 0.5037
+    },
+    {
+     "ticker": "BMY",
+     "name": "Bristol-Myers Squibb Company",
+     "close": 93.0,
+     "day": 0.7,
+     "nights": -2.0,
+     "night": -0.35,
+     "score": 0.3909
+    }
+   ]
+  },
+  {
+   "date": "2013-09-12",
+   "stocks": [
+    {
+     "ticker": "SLB",
+     "name": "Schlumberger N.V.",
+     "close": 49.0,
      "day": -0.31,
-     "nights": -0.9,
-     "night": 0.37,
-     "score": 0.4963
+     "nights": 0.8,
+     "night": -0.13,
+     "score": 0.4402
+    },
+    {
+     "ticker": "KO",
+     "name": "Coca-Cola Company (The)",
+     "close": 48.0,
+     "day": -0.39,
+     "nights": 13.0,
+     "night": 0.31,
+     "score": 0.5409
+    }
+   ]
+  },
+  {
+   "date": "2013-09-23",
+   "stocks": [
+    {
+     "ticker": "LLY",
+     "name": "Eli Lilly and Company",
+     "close": 20.0,
+     "day": -1.49,
+     "nights": 8.5,
+     "night": -0.09,
+     "score": 0.507
+    },
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 56.0,
+     "day": -1.1,
+     "nights": 36.7,
+     "night": 0.86,
+     "score": 0.5325
+    }
+   ]
+  },
+  {
+   "date": "2013-10-15",
+   "stocks": [
+    {
+     "ticker": "CSCO",
+     "name": "Cisco Systems",
+     "close": 4.0,
+     "day": -0.77,
+     "nights": -30.0,
+     "night": 0.17,
+     "score": 0.4778
     },
     {
      "ticker": "GE",
      "name": "General Electric Company",
+     "close": 13.0,
+     "day": -0.33,
+     "nights": 3.1,
+     "night": 0.66,
+     "score": 0.4826
+    }
+   ]
+  },
+  {
+   "date": "2013-12-04",
+   "stocks": [
+    {
+     "ticker": "WMB",
+     "name": "Williams Companies",
+     "close": 88.0,
+     "day": 1.32,
+     "nights": 1.3,
+     "night": -0.49,
+     "score": 0.4374
+    },
+    {
+     "ticker": "F",
+     "name": "Ford Motor Company",
+     "close": 48.0,
+     "day": 0.06,
+     "nights": 16.5,
+     "night": 0.24,
+     "score": 0.5911
+    }
+   ]
+  },
+  {
+   "date": "2013-12-27",
+   "stocks": [
+    {
+     "ticker": "INTC",
+     "name": "Intel Corporation",
+     "close": 38.0,
+     "day": -0.58,
+     "nights": 24.0,
+     "night": 0.27,
+     "score": 0.4698
+    },
+    {
+     "ticker": "BMY",
+     "name": "Bristol-Myers Squibb Company",
+     "close": 10.0,
+     "day": -0.95,
+     "nights": 8.8,
+     "night": -0.23,
+     "score": 0.4655
+    }
+   ]
+  },
+  {
+   "date": "2014-01-17",
+   "stocks": [
+    {
+     "ticker": "EBAY",
+     "name": "eBay Inc.",
+     "close": 23.0,
+     "day": -0.39,
+     "nights": -1.9,
+     "night": 1.5,
+     "score": 0.5
+    },
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 6.0,
+     "day": -1.96,
+     "nights": 12.9,
+     "night": 0.06,
+     "score": 0.5744
+    }
+   ]
+  },
+  {
+   "date": "2014-03-25",
+   "stocks": [
+    {
+     "ticker": "ORCL",
+     "name": "Oracle Corporation",
+     "close": 75.0,
+     "day": 0.71,
+     "nights": 5.7,
+     "night": -0.0,
+     "score": 0.4135
+    },
+    {
+     "ticker": "BAC",
+     "name": "Bank of America Corporation",
+     "close": 3.0,
+     "day": -1.6,
+     "nights": 19.6,
+     "night": 0.99,
+     "score": 0.6087
+    }
+   ]
+  },
+  {
+   "date": "2014-06-20",
+   "stocks": [
+    {
+     "ticker": "WBA",
+     "name": "Walgreens Boots Alliance",
+     "close": 8.0,
+     "day": -1.39,
+     "nights": 3.6,
+     "night": 0.67,
+     "score": 0.509
+    },
+    {
+     "ticker": "KO",
+     "name": "Coca-Cola Company (The)",
+     "close": 46.0,
+     "day": -0.43,
+     "nights": -6.7,
+     "night": -0.55,
+     "score": 0.4433
+    }
+   ]
+  },
+  {
+   "date": "2014-07-02",
+   "stocks": [
+    {
+     "ticker": "VIAC",
+     "name": "ViacomCBS Inc.",
+     "close": 86.0,
+     "day": 1.98,
+     "nights": -0.9,
+     "night": 0.0,
+     "score": 0.5366
+    },
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 38.0,
+     "day": -0.19,
+     "nights": -4.8,
+     "night": 0.44,
+     "score": 0.4707
+    }
+   ]
+  },
+  {
+   "date": "2014-07-03",
+   "stocks": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 92.0,
+     "day": 0.38,
+     "nights": 21.1,
+     "night": 0.12,
+     "score": 0.4851
+    },
+    {
+     "ticker": "CSCO",
+     "name": "Cisco Systems",
+     "close": 50.0,
+     "day": 0.16,
+     "nights": -6.0,
+     "night": -0.75,
+     "score": 0.4234
+    }
+   ]
+  },
+  {
+   "date": "2014-07-17",
+   "stocks": [
+    {
+     "ticker": "KMI",
+     "name": "Kinder Morgan",
+     "close": 61.0,
+     "day": 1.97,
+     "nights": -8.5,
+     "night": 0.46,
+     "score": 0.4685
+    },
+    {
+     "ticker": "ABT",
+     "name": "Abbott Laboratories",
+     "close": 45.0,
+     "day": 2.15,
+     "nights": 18.2,
+     "night": -0.0,
+     "score": 0.5464
+    }
+   ]
+  },
+  {
+   "date": "2014-07-23",
+   "stocks": [
+    {
+     "ticker": "BKNG",
+     "name": "Booking Holdings Inc.",
+     "close": 73.0,
+     "day": 0.82,
+     "nights": 10.6,
+     "night": -0.35,
+     "score": 0.5145
+    },
+    {
+     "ticker": "CMG",
+     "name": "Chipotle Mexican Grill",
+     "close": 81.0,
+     "day": 0.39,
+     "nights": 51.0,
+     "night": 0.28,
+     "score": 0.3994
+    }
+   ]
+  },
+  {
+   "date": "2014-10-01",
+   "stocks": [
+    {
+     "ticker": "ABBV",
+     "name": "AbbVie Inc.",
+     "close": 28.0,
+     "day": -1.21,
+     "nights": -27.7,
+     "night": 0.54,
+     "score": 0.4403
+    },
+    {
+     "ticker": "COP",
+     "name": "ConocoPhillips",
+     "close": 22.0,
+     "day": -1.67,
+     "nights": -12.3,
+     "night": -0.57,
+     "score": 0.465
+    }
+   ]
+  },
+  {
+   "date": "2014-10-20",
+   "stocks": [
+    {
+     "ticker": "MS",
+     "name": "Morgan Stanley",
+     "close": 35.0,
+     "day": 0.57,
+     "nights": -4.9,
+     "night": 0.84,
+     "score": 0.4802
+    },
+    {
+     "ticker": "CMG",
+     "name": "Chipotle Mexican Grill",
+     "close": 87.0,
+     "day": 1.56,
+     "nights": -7.4,
+     "night": -4.3,
+     "score": 0.4814
+    }
+   ]
+  },
+  {
+   "date": "2014-10-27",
+   "stocks": [
+    {
+     "ticker": "RIG",
+     "name": "Transocean Ltd (Switzerland)",
+     "close": 2.0,
+     "day": -4.42,
+     "nights": -22.3,
+     "night": 1.44,
+     "score": 0.5647
+    },
+    {
+     "ticker": "UNP",
+     "name": "Union Pacific Corporation",
+     "close": 90.0,
+     "day": 0.35,
+     "nights": 33.7,
+     "night": 0.26,
+     "score": 0.3923
+    }
+   ]
+  },
+  {
+   "date": "2014-12-01",
+   "stocks": [
+    {
+     "ticker": "UNH",
+     "name": "UnitedHealth Group Incorporated",
+     "close": 58.0,
+     "day": 0.31,
+     "nights": 12.7,
+     "night": -0.06,
+     "score": 0.5006
+    },
+    {
+     "ticker": "PPG",
+     "name": "PPG Industries",
+     "close": 77.0,
+     "day": 1.11,
+     "nights": 3.0,
+     "night": 0.61,
+     "score": 0.4049
+    }
+   ]
+  },
+  {
+   "date": "2015-02-03",
+   "stocks": [
+    {
+     "ticker": "WMB",
+     "name": "Williams Companies",
+     "close": 91.0,
+     "day": 1.74,
+     "nights": 28.8,
+     "night": -1.54,
+     "score": 0.457
+    },
+    {
+     "ticker": "AGN",
+     "name": "Allergan plc Ordinary Shares",
+     "close": 92.0,
+     "day": 0.04,
+     "nights": 20.7,
+     "night": -0.34,
+     "score": 0.4855
+    }
+   ]
+  },
+  {
+   "date": "2015-03-16",
+   "stocks": [
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 83.0,
+     "day": 0.63,
+     "nights": -14.9,
+     "night": -0.53,
+     "score": 0.4288
+    },
+    {
+     "ticker": "FDX",
+     "name": "FedEx Corporation",
      "close": 96.0,
-     "day": 1.53,
+     "day": 1.79,
+     "nights": 0.7,
+     "night": -0.24,
+     "score": 0.4642
+    }
+   ]
+  },
+  {
+   "date": "2015-04-22",
+   "stocks": [
+    {
+     "ticker": "AZO",
+     "name": "AutoZone",
+     "close": 90.0,
+     "day": 0.35,
+     "nights": -7.4,
+     "night": 0.23,
+     "score": 0.4408
+    },
+    {
+     "ticker": "TRV",
+     "name": "The Travelers Companies",
+     "close": 87.0,
+     "day": 0.18,
+     "nights": -19.2,
+     "night": -0.66,
+     "score": 0.4295
+    }
+   ]
+  },
+  {
+   "date": "2015-05-26",
+   "stocks": [
+    {
+     "ticker": "AIG",
+     "name": "American International Group",
+     "close": 22.0,
+     "day": -0.89,
+     "nights": 2.3,
+     "night": 0.08,
+     "score": 0.4274
+    },
+    {
+     "ticker": "UNH",
+     "name": "UnitedHealth Group Incorporated",
+     "close": 29.0,
+     "day": -0.82,
+     "nights": 6.7,
+     "night": 0.54,
+     "score": 0.4726
+    }
+   ]
+  },
+  {
+   "date": "2015-07-22",
+   "stocks": [
+    {
+     "ticker": "BMY",
+     "name": "Bristol-Myers Squibb Company",
+     "close": 83.0,
+     "day": 0.84,
+     "nights": 30.6,
+     "night": 0.42,
+     "score": 0.5276
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corporation",
+     "close": 20.0,
+     "day": 0.22,
+     "nights": -1.0,
+     "night": -0.59,
+     "score": 0.4512
+    }
+   ]
+  },
+  {
+   "date": "2015-07-31",
+   "stocks": [
+    {
+     "ticker": "QCOM",
+     "name": "QUALCOMM Incorporated",
+     "close": 22.0,
+     "day": -0.42,
+     "nights": -3.3,
+     "night": -0.06,
+     "score": 0.4165
+    },
+    {
+     "ticker": "IQV",
+     "name": "IQVIA Holdings",
+     "close": 23.0,
+     "day": -0.32,
+     "nights": 32.7,
+     "night": 0.0,
+     "score": 0.5382
+    }
+   ]
+  },
+  {
+   "date": "2015-08-12",
+   "stocks": [
+    {
+     "ticker": "MDT",
+     "name": "Medtronic plc. Ordinary Shares",
+     "close": 99.0,
+     "day": 0.57,
+     "nights": 4.5,
+     "night": -0.09,
+     "score": 0.4055
+    },
+    {
+     "ticker": "NKE",
+     "name": "Nike",
+     "close": 78.0,
+     "day": -0.42,
+     "nights": 8.4,
+     "night": 0.19,
+     "score": 0.4914
+    }
+   ]
+  },
+  {
+   "date": "2015-10-08",
+   "stocks": [
+    {
+     "ticker": "NBIX",
+     "name": "Neurocrine Biosciences",
+     "close": 48.0,
+     "day": -5.73,
+     "nights": 90.6,
+     "night": -2.5,
+     "score": 0.4561
+    },
+    {
+     "ticker": "ABBV",
+     "name": "AbbVie Inc.",
+     "close": 91.0,
+     "day": 1.65,
+     "nights": -5.7,
+     "night": 0.25,
+     "score": 0.4491
+    }
+   ]
+  },
+  {
+   "date": "2015-10-26",
+   "stocks": [
+    {
+     "ticker": "BIIB",
+     "name": "Biogen Inc.",
+     "close": 14.0,
+     "day": -1.87,
+     "nights": 51.9,
+     "night": 0.51,
+     "score": 0.5586
+    },
+    {
+     "ticker": "GM",
+     "name": "General Motors Company",
+     "close": 60.0,
+     "day": -0.64,
+     "nights": 37.8,
+     "night": -0.78,
+     "score": 0.4437
+    }
+   ]
+  },
+  {
+   "date": "2015-11-04",
+   "stocks": [
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 54.0,
+     "day": 0.04,
+     "nights": 11.8,
+     "night": -0.42,
+     "score": 0.4625
+    },
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 34.0,
+     "day": -0.6,
+     "nights": 33.8,
+     "night": 0.2,
+     "score": 0.5175
+    }
+   ]
+  },
+  {
+   "date": "2015-11-20",
+   "stocks": [
+    {
+     "ticker": "FB",
+     "name": "Facebook",
+     "close": 56.0,
+     "day": 0.45,
+     "nights": 14.1,
+     "night": -0.12,
+     "score": 0.5046
+    },
+    {
+     "ticker": "GILD",
+     "name": "Gilead Sciences",
+     "close": 8.0,
+     "day": -0.75,
+     "nights": 1.5,
+     "night": 0.15,
+     "score": 0.5007
+    }
+   ]
+  },
+  {
+   "date": "2015-12-08",
+   "stocks": [
+    {
+     "ticker": "TWTR",
+     "name": "Twitter",
+     "close": 93.0,
+     "day": 3.95,
+     "nights": -28.5,
+     "night": -0.04,
+     "score": 0.4494
+    },
+    {
+     "ticker": "PFE",
+     "name": "Pfizer",
+     "close": 53.0,
+     "day": 0.56,
+     "nights": 0.8,
+     "night": -0.34,
+     "score": 0.4906
+    }
+   ]
+  },
+  {
+   "date": "2016-04-13",
+   "stocks": [
+    {
+     "ticker": "COST",
+     "name": "Costco Wholesale Corporation",
+     "close": 87.0,
+     "day": 0.2,
+     "nights": 2.5,
+     "night": 0.47,
+     "score": 0.4571
+    },
+    {
+     "ticker": "ACN",
+     "name": "Accenture plc Class A Ordinary Shares (Ireland)",
+     "close": 96.0,
+     "day": 0.96,
+     "nights": -7.6,
+     "night": 0.03,
+     "score": 0.3985
+    }
+   ]
+  },
+  {
+   "date": "2016-05-06",
+   "stocks": [
+    {
+     "ticker": "BKNG",
+     "name": "Booking Holdings Inc.",
+     "close": 87.0,
+     "day": 1.55,
+     "nights": -42.8,
+     "night": 0.0,
+     "score": 0.4227
+    },
+    {
+     "ticker": "CVX",
+     "name": "Chevron Corporation",
+     "close": 55.0,
+     "day": 1.01,
+     "nights": -4.9,
+     "night": -0.24,
+     "score": 0.4047
+    }
+   ]
+  },
+  {
+   "date": "2016-05-23",
+   "stocks": [
+    {
+     "ticker": "FB",
+     "name": "Facebook",
+     "close": 2.0,
+     "day": -1.23,
+     "nights": 36.4,
+     "night": 0.23,
+     "score": 0.6074
+    },
+    {
+     "ticker": "DE",
+     "name": "Deere & Company",
+     "close": 33.0,
+     "day": 0.49,
+     "nights": -21.1,
+     "night": 1.43,
+     "score": 0.4897
+    }
+   ]
+  },
+  {
+   "date": "2016-06-10",
+   "stocks": [
+    {
+     "ticker": "DE",
+     "name": "Deere & Company",
+     "close": 41.0,
+     "day": -0.45,
+     "nights": 2.4,
+     "night": -0.04,
+     "score": 0.3927
+    },
+    {
+     "ticker": "SCHW",
+     "name": "Charles Schwab Corporation (The)",
+     "close": 49.0,
+     "day": -0.35,
+     "nights": -17.3,
+     "night": -0.67,
+     "score": 0.4081
+    }
+   ]
+  },
+  {
+   "date": "2016-09-16",
+   "stocks": [
+    {
+     "ticker": "SPG",
+     "name": "Simon Property Group",
+     "close": 89.0,
+     "day": 0.67,
+     "nights": -6.6,
+     "night": 0.56,
+     "score": 0.3967
+    },
+    {
+     "ticker": "KO",
+     "name": "Coca-Cola Company (The)",
+     "close": 59.0,
+     "day": -0.07,
+     "nights": -3.0,
+     "night": 0.05,
+     "score": 0.3559
+    }
+   ]
+  },
+  {
+   "date": "2016-10-05",
+   "stocks": [
+    {
+     "ticker": "BKNG",
+     "name": "Booking Holdings Inc.",
+     "close": 64.0,
+     "day": 0.27,
+     "nights": -0.0,
+     "night": -0.32,
+     "score": 0.4673
+    },
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 93.0,
+     "day": 2.65,
+     "nights": -18.4,
+     "night": 0.42,
+     "score": 0.4492
+    }
+   ]
+  },
+  {
+   "date": "2016-10-31",
+   "stocks": [
+    {
+     "ticker": "DD",
+     "name": "DuPont de Nemours",
+     "close": 38.0,
+     "day": -0.63,
+     "nights": 7.8,
+     "night": 0.41,
+     "score": 0.5392
+    },
+    {
+     "ticker": "JNJ",
+     "name": "Johnson & Johnson",
+     "close": 86.0,
+     "day": 0.62,
+     "nights": -2.7,
+     "night": -1.06,
+     "score": 0.3903
+    }
+   ]
+  },
+  {
+   "date": "2016-11-23",
+   "stocks": [
+    {
+     "ticker": "ADI",
+     "name": "Analog Devices",
+     "close": 65.0,
+     "day": -0.11,
+     "nights": 31.6,
+     "night": -0.19,
+     "score": 0.4949
+    },
+    {
+     "ticker": "MU",
+     "name": "Micron Technology",
+     "close": 96.0,
+     "day": 1.43,
+     "nights": 12.0,
+     "night": 0.2,
+     "score": 0.4609
+    }
+   ]
+  },
+  {
+   "date": "2016-12-09",
+   "stocks": [
+    {
+     "ticker": "UNP",
+     "name": "Union Pacific Corporation",
+     "close": 66.0,
+     "day": 0.1,
+     "nights": 7.8,
+     "night": 0.32,
+     "score": 0.4059
+    },
+    {
+     "ticker": "SWKS",
+     "name": "Skyworks Solutions",
+     "close": 24.0,
+     "day": -4.55,
+     "nights": 14.8,
+     "night": -0.74,
+     "score": 0.4861
+    }
+   ]
+  },
+  {
+   "date": "2017-01-03",
+   "stocks": [
+    {
+     "ticker": "IBM",
+     "name": "International Business Machines Corporation",
+     "close": 63.0,
+     "day": 0.11,
+     "nights": 8.6,
+     "night": 0.35,
+     "score": 0.4975
+    },
+    {
+     "ticker": "COP",
+     "name": "ConocoPhillips",
+     "close": 41.0,
+     "day": -0.41,
+     "nights": 28.1,
+     "night": 0.18,
+     "score": 0.517
+    }
+   ]
+  },
+  {
+   "date": "2017-02-17",
+   "stocks": [
+    {
+     "ticker": "ABT",
+     "name": "Abbott Laboratories",
+     "close": 98.0,
+     "day": 1.18,
+     "nights": -13.7,
+     "night": -0.09,
+     "score": 0.2879
+    },
+    {
+     "ticker": "HAL",
+     "name": "Halliburton Company",
+     "close": 20.0,
+     "day": -0.57,
+     "nights": -5.4,
+     "night": 1.36,
+     "score": 0.5254
+    }
+   ]
+  },
+  {
+   "date": "2017-03-21",
+   "stocks": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 4.0,
+     "day": -1.6,
+     "nights": 6.6,
+     "night": 0.01,
+     "score": 0.5412
+    },
+    {
+     "ticker": "TDG",
+     "name": "Transdigm Group Incorporated Transdigm Group Inc.",
+     "close": 40.0,
+     "day": -5.93,
+     "nights": 5.9,
+     "night": -1.95,
+     "score": 0.493
+    }
+   ]
+  },
+  {
+   "date": "2017-04-24",
+   "stocks": [
+    {
+     "ticker": "VLO",
+     "name": "Valero Energy Corporation",
+     "close": 74.0,
+     "day": 1.7,
+     "nights": 11.8,
+     "night": 0.49,
+     "score": 0.5361
+    },
+    {
+     "ticker": "CMCSA",
+     "name": "Comcast Corporation",
+     "close": 3.0,
+     "day": -1.5,
+     "nights": 8.6,
+     "night": -0.0,
+     "score": 0.5662
+    }
+   ]
+  },
+  {
+   "date": "2017-05-12",
+   "stocks": [
+    {
+     "ticker": "W",
+     "name": "Wayfair Inc. Class A",
+     "close": 24.0,
+     "day": -0.75,
+     "nights": 28.4,
+     "night": 0.82,
+     "score": 0.4495
+    },
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 66.0,
+     "day": -0.17,
+     "nights": 5.1,
+     "night": -0.12,
+     "score": 0.4523
+    }
+   ]
+  },
+  {
+   "date": "2017-06-15",
+   "stocks": [
+    {
+     "ticker": "COST",
+     "name": "Costco Wholesale Corporation",
+     "close": 57.0,
+     "day": -0.18,
+     "nights": 23.0,
+     "night": -5.36,
+     "score": 0.5033
+    },
+    {
+     "ticker": "WFC",
+     "name": "Wells Fargo & Company",
+     "close": 14.0,
+     "day": -0.26,
+     "nights": -1.8,
+     "night": 0.06,
+     "score": 0.487
+    }
+   ]
+  },
+  {
+   "date": "2017-07-13",
+   "stocks": [
+    {
+     "ticker": "USB",
+     "name": "U.S. Bancorp",
+     "close": 98.0,
+     "day": 0.4,
+     "nights": 22.5,
+     "night": -0.96,
+     "score": 0.4449
+    },
+    {
+     "ticker": "CVX",
+     "name": "Chevron Corporation",
+     "close": 89.0,
+     "day": 0.32,
+     "nights": 1.3,
+     "night": 0.24,
+     "score": 0.4745
+    }
+   ]
+  },
+  {
+   "date": "2017-07-17",
+   "stocks": [
+    {
+     "ticker": "DAL",
+     "name": "Delta Air Lines",
+     "close": 4.0,
+     "day": -1.01,
+     "nights": 19.9,
+     "night": -0.26,
+     "score": 0.5377
+    },
+    {
+     "ticker": "VFC",
+     "name": "V.F. Corporation",
+     "close": 36.0,
+     "day": 0.59,
+     "nights": 3.5,
+     "night": -0.02,
+     "score": 0.4909
+    }
+   ]
+  },
+  {
+   "date": "2017-08-14",
+   "stocks": [
+    {
+     "ticker": "CSX",
+     "name": "CSX Corporation",
+     "close": 56.0,
+     "day": 0.18,
+     "nights": -25.1,
+     "night": 0.28,
+     "score": 0.4986
+    },
+    {
+     "ticker": "VMW",
+     "name": "Vmware",
+     "close": 94.0,
+     "day": 2.4,
+     "nights": 13.2,
+     "night": -0.02,
+     "score": 0.4468
+    }
+   ]
+  },
+  {
+   "date": "2017-08-17",
+   "stocks": [
+    {
+     "ticker": "ELC",
+     "name": "Entergy Louisiana",
+     "close": 86.0,
+     "day": 2.97,
+     "nights": -63.0,
+     "night": -0.96,
+     "score": 0.3338
+    },
+    {
+     "ticker": "BAC",
+     "name": "Bank of America Corporation",
+     "close": 4.0,
+     "day": -1.79,
+     "nights": 21.9,
+     "night": -0.34,
+     "score": 0.6364
+    }
+   ]
+  },
+  {
+   "date": "2017-08-28",
+   "stocks": [
+    {
+     "ticker": "TRV",
+     "name": "The Travelers Companies",
+     "close": 26.0,
+     "day": -1.35,
+     "nights": 4.1,
+     "night": -0.51,
+     "score": 0.5089
+    },
+    {
+     "ticker": "DAL",
+     "name": "Delta Air Lines",
+     "close": 54.0,
+     "day": 0.26,
+     "nights": 27.5,
+     "night": -1.73,
+     "score": 0.5434
+    }
+   ]
+  },
+  {
+   "date": "2017-08-31",
+   "stocks": [
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc.",
+     "close": 74.0,
+     "day": 0.81,
+     "nights": 0.6,
+     "night": 0.19,
+     "score": 0.4964
+    },
+    {
+     "ticker": "TMO",
+     "name": "Thermo Fisher Scientific Inc",
+     "close": 91.0,
+     "day": 1.99,
+     "nights": -5.3,
+     "night": 0.58,
+     "score": 0.4554
+    }
+   ]
+  },
+  {
+   "date": "2017-10-09",
+   "stocks": [
+    {
+     "ticker": "PG",
+     "name": "Procter & Gamble Company (The)",
+     "close": 28.0,
+     "day": -0.3,
+     "nights": 1.3,
+     "night": 0.27,
+     "score": 0.4915
+    },
+    {
+     "ticker": "X",
+     "name": "United States Steel Corporation",
+     "close": 25.0,
+     "day": -3.32,
+     "nights": -37.8,
+     "night": 1.44,
+     "score": 0.5202
+    }
+   ]
+  },
+  {
+   "date": "2017-10-11",
+   "stocks": [
+    {
+     "ticker": "MO",
+     "name": "Altria Group",
+     "close": 44.0,
+     "day": -0.4,
+     "nights": 11.3,
+     "night": -0.31,
+     "score": 0.4733
+    },
+    {
+     "ticker": "PCG",
+     "name": "Pacific Gas & Electric Co.",
+     "close": 48.0,
+     "day": 0.1,
+     "nights": -0.7,
+     "night": 0.2,
+     "score": 0.4456
+    }
+   ]
+  },
+  {
+   "date": "2017-12-11",
+   "stocks": [
+    {
+     "ticker": "SBUX",
+     "name": "Starbucks Corporation",
+     "close": 74.0,
+     "day": 1.16,
+     "nights": -4.0,
+     "night": -0.14,
+     "score": 0.4244
+    },
+    {
+     "ticker": "GS",
+     "name": "Goldman Sachs Group",
+     "close": 52.0,
+     "day": 0.05,
+     "nights": 21.7,
+     "night": 0.27,
+     "score": 0.4837
+    }
+   ]
+  },
+  {
+   "date": "2017-12-15",
+   "stocks": [
+    {
+     "ticker": "UPS",
+     "name": "United Parcel Service",
+     "close": 53.0,
+     "day": 0.47,
+     "nights": 17.5,
+     "night": 0.66,
+     "score": 0.5118
+    },
+    {
+     "ticker": "PFE",
+     "name": "Pfizer",
+     "close": 94.0,
+     "day": 1.14,
+     "nights": 10.0,
+     "night": 0.05,
+     "score": 0.4133
+    }
+   ]
+  },
+  {
+   "date": "2018-02-22",
+   "stocks": [
+    {
+     "ticker": "X",
+     "name": "United States Steel Corporation",
+     "close": 14.0,
+     "day": -0.83,
+     "nights": -18.4,
+     "night": 0.67,
+     "score": 0.5399
+    },
+    {
+     "ticker": "OLED",
+     "name": "Universal Display Corporation",
+     "close": 54.0,
+     "day": -1.62,
+     "nights": 41.6,
+     "night": -14.46,
+     "score": 0.502
+    }
+   ]
+  },
+  {
+   "date": "2018-04-27",
+   "stocks": [
+    {
+     "ticker": "EXAS",
+     "name": "Exact Sciences Corporation",
+     "close": 64.0,
+     "day": 5.54,
+     "nights": 58.3,
+     "night": 0.52,
+     "score": 0.4797
+    },
+    {
+     "ticker": "FLEX",
+     "name": "Flex Ltd.",
+     "close": 5.0,
+     "day": -3.05,
+     "nights": -75.1,
+     "night": -0.08,
+     "score": 0.6065
+    }
+   ]
+  },
+  {
+   "date": "2018-05-10",
+   "stocks": [
+    {
+     "ticker": "V",
+     "name": "Visa Inc.",
+     "close": 27.0,
+     "day": -0.22,
+     "nights": 29.8,
+     "night": 0.0,
+     "score": 0.5326
+    },
+    {
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 72.0,
+     "day": 0.95,
+     "nights": -7.3,
+     "night": 0.38,
+     "score": 0.5155
+    }
+   ]
+  },
+  {
+   "date": "2018-05-14",
+   "stocks": [
+    {
+     "ticker": "TWTR",
+     "name": "Twitter",
+     "close": 71.0,
+     "day": 0.97,
+     "nights": 44.5,
+     "night": -0.66,
+     "score": 0.5388
+    },
+    {
+     "ticker": "HAL",
+     "name": "Halliburton Company",
+     "close": 25.0,
+     "day": 0.08,
+     "nights": 7.7,
+     "night": 0.19,
+     "score": 0.5613
+    }
+   ]
+  },
+  {
+   "date": "2018-11-14",
+   "stocks": [
+    {
+     "ticker": "BA",
+     "name": "Boeing Company (The)",
+     "close": 7.0,
+     "day": -2.09,
+     "nights": 9.7,
+     "night": -1.04,
+     "score": 0.5698
+    },
+    {
+     "ticker": "SQ",
+     "name": "Square",
+     "close": 26.0,
+     "day": -3.64,
+     "nights": -16.1,
+     "night": 0.54,
+     "score": 0.5236
+    }
+   ]
+  },
+  {
+   "date": "2018-11-15",
+   "stocks": [
+    {
+     "ticker": "BAC",
+     "name": "Bank of America Corporation",
+     "close": 94.0,
+     "day": 2.8,
+     "nights": -0.3,
+     "night": -0.75,
+     "score": 0.5191
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corporation",
+     "close": 87.0,
+     "day": 2.18,
+     "nights": 36.9,
+     "night": -0.19,
+     "score": 0.5569
+    }
+   ]
+  },
+  {
+   "date": "2019-01-03",
+   "stocks": [
+    {
+     "ticker": "MRK",
+     "name": "Merck & Company",
+     "close": 9.0,
+     "day": -2.01,
+     "nights": -12.9,
+     "night": 0.95,
+     "score": 0.5182
+    },
+    {
+     "ticker": "ORCL",
+     "name": "Oracle Corporation",
+     "close": 34.0,
+     "day": 0.07,
+     "nights": 2.3,
+     "night": 1.32,
+     "score": 0.4836
+    }
+   ]
+  },
+  {
+   "date": "2019-01-16",
+   "stocks": [
+    {
+     "ticker": "DGAZ",
+     "name": "VelocityShares 3X Inverse Natural Gas ETN linked to the S&P GSCI Natural Gas INdex Excess Return",
+     "close": 77.0,
+     "day": 17.92,
+     "nights": 55.1,
+     "night": -9.5,
+     "score": 0.5475
+    },
+    {
+     "ticker": "TMO",
+     "name": "Thermo Fisher Scientific Inc",
+     "close": 4.0,
+     "day": -1.0,
+     "nights": -2.2,
+     "night": -0.21,
+     "score": 0.55
+    }
+   ]
+  },
+  {
+   "date": "2019-02-25",
+   "stocks": [
+    {
+     "ticker": "BA",
+     "name": "Boeing Company (The)",
+     "close": 10.0,
+     "day": -0.15,
+     "nights": 42.4,
+     "night": -0.2,
+     "score": 0.5738
+    },
+    {
+     "ticker": "XLNX",
+     "name": "Xilinx",
+     "close": 9.0,
+     "day": -0.77,
+     "nights": 16.8,
+     "night": 0.77,
+     "score": 0.6061
+    }
+   ]
+  },
+  {
+   "date": "2019-02-28",
+   "stocks": [
+    {
+     "ticker": "PANW",
+     "name": "Palo Alto Networks",
+     "close": 4.0,
+     "day": -3.04,
+     "nights": 46.1,
+     "night": -0.08,
+     "score": 0.5345
+    },
+    {
+     "ticker": "IBM",
+     "name": "International Business Machines Corporation",
+     "close": 31.0,
+     "day": -0.46,
+     "nights": 8.3,
+     "night": 0.85,
+     "score": 0.4941
+    }
+   ]
+  },
+  {
+   "date": "2019-03-06",
+   "stocks": [
+    {
+     "ticker": "CI",
+     "name": "Cigna Corporation",
+     "close": 7.0,
+     "day": -2.89,
+     "nights": 1.1,
+     "night": 0.12,
+     "score": 0.5285
+    },
+    {
+     "ticker": "CSCO",
+     "name": "Cisco Systems",
+     "close": 86.0,
+     "day": 0.58,
      "nights": 13.4,
-     "night": -0.03,
-     "score": 0.4404
+     "night": -0.23,
+     "score": 0.4807
+    }
+   ]
+  },
+  {
+   "date": "2019-03-13",
+   "stocks": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 33.0,
+     "day": -0.3,
+     "nights": 7.3,
+     "night": 1.21,
+     "score": 0.5227
+    },
+    {
+     "ticker": "TXN",
+     "name": "Texas Instruments Incorporated",
+     "close": 56.0,
+     "day": 0.39,
+     "nights": 13.9,
+     "night": -0.3,
+     "score": 0.4695
+    }
+   ]
+  },
+  {
+   "date": "2019-04-11",
+   "stocks": [
+    {
+     "ticker": "MCD",
+     "name": "McDonald's Corporation",
+     "close": 58.0,
+     "day": -0.21,
+     "nights": 14.4,
+     "night": 0.38,
+     "score": 0.5303
+    },
+    {
+     "ticker": "MRVL",
+     "name": "Marvell Technology Group Ltd.",
+     "close": 100.0,
+     "day": 1.3,
+     "nights": 25.0,
+     "night": 1.46,
+     "score": 0.4163
+    }
+   ]
+  },
+  {
+   "date": "2019-04-26",
+   "stocks": [
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc.",
+     "close": 93.0,
+     "day": 0.25,
+     "nights": 23.4,
+     "night": 0.14,
+     "score": 0.4819
+    },
+    {
+     "ticker": "NKE",
+     "name": "Nike",
+     "close": 61.0,
+     "day": 0.41,
+     "nights": 19.0,
+     "night": -0.15,
+     "score": 0.533
+    }
+   ]
+  },
+  {
+   "date": "2019-05-01",
+   "stocks": [
+    {
+     "ticker": "AMGN",
+     "name": "Amgen Inc.",
+     "close": 67.0,
+     "day": 0.42,
+     "nights": 3.3,
+     "night": -0.05,
+     "score": 0.4724
+    },
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 21.0,
+     "day": 0.3,
+     "nights": 11.9,
+     "night": -0.32,
+     "score": 0.573
+    }
+   ]
+  },
+  {
+   "date": "2019-06-10",
+   "stocks": [
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices",
+     "close": 12.0,
+     "day": -0.89,
+     "nights": 45.8,
+     "night": 0.6,
+     "score": 0.5815
+    },
+    {
+     "ticker": "CVS",
+     "name": "CVS Health Corporation",
+     "close": 59.0,
+     "day": 1.29,
+     "nights": 1.6,
+     "night": -1.09,
+     "score": 0.4949
+    }
+   ]
+  },
+  {
+   "date": "2019-07-26",
+   "stocks": [
+    {
+     "ticker": "CMCSA",
+     "name": "Comcast Corporation",
+     "close": 58.0,
+     "day": 1.39,
+     "nights": 9.7,
+     "night": 0.16,
+     "score": 0.511
+    },
+    {
+     "ticker": "SLS",
+     "name": "SELLAS Life Sciences Group",
+     "close": 50.0,
+     "day": 6.67,
+     "nights": 281.1,
+     "night": -12.5,
+     "score": 0.6631
+    }
+   ]
+  },
+  {
+   "date": "2019-09-23",
+   "stocks": [
+    {
+     "ticker": "CRM",
+     "name": "Salesforce.com Inc",
+     "close": 75.0,
+     "day": 0.32,
+     "nights": 12.4,
+     "night": -0.24,
+     "score": 0.4975
+    },
+    {
+     "ticker": "HON",
+     "name": "Honeywell International Inc.",
+     "close": 58.0,
+     "day": 0.24,
+     "nights": 21.9,
+     "night": 0.39,
+     "score": 0.5132
+    }
+   ]
+  },
+  {
+   "date": "2019-09-26",
+   "stocks": [
+    {
+     "ticker": "MA",
+     "name": "Mastercard Incorporated",
+     "close": 45.0,
+     "day": 0.24,
+     "nights": 34.4,
+     "night": 0.55,
+     "score": 0.5307
+    },
+    {
+     "ticker": "TWLO",
+     "name": "Twilio Inc. Class A",
+     "close": 64.0,
+     "day": -0.44,
+     "nights": 49.5,
+     "night": -0.6,
+     "score": 0.4825
+    }
+   ]
+  },
+  {
+   "date": "2019-10-02",
+   "stocks": [
+    {
+     "ticker": "PYPL",
+     "name": "PayPal Holdings",
+     "close": 15.0,
+     "day": -2.04,
+     "nights": 13.7,
+     "night": -0.19,
+     "score": 0.5302
+    },
+    {
+     "ticker": "UPS",
+     "name": "United Parcel Service",
+     "close": 55.0,
+     "day": 0.3,
+     "nights": -10.1,
+     "night": 0.14,
+     "score": 0.4856
+    }
+   ]
+  },
+  {
+   "date": "2019-10-17",
+   "stocks": [
+    {
+     "ticker": "NFLX",
+     "name": "Netflix",
+     "close": 25.0,
+     "day": -3.66,
+     "nights": 6.7,
+     "night": -1.36,
+     "score": 0.4865
+    },
+    {
+     "ticker": "FB",
+     "name": "Facebook",
+     "close": 78.0,
+     "day": 0.05,
+     "nights": 14.0,
+     "night": -0.08,
+     "score": 0.4796
+    }
+   ]
+  },
+  {
+   "date": "2019-10-18",
+   "stocks": [
+    {
+     "ticker": "TWTR",
+     "name": "Twitter",
+     "close": 44.0,
+     "day": -1.76,
+     "nights": 6.0,
+     "night": 0.92,
+     "score": 0.4973
+    },
+    {
+     "ticker": "CCI",
+     "name": "Crown Castle International Corp. (REIT)",
+     "close": 81.0,
+     "day": 2.57,
+     "nights": 9.0,
+     "night": -0.01,
+     "score": 0.4941
+    }
+   ]
+  },
+  {
+   "date": "2019-11-04",
+   "stocks": [
+    {
+     "ticker": "NKE",
+     "name": "Nike",
+     "close": 44.0,
+     "day": -0.3,
+     "nights": 8.0,
+     "night": 0.32,
+     "score": 0.5558
+    },
+    {
+     "ticker": "OXY",
+     "name": "Occidental Petroleum Corporation",
+     "close": 77.0,
+     "day": 2.88,
+     "nights": 17.2,
+     "night": -4.7,
+     "score": 0.4868
+    }
+   ]
+  },
+  {
+   "date": "2019-11-19",
+   "stocks": [
+    {
+     "ticker": "VZ",
+     "name": "Verizon Communications Inc.",
+     "close": 47.0,
+     "day": 0.12,
+     "nights": -3.3,
+     "night": -0.02,
+     "score": 0.4455
+    },
+    {
+     "ticker": "BA",
+     "name": "Boeing Company (The)",
+     "close": 41.0,
+     "day": -1.74,
+     "nights": 26.3,
+     "night": -0.27,
+     "score": 0.4946
+    }
+   ]
+  },
+  {
+   "date": "2019-12-05",
+   "stocks": [
+    {
+     "ticker": "PFE",
+     "name": "Pfizer",
+     "close": 41.0,
+     "day": -0.89,
+     "nights": 9.3,
+     "night": 0.66,
+     "score": 0.5083
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc.",
+     "close": 93.0,
+     "day": 0.35,
+     "nights": 2.3,
+     "night": 0.47,
+     "score": 0.4672
+    }
+   ]
+  },
+  {
+   "date": "2019-12-27",
+   "stocks": [
+    {
+     "ticker": "UBER",
+     "name": "Uber Technologies",
+     "close": 0.0,
+     "day": -2.05,
+     "nights": -10.0,
+     "night": -0.13,
+     "score": 0.5068
+    },
+    {
+     "ticker": "CAT",
+     "name": "Caterpillar",
+     "close": 31.0,
+     "day": -0.24,
+     "nights": 19.8,
+     "night": 0.09,
+     "score": 0.4644
+    }
+   ]
+  },
+  {
+   "date": "2020-01-30",
+   "stocks": [
+    {
+     "ticker": "NFLX",
+     "name": "Netflix",
+     "close": 95.0,
+     "day": 1.95,
+     "nights": 8.2,
+     "night": -0.1,
+     "score": 0.4703
+    },
+    {
+     "ticker": "JPM",
+     "name": "JP Morgan Chase & Co.",
+     "close": 93.0,
+     "day": 2.41,
+     "nights": -30.5,
+     "night": -1.03,
+     "score": 0.4976
+    }
+   ]
+  },
+  {
+   "date": "2020-02-11",
+   "stocks": [
+    {
+     "ticker": "LRCX",
+     "name": "Lam Research Corporation",
+     "close": 71.0,
+     "day": 0.87,
+     "nights": 67.3,
+     "night": 0.72,
+     "score": 0.5824
+    },
+    {
+     "ticker": "T",
+     "name": "AT&T Inc.",
+     "close": 29.0,
+     "day": -0.83,
+     "nights": -5.8,
+     "night": 0.05,
+     "score": 0.5025
+    }
+   ]
+  },
+  {
+   "date": "2020-02-14",
+   "stocks": [
+    {
+     "ticker": "LYFT",
+     "name": "Lyft",
+     "close": 0.0,
+     "day": -5.16,
+     "nights": 10.3,
+     "night": -0.22,
+     "score": 0.6404
+    },
+    {
+     "ticker": "HD",
+     "name": "Home Depot",
+     "close": 93.0,
+     "day": 0.65,
+     "nights": 9.2,
+     "night": -0.08,
+     "score": 0.3668
+    }
+   ]
+  },
+  {
+   "date": "2020-03-13",
+   "stocks": [
+    {
+     "ticker": "ABBV",
+     "name": "AbbVie Inc.",
+     "close": 83.0,
+     "day": 2.41,
+     "nights": -78.2,
+     "night": -7.46,
+     "score": 0.4917
+    },
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "close": 93.0,
+     "day": 4.94,
+     "nights": -123.0,
+     "night": -12.96,
+     "score": 0.4371
     }
    ]
   }
