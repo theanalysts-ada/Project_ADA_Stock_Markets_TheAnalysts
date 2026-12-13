@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.3 }).observe(file);
   }
 
-  // Exhibit L: the identity parade. Height of each suspect = its share of the gap (or night return) / its share of the nights
+  // Exhibit J: the identity parade. Height of each suspect = its share of the gap (or night return) / its share of the nights
   const measures = Array.from(document.querySelectorAll('#parade-measure button'));
   const parade = document.getElementById('parade');
   const sheet = document.getElementById('rap-sheet');
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch((error) => NH.fail(parade, error));
   }
 
-  // Exhibit M: the gap before and after 2009
+  // Exhibit L: the gap before and after 2009
   NH.whenVisible(document.getElementById('chart-before-after'), (el) => {
     data().then(({ stopped }) => {
       const x = stopped.map((b) => b.book);
@@ -192,23 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Exhibit N: AUC of the two witnesses each year
-  NH.whenVisible(document.getElementById('chart-auc'), (el) => {
-    data().then(({ auc }) => {
-      const bar = (y, name, color) => ({ type: 'bar', name, x: auc.years, y, marker: { color },
-        hovertemplate: `%{x}: AUC %{y:.3f}<extra>${name}</extra>` });
-      return Plotly.newPlot(el, [bar(auc.logit, 'First witness (logistic regression)', NH.colors.neutral),
-        bar(auc.boost, 'Sharper witness (gradient boosting)', NH.colors.night)], NH.layout({
-        height: 340, barmode: 'group',
-        yaxis: { title: { text: 'AUC' }, range: [0.45, 0.6] },
-        xaxis: { dtick: 2 },
-        shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: NH.colors.day, dash: 'dash', width: 2 } }],
-        annotations: [{ xref: 'paper', x: 0, y: 0.5, text: 'coin toss', showarrow: false, xanchor: 'left', yanchor: 'top', font: { color: NH.colors.day, size: 12 } }],
-      }), NH.config);
-    }).catch((error) => NH.fail(el, error));
-  });
-
-  // Exhibit O: the clues the witness relies on most
+  // Exhibit N: the clues the witness relies on most
   NH.whenVisible(document.getElementById('chart-clues'), (el) => {
     data().then(({ importance }) => {
       const rows = importance.slice().reverse();
@@ -220,26 +204,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch((error) => NH.fail(el, error));
   });
 
-  // Exhibit P: the night and the next session of the stocks chosen
-  NH.whenVisible(document.getElementById('chart-morning'), (el) => {
-    data().then(({ night_after: rows }) => {
-      const x = rows.map((r) => r.strategy);
-      const bar = (key, name, color, pattern) => ({ type: 'bar', name, x, y: rows.map((r) => r[key]),
-        marker: { color, pattern: { shape: pattern } }, hovertemplate: `%{x}: %{y:+.1f} bp<extra>${name}</extra>` });
-      return Plotly.newPlot(el, [bar('night', 'The night', NH.colors.night, ''), bar('after', 'The next session', NH.colors.day, '/')],
-        NH.layout({ height: 320, barmode: 'group', yaxis: { title: { text: 'Mean return (bp)' }, zeroline: true } }), NH.config);
+  // Exhibit O: the witness's break-even cost by period, against the spread these stocks pay (Exhibit P)
+  NH.whenVisible(document.getElementById('chart-edge'), (el) => {
+    Promise.all([data(), NH.getJSON('verdict/costs.json')]).then(([{ periods }, { strategies }]) => {
+      const spread = strategies.find((s) => s.strategy === "Model's top 10 %, large stocks").spread;
+      return Plotly.newPlot(el, [{
+        type: 'bar', x: periods.map((p) => p.period), y: periods.map((p) => p.be), name: 'Break-even cost',
+        marker: { color: periods.map((p) => (p.be > spread ? NH.colors.night : NH.colors.neutral)) },
+        error_y: { type: 'data', symmetric: false, array: periods.map((p) => p.high - p.be), arrayminus: periods.map((p) => p.be - p.low),
+          color: NH.colors.ink, thickness: 1.2, width: 6 },
+        customdata: periods.map((p) => [p.low, p.high]),
+        hovertemplate: '%{x}: break-even %{y:.1f} bp [%{customdata[0]:.1f}; %{customdata[1]:.1f}]<extra></extra>',
+      }], NH.layout({
+        height: 300, showlegend: false,
+        yaxis: { title: { text: 'Cost per round trip (bp)' }, rangemode: 'tozero' },
+        shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: spread, y1: spread, line: { color: NH.colors.stamp, dash: 'dash', width: 2 } }],
+        annotations: [{ xref: 'paper', x: 1, y: spread, text: `spread paid: ${spread.toFixed(1)} bp`, showarrow: false, xanchor: 'right', yanchor: 'bottom', font: { color: NH.colors.stamp, size: 12 } }],
+      }), NH.config);
     }).catch((error) => NH.fail(el, error));
-  });
-
-  // Exhibit Q: the break-even cost of the witness's large stocks, by period
-  NH.whenVisible(document.getElementById('chart-periods'), (el) => {
-    data().then(({ periods }) => Plotly.newPlot(el, [{
-      type: 'bar', x: periods.map((p) => p.period), y: periods.map((p) => p.be), marker: { color: NH.colors.night },
-      error_y: { type: 'data', symmetric: false, array: periods.map((p) => p.high - p.be), arrayminus: periods.map((p) => p.be - p.low),
-        color: NH.colors.ink, thickness: 1.2, width: 6 },
-      customdata: periods.map((p) => [p.low, p.high]),
-      hovertemplate: '%{x}: %{y:.1f} bp [%{customdata[0]:.1f}; %{customdata[1]:.1f}]<extra></extra>',
-    }], NH.layout({ height: 280, yaxis: { title: { text: 'Break-even cost (bp)' }, rangemode: 'tozero' } }), NH.config))
-      .catch((error) => NH.fail(el, error));
   });
 });

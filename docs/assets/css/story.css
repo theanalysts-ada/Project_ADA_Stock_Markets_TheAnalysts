@@ -518,7 +518,7 @@ p { margin: 0; }
 .act .chapter + .chapter { border-top: 1px dashed rgba(229, 103, 95, 0.35); }
 .act .chapter > .clock { color: var(--ink); }
 
-/* Exhibit L: the identity parade, in front of a height chart */
+/* Exhibit J: the identity parade, in front of a height chart */
 .parade { padding-left: 44px; min-height: 380px; }
 .wall {
   position: relative;

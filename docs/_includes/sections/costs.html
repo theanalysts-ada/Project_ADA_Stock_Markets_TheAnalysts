@@ -8,7 +8,7 @@ Numbers come from docs/_data/costs.json, written by scripts/export_costs_story.p
   <h2 id="costs-title">Can anyone collect the loot?</h2>
   <p class="prose">If the night pays so much, why has nobody emptied it? A night-only investor buys at every close and sells at every open. Each round trip pays a hidden price: the gap between what a stock costs to buy and what it brings when sold, called the bid–ask spread. Our data has no buying or selling prices, so we estimate each stock's spread from its daily highs and lows.</p>
   <p class="prose">Choosing the nights helps before costs: the quiet spikes of the crowd chapter earn {{ costs.quiet_gross }} basis points per night (one basis point is 0.01%). But these are small stocks. Their typical spread is {{ costs.quiet_spread }} basis points (against {{ costs.all_spread }} for all stocks and {{ costs.large_spread }} for large ones), and a few very wide spreads raise their mean cost to {{ costs.quiet_cost }}, twice the gain.</p>
-  {% include exhibit.html id="chart-costs" label="Exhibit K · 08:30 · The verdict · The price tag"
+  {% include exhibit.html id="chart-costs" label="Exhibit P · 08:30 · The verdict · The price tag"
      title="Once each stock pays its own spread, every strategy loses"
      aria="Mean night return of five strategies before costs and after each stock's estimated bid-ask spread, in basis points, with 95 percent intervals."
      height=380 caption="Mean return per night, 2006–2020, equal-weighted, in basis points. After costs, each stock pays the mean of its estimated spreads over the last 21 sessions. Intervals use blocks of 21 trading sessions." %}
