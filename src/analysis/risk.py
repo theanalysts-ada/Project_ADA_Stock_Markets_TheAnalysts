@@ -5,6 +5,7 @@ import statsmodels.api as sm
 from src.analysis.crime import study_portfolios
 from src.data.metadata import exclude_special_etfs
 from src.data.quality import FILTERS, apply_quality_filter
+from src.data.sample import foreign_stocks
 from src.features.calendar import NIGHT_TYPES
 
 # Return units: x100 for %, x10000 for bp; rounding only controls displayed precision.
@@ -242,7 +243,8 @@ def risk_filter_comparison(prices, calendar, start_year, meta, n=1000, seed=0) -
         for flag in drop_flags:
             if flag not in columns:
                 columns.append(flag)
-    prices = prices[columns]
+    # Match the baseline universe so only the quality filter varies.
+    prices = prices.loc[~prices["ticker"].isin(foreign_stocks()), columns]
 
     results = []
     for filter_name, drop_flags in FILTERS.items():
