@@ -16,7 +16,7 @@ forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
     <button type="button" class="btn" data-sample="with an 8-K" aria-pressed="false">With an 8-K that day</button>
     <button type="button" class="btn" data-sample="quiet (no 8-K)" aria-pressed="false">Quiet: no 8-K</button>
   </div>
-  {% include exhibit.html id="chart-crowd-spikes" label="Exhibit I · 06:00 · The morning after"
+  {% include exhibit.html id="chart-crowd-spikes" label="Exhibit H · 06:00 · The morning after"
      title="After a spike, the next night earns more than usual"
      aria="Mean overnight and intraday returns from five sessions before to five sessions after an attention spike, with 95 percent intervals."
      height=360 caption="Mean returns around attention spikes, stocks of the shared sample. Day 0 is the spike; the night of day +1 runs from the spike's close to the next open. Bars are 95 % intervals clustered by date." %}
@@ -24,7 +24,7 @@ forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
   <p class="prose">Before a spike, a night earns {{ crowd.night_before }}% on average. The night right after it earns {{ crowd.night_plus1 }}%, {{ crowd.night_excess }} percentage points more. Part of this is the whole market moving: once SPY's return of the same night is subtracted, {{ crowd.market_excess }} points remain. The day after does fall, but on average the drop stays within its error bars.</p>
 
   <p class="prose"><span class="tag">Alibi check ·</span> The crowd's alibi is the news: maybe these stocks jumped because the company had something to announce. With the 8-K filings of the previous chapter, we split the spikes in two. When the company filed an 8-K on the spike day, the next night earns nothing extra ({{ crowd.news_excess }} points). When it filed nothing within two sessions, the next night earns {{ crowd.quiet_excess }} points more, and the next day loses {{ crowd.quiet_day_loss }} points. The effect also grows with the size of the spike, from {{ crowd.t2_excess }} points at twice the usual volume to {{ crowd.t5_excess }} points at five times.</p>
-  {% include exhibit.html id="chart-crowd-excess" label="Exhibit J · 06:00 · Who has an alibi?"
+  {% include exhibit.html id="chart-crowd-excess" label="Exhibit I · 06:00 · Who has an alibi?"
      title="The hangover comes with quiet spikes, not with news"
      aria="Extra overnight and intraday return on the session after a spike, by size of the spike and by whether the company filed an 8-K."
      height=340 caption="Return of day +1 minus the usual level (days −5 to −2), in percentage points. Bars are the 95 % intervals of day +1, clustered by date." %}

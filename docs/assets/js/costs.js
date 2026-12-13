@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const NH = window.NightHeist;
   const chart = document.getElementById('chart-costs');
 
-  // Exhibit K: mean night return of each strategy, before costs and after each stock's own spread
+  // Exhibit P: mean night return of each strategy, before costs and after each stock's own spread
   NH.whenVisible(chart, (el) => {
     NH.getJSON('verdict/costs.json').then((data) => {
       const rows = data.strategies;

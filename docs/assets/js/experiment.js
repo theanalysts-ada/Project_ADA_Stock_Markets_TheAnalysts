@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const nullEl = document.getElementById('chart-experiment-null');
   const exhibitData = () => NH.getJSON('experiment/exhibits.json');
 
-  // Exhibit J2: score of each pair against the spread of its placebos, then the six pooled
+  // Exhibit I2: score of each pair against the spread of its placebos, then the six pooled
   NH.whenVisible(pairsEl, (el) => {
     exhibitData().then((data) => {
       const rows = data.pairs;
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch((error) => NH.fail(el, error));
   });
 
-  // Exhibit J3: what chance alone gives for the pooled score, with our result
+  // Exhibit I3: what chance alone gives for the pooled score, with our result
   NH.whenVisible(nullEl, (el) => {
     exhibitData().then((data) => {
       const h = data.hist;

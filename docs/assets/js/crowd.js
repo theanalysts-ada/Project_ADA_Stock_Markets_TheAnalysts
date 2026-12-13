@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const selection = document.getElementById('crowd-selection');
   const exhibitData = () => NH.getJSON('crowd/exhibits.json');
 
-  // Exhibit I: mean night and day returns around a spike, for the sample chosen with the buttons
+  // Exhibit H: mean night and day returns around a spike, for the sample chosen with the buttons
   NH.whenVisible(spikes, (el) => {
     exhibitData().then((data) => {
       const draw = (button) => {
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch((error) => NH.fail(el, error));
   });
 
-  // Exhibit J: day +1 minus the usual level, by size of the spike and by news
+  // Exhibit I: day +1 minus the usual level, by size of the spike and by news
   NH.whenVisible(excess, (el) => {
     exhibitData().then((data) => {
       const labels = {
