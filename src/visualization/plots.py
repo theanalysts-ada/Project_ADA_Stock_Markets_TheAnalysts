@@ -359,21 +359,20 @@ def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame
     return fig
 
 
-def plot_weekday_contrasts(weekdays: pd.DataFrame) -> plt.Figure:
-    """Plot 17.5-hour night return differences relative to Monday–Tuesday."""
-    contrasts = weekdays.loc[weekdays["group"] != "Mon–Tue"]
-    groups = contrasts["group"].unique()
-    names = contrasts["portfolio"].unique()
+def plot_weekday_means(weekdays: pd.DataFrame) -> plt.Figure:
+    """Plot mean returns and pointwise intervals for each 17.5-hour night."""
+    groups = weekdays["group"].unique()
+    names = weekdays["portfolio"].unique()
     x = np.arange(len(groups))
     width = 0.72 / len(names)
     colors = [STOCK, DAY, ETF, NIGHT]
     fig, ax = plt.subplots(figsize=(9, 4.5))
 
     for i, name in enumerate(names):
-        table = contrasts.loc[contrasts["portfolio"] == name].set_index("group").reindex(groups)
+        table = weekdays.loc[weekdays["portfolio"] == name].set_index("group").reindex(groups)
         positions = x + (i - (len(names) - 1) / 2) * width
-        low, high = table["CI 95% low"], table["CI 95% high"]
-        ax.hlines(table["gap (bp)"], positions - width * 0.3, positions + width * 0.3,
+        low, high = table["mean CI 95% low"], table["mean CI 95% high"]
+        ax.hlines(table["mean (bp)"], positions - width * 0.3, positions + width * 0.3,
                   color=colors[i], lw=4, label=name, zorder=4)
         ax.vlines(positions, low, high, color="#262626", lw=1.2, zorder=3)
         ax.hlines(low, positions - width / 7, positions + width / 7, color="#262626", lw=1.2, zorder=3)
@@ -381,8 +380,8 @@ def plot_weekday_contrasts(weekdays: pd.DataFrame) -> plt.Figure:
 
     ax.axhline(0, color=BUY_HOLD, ls="--", lw=1)
     ax.grid(False, axis="x")
-    ax.set(xticks=x, xticklabels=groups, ylabel="Gap vs Mon–Tue (bp)",
-           title="Nights of 17.5 hours: return gaps and 95 % block-bootstrap intervals")
+    ax.set(xticks=x, xticklabels=groups, ylabel="Mean overnight return (bp)",
+           title="Mean returns on 17.5-hour nights with 95 % block-bootstrap intervals")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=len(names))
     fig.tight_layout()
     return fig
