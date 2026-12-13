@@ -44,6 +44,11 @@ def robustness_table(results: pd.DataFrame, filters: pd.DataFrame) -> pd.DataFra
     return table.reindex(index=order, columns=results["portfolio"].unique())
 
 
+def stock_portfolios(table: pd.DataFrame) -> pd.DataFrame:
+    """Select the two stock portfolios for the risk section's tables and figure."""
+    return table.loc[table["portfolio"].str.startswith("Stocks")]
+
+
 def risk_profile_table(profiles: pd.DataFrame, comparison: str) -> pd.DataFrame:
     """Show risk and return per observed holding period."""
     table = profiles.loc[profiles["comparison"] == comparison].drop(columns="comparison")

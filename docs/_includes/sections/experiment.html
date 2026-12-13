@@ -1,0 +1,29 @@
+{% comment %}
+The experiment of Part VI (confused tickers), inside the crowd chapter. Owner: Majd. Included by crowd.html.
+Numbers come from _data/experiment.json and charts from assets/data/experiment/, both written by
+scripts/export_experiment_story.py. See docs/CONTRIBUTING.md.
+{% endcomment %}
+{% assign xp = site.data.experiment %}
+<p class="prose"><span class="tag">The experiment ·</span> The hangover fits the crowd, but it also fits the news: a spike usually comes with a story. To tell them apart, we need demand with no information behind it, and tickers sometimes provide it. When Ford (F) is in the news, some investors buy FORD by mistake. FORD is the ticker of Forward Industries, a tiny and unrelated company, and the news about Ford says nothing about its value. So if FORD gains overnight after the spikes of Ford, the cause is demand, not news.</p>
+
+<p class="prose">We follow six pairs reported by the press and by research on ticker confusion: F / FORD, HPQ / HP, NWL / GGG, FCFS / FCF, AMSWA / AMS and TCPC / TCP. For each pair, the events are the spikes of the well-known stock, without the days when the small one files an 8-K of its own. We compare them with placebos: the same calculation on the spikes of other US stocks of the size of the well-known one.</p>
+
+<p class="prose"><span class="tag">Alibi check ·</span> First, is the mix-up visible at all? If investors confuse the tickers, the small stock should trade more on the spike days of the well-known one. It trades about {{ xp.volume_pct }} % more, but it does the same on placebo days ({{ xp.volume_placebo_pct }} %, p = {{ xp.volume_p }}), so nothing here is specific to the mix-up. The experiment is therefore an illustration, not a proof. We still look at the night after: each dot below is a pair, and the bars show where its placebos fall.</p>
+{% capture pairs_caption %}Extra overnight return of the small stock after the spikes of the well-known one, in percentage points, {{ xp.events }} events. Light bars: 90 % of the placebos; dark bars: the middle half.{% endcapture %}
+{% include exhibit.html id="chart-experiment-pairs" label="Exhibit J2 · 06:30 · The mix-up"
+   title="No pair stands out from its placebos"
+   aria="Extra overnight return of the small stock after the spikes of the well-known stock, for six pairs and for the six together, compared with the range of their placebos."
+   height=360 caption=pairs_caption %}
+
+<p class="prose">Overnight, the six pairs together gain {{ xp.pooled_score }} points, which is not significant (p = {{ xp.pooled_p }}). This comes from FORD alone: two of its nights make most of its {{ xp.ford_score }} points, and without FORD the six pairs give {{ xp.without_ford }} points.</p>
+
+<p class="prose">Is this result different from chance? The grey hill below is what chance alone gives when the six pairs are pooled. Our result lies well inside it, far from the significant zone. The hill is also wide: the smallest stocks have noisy opening prices, so only an effect of about {{ xp.min_detectable }} points would stand out.</p>
+{% include exhibit.html id="chart-experiment-null" label="Exhibit J3 · 06:40 · Just chance?"
+   title="Our result is well within what chance gives"
+   aria="Histogram of the pooled overnight score the six pairs give by chance, with our result and the smallest effect the test sees reliably."
+   height=360 caption="Pooled score of the six pairs, in percentage points. The bars are 10,000 draws of placebo scores, one per pair; the hatched bars are the top 5 %, where a result is significant." %}
+
+{% include stamp.html state="open" text="Not proven" %}
+<p class="prose">No proof either way: the mix-up does not show in the volume, and the night after gives no convincing result. The test is noisy, though: this does not show that the crowd cannot move a price overnight, only that a small effect would go unseen. The crowd stays the prime suspect, with an association and no proof.</p>
+{% include forensics-box.html text="The events are the days when the well-known stock trades more than three times its volume of the previous 20 sessions, at least five sessions apart, without an 8-K of the small stock within two sessions. The score of the small stock is its overnight return into the day after, minus SPY, minus its usual value. The placebos are the spikes of the 100 US stocks closest in size to the well-known one. A p-value is the share of placebos at least as high as the result. The six pairs are pooled by averaging their scores and comparing the average with 10,000 averages of placebo scores, one per pair. There are only six pairs, chosen because a mix-up was reported, and the data are daily, while a confused purchase happens within the day." section="Part VI" %}
+<script src="{{ '/assets/js/experiment.js' | relative_url }}" defer></script>

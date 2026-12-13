@@ -53,13 +53,13 @@ def write_costs_story(gross, net, spreads, docs):
         spreads: Output of picked_spreads.
         docs: The docs/ folder of the site.
     """
-    # 1. Chart: for each strategy, the gain before costs, the median spread, and the result after costs
+    # 1. Chart: for each strategy, the gain before costs, the mean spread paid, and the result after costs
     rows = []
     for name, label in LABELS.items():
         rows.append({
             "strategy": label,
             "gross": round(float(gross.loc[name, "mean night (bp)"]), 1),
-            "spread": round(float(spreads.loc[name, "median spread (bp)"]), 1),
+            "spread": round(float(spreads.loc[name, "mean spread (bp)"]), 1),
             "net": round(float(net.loc[name, "mean night (bp)"]), 1),
             "net_low": round(float(net.loc[name, "low"]), 1),
             "net_high": round(float(net.loc[name, "high"]), 1),
@@ -72,11 +72,13 @@ def write_costs_story(gross, net, spreads, docs):
     headline = {
         "quiet_gross": one(gross.loc["Quiet spikes", "mean night (bp)"]),
         "quiet_spread": one(spreads.loc["Quiet spikes", "median spread (bp)"]),
+        "quiet_cost": one(spreads.loc["Quiet spikes", "mean spread (bp)"]),
         "quiet_net": one(net.loc["Quiet spikes", "mean night (bp)"]),
         "all_spread": one(spreads.loc["All stocks", "median spread (bp)"]),
         "large_spread": one(spreads.loc["Quiet spikes, most traded fifth", "median spread (bp)"]),
         "model_large_gross": one(gross.loc["Model, top 10 % of the most traded fifth", "mean night (bp)"]),
         "model_large_spread": one(spreads.loc["Model, top 10 % of the most traded fifth", "median spread (bp)"]),
+        "model_large_cost": one(spreads.loc["Model, top 10 % of the most traded fifth", "mean spread (bp)"]),
         "model_large_net": one(net.loc["Model, top 10 % of the most traded fifth", "mean night (bp)"]),
         "best_net": one(net["mean night (bp)"].max()),
         "worst_net": one(net["mean night (bp)"].min()),

@@ -5,6 +5,7 @@ import statsmodels.api as sm
 from src.analysis.crime import study_portfolios
 from src.data.metadata import exclude_special_etfs
 from src.data.quality import FILTERS, apply_quality_filter
+from src.data.sample import foreign_stocks
 from src.features.calendar import NIGHT_TYPES
 
 # Return units: x100 for %, x10000 for bp; rounding only controls displayed precision.
@@ -242,7 +243,8 @@ def risk_filter_comparison(prices, calendar, start_year, meta, n=1000, seed=0) -
         for flag in drop_flags:
             if flag not in columns:
                 columns.append(flag)
-    prices = prices[columns]
+    # Match the baseline universe so only the quality filter varies.
+    prices = prices.loc[~prices["ticker"].isin(foreign_stocks()), columns]
 
     results = []
     for filter_name, drop_flags in FILTERS.items():
@@ -279,7 +281,6 @@ def risk_profiles(samples: dict[str, pd.DataFrame]) -> pd.DataFrame:
                 "n periods": len(returns), "mean (bp)": 10000 * mean,
                 "volatility (bp)": 10000 * volatility,
                 "worst 5% mean (bp)": 10000 * returns.nsmallest(tail_count).mean(),
-                "Sharpe": mean / volatility if volatility > 0 else np.nan,
             })
     return pd.DataFrame(rows)
 
@@ -296,6 +297,8 @@ def _calendar_contrasts(data, groups, reference, block, n, seed) -> pd.DataFrame
     return pd.DataFrame({
         "n nights": counts,
         "mean (bp)": 10000 * means,
+        "mean CI 95% low": 10000 * draws.quantile(0.025),
+        "mean CI 95% high": 10000 * draws.quantile(0.975),
         "gap (bp)": 10000 * (means - means[reference]),
         "CI 95% low": 10000 * gaps.quantile(0.025),
         "CI 95% high": 10000 * gaps.quantile(0.975),
@@ -326,3 +329,20 @@ def calendar_comparison(samples: dict[str, pd.DataFrame], block=21, n=1000, seed
             table["portfolio"] = name
             tables.append(table)
     return pd.concat(weekdays, ignore_index=True), pd.concat(holidays, ignore_index=True)
+
+
+def run_risk_study(study: pd.DataFrame, calendar: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Compute the duration, risk and calendar results from the same portfolios."""
+    samples = risk_samples(study, calendar)
+    summaries, contrasts = risk_type_analysis(samples)
+    results, predictions = duration_analysis(samples)
+    weekdays, holidays = calendar_comparison(samples)
+    return {
+        "summaries": summaries,
+        "contrasts": contrasts,
+        "results": results,
+        "predictions": predictions,
+        "profiles": risk_profiles(samples),
+        "weekdays": weekdays,
+        "holidays": holidays,
+    }
