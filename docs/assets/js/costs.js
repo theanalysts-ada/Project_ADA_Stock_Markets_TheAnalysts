@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         type: 'bar', orientation: 'h', name: 'Before costs', y, x: rows.map((row) => row.gross),
         marker: { color: NH.colors.night },
         customdata: rows.map((row) => row.spread),
-        hovertemplate: '%{y}: %{x:+.1f} bp per night before costs<br>median spread %{customdata:.1f} bp<extra></extra>',
+        hovertemplate: '%{y}: %{x:+.1f} bp per night before costs<br>mean spread paid %{customdata:.1f} bp<extra></extra>',
       };
       const after = {
         type: 'bar', orientation: 'h', name: 'After each stock pays its spread', y, x: rows.map((row) => row.net),

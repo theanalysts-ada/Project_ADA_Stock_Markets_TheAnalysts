@@ -6,7 +6,7 @@ suspects:
   - id: risk
     name: Risk
     state: verdict
-    stamp: Not guilty of the night
+    stamp: Not supported
   - id: news
     name: News
     state: verdict
@@ -18,11 +18,10 @@ suspects:
 
 # Red threads on the verdict board: pairs of card ids. Card ids are exhibit-a, exhibit-d, report,
 # exhibit-l, exhibit-m, exhibit-o, exhibit-k, risk, news and crowd.
-# The most traded stocks carry the gap (Part II), the identity parade (VII.1) and the witness (VII.3)
-# point to the crowd; news is an accomplice.
+# The most traded stocks carry the gap (Part II) and the identity parade (VII.1) point to the crowd;
+# news is an accomplice. The witness (VII.3) reads the close, not the crowd, so it has no thread.
 threads:
   - [report, news]
   - [report, crowd]
   - [exhibit-l, crowd]
   - [exhibit-l, news]
-  - [exhibit-o, crowd]
