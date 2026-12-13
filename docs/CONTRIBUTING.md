@@ -8,7 +8,8 @@ Each chapter is **one file** in `_includes/sections/`, so nobody edits someone e
 | The bet, the crime scene, has it stopped? | `bet.html`, `crime.html`, `stopped.html` | Sara |
 | Interrogation n°1, risk | `risk.html` | Omar |
 | Interrogation n°2, news | `news.html` | Ismail |
-| Interrogation n°3, the crowd (and the proof) | `crowd.html` | Rania, Majd |
+| Interrogation n°3, the crowd (Part V) | `crowd.html` | Rania |
+| The experiment, the confused tickers (Part VI, included by `crowd.html`) | `experiment.html` | Majd |
 | Act II opening, the identity parade, the witness | `act-verdict.html`, `lineup.html`, `witness.html` | Sara |
 | The price tag | `costs.html` | Rania |
 | Suspects board, verdict | `suspects.html`, `verdict.html` | together |

@@ -1,0 +1,11 @@
+{
+  "events": 346,
+  "pooled_score": "0.13",
+  "pooled_p": "0.20",
+  "without_ford": "−0.06",
+  "ford_score": "1.09",
+  "volume_pct": "9",
+  "volume_placebo_pct": "9",
+  "volume_p": "0.50",
+  "min_detectable": "0.49"
+}
