@@ -95,6 +95,8 @@ a:hover { color: #FFD08A; }
   color: var(--neutral);
 }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
+/* The way back to the 3D version, set apart from the chapter links. */
+.site-header .play-3d { padding: 2px 10px; border: 1px solid currentColor; border-radius: 4px; text-decoration: none; }
 
 .site-footer {
   padding-top: 24px;
