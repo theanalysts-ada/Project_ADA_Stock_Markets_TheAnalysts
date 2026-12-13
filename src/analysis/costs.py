@@ -101,7 +101,10 @@ def net_books(panel, scores, spreads):
 
 
 def picked_spreads(panel, scores, spreads):
-    """Median estimated spread of the stocks held by each strategy, in basis points (1 bp = 0.01 %).
+    """Estimated spread of the stocks held by each strategy, in basis points (1 bp = 0.01 %).
+
+    The median is the spread of a typical stock-night. The mean is what the strategy pays on average:
+    a few wide spreads raise it well above the median.
 
     Args:
         panel: Output of decision_panel.
@@ -109,12 +112,13 @@ def picked_spreads(panel, scores, spreads):
         spreads: Output of add_spread.
 
     Returns:
-        One row per strategy: median spread (bp) and share of stock-nights without an estimate (%).
+        One row per strategy: median and mean spread (bp) and share of stock-nights without an estimate (%).
     """
     cost = spreads[["ticker", "date", "spread"]].copy()
     cost["ticker"] = cost["ticker"].astype(str)
     rows = {}
     for name, d in picks(panel, scores).items():
         s = d.merge(cost, on=["ticker", "date"], how="left")["spread"]
-        rows[name] = {"median spread (bp)": 1e4 * s.median(), "no estimate (%)": 100 * s.isna().mean()}
+        rows[name] = {"median spread (bp)": 1e4 * s.median(), "mean spread (bp)": 1e4 * s.mean(),
+                      "no estimate (%)": 100 * s.isna().mean()}
     return pd.DataFrame(rows).T.round(1)

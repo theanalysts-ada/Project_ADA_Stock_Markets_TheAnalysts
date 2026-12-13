@@ -3,7 +3,7 @@
     {
       "strategy": "Every stock",
       "gross": 3.6,
-      "spread": 16.4,
+      "spread": 30.0,
       "net": -27.1,
       "net_low": -29.5,
       "net_high": -24.6
@@ -11,7 +11,7 @@
     {
       "strategy": "Quiet spikes",
       "gross": 18.6,
-      "spread": 19.2,
+      "spread": 41.4,
       "net": -24.4,
       "net_low": -27.7,
       "net_high": -21.8
@@ -19,7 +19,7 @@
     {
       "strategy": "Quiet spikes, large stocks",
       "gross": 2.5,
-      "spread": 7.0,
+      "spread": 19.7,
       "net": -18.4,
       "net_low": -29.2,
       "net_high": -12.3
@@ -27,7 +27,7 @@
     {
       "strategy": "Model's top 10 %",
       "gross": 34.9,
-      "spread": 19.5,
+      "spread": 39.8,
       "net": -5.2,
       "net_low": -7.5,
       "net_high": -3.3
@@ -35,7 +35,7 @@
     {
       "strategy": "Model's top 10 %, large stocks",
       "gross": 17.4,
-      "spread": 6.3,
+      "spread": 19.4,
       "net": -2.6,
       "net_low": -5.6,
       "net_high": -0.3

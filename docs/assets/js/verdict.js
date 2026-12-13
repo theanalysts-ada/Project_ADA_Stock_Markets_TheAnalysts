@@ -23,7 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const TOP = 8;  // the height chart goes from ×0 to ×8
   const body = '<svg viewBox="0 0 50 122" aria-hidden="true"><circle cx="25" cy="12" r="10"/>'
     + '<path d="M14 26h22a8 8 0 0 1 8 8v30a3 3 0 0 1-6 0v-26h-2v80a4 4 0 0 1-8 0v-46h-6v46a4 4 0 0 1-8 0v-80h-2v26a3 3 0 0 1-6 0v-30a8 8 0 0 1 8-8z"/></svg>';
-  const colour = { Crowd: 'crowd', 'Crowd, no 8-K': 'crowd', News: 'news' };
+  const colour = { Crowd: 'crowd', 'Crowd, no 8-K': 'crowd', News: 'news', Macro: 'news' };
+  const shown = { Macro: 'Macro (news)' };  // macro releases are tested with the news (Part IV)
   if (parade) {
     data().then(({ lineup }) => {
       const order = ['Crowd', 'Crowd, no 8-K', 'News', 'Risk', 'Macro', 'No suspect'];
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
       parade.innerHTML = `<div class="wall">${ticks}<span class="fair"></span>`
         + rows.map((s, i) => `<button type="button" class="suspect-col ${colour[s.suspect] || ''}" data-i="${i}">`
           + `<span class="value"></span><span class="figure">${body}</span></button>`).join('') + '</div>'
-        + '<div class="placards">' + rows.map((s) => `<span>${s.suspect}</span>`).join('') + '</div>';
+        + '<div class="placards">' + rows.map((s) => `<span>${shown[s.suspect] || s.suspect}</span>`).join('') + '</div>';
       const cols = Array.from(parade.querySelectorAll('.suspect-col'));
       let measure = 'gap';
       let picked = 0;
@@ -40,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const read = () => {
         const s = rows[picked];
         const what = measure === 'gap' ? 'of the night − day gap' : 'of the night return';
-        sheet.innerHTML = `<strong>${s.suspect}</strong> · ${s.nights.toFixed(1)}% of the stock-nights, `
+        sheet.innerHTML = `<strong>${shown[s.suspect] || s.suspect}</strong> · ${s.nights.toFixed(1)}% of the stock-nights, `
           + `${s[measure].toFixed(1)}% ${what}: ×${ratio(s).toFixed(1)} its fair share.`
           + (measure === 'gap' ? ` Gap earned: ${s.earned.toFixed(2)} points a year [${s.low.toFixed(2)}; ${s.high.toFixed(2)}].` : '');
         cols.forEach((c, i) => c.setAttribute('aria-pressed', i === picked));
@@ -50,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const r = ratio(s);
           cols[i].querySelector('.figure').style.height = Math.max(Math.min(r, TOP) / TOP * 100, 7) + '%';
           cols[i].querySelector('.value').textContent = '×' + r.toFixed(1);
-          cols[i].setAttribute('aria-label', `${s.suspect}: ×${r.toFixed(1)} its fair share`);
+          cols[i].setAttribute('aria-label', `${shown[s.suspect] || s.suspect}: ×${r.toFixed(1)} its fair share`);
         });
         read();
       };
