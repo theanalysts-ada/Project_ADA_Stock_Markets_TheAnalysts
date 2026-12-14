@@ -1,6 +1,9 @@
 # The Night Shift: who is stealing the day's returns?
 
-**Data story:** [link to the website](TODO-paste-the-GitHub-Pages-URL)
+**📖 Data story (main):** [read the investigation](https://theanalysts-ada.github.io/Project_ADA_Stock_Markets_TheAnalysts/)
+
+**🎮 Wanna play?** [Explore the case in 3D](https://theanalysts-ada.github.io/TheAnalysts3D/), an interactive version of the same story (bonus, the article above is the reference).
+
 **Results notebook:** [`results.ipynb`](results.ipynb)
 
 ## Abstract
@@ -61,8 +64,8 @@ To reproduce: `pip install -r requirements.txt`, download the Kaggle dataset int
 
 ## Contributions
 
-- **Sara:** TODO (e.g. the crime: overnight vs intraday measurement, data cleaning and shared sample, website structure).
-- **Omar:** TODO (e.g. the risk suspect, verdict ML model).
+- **Sara:** TODO (e.g. the crime: overnight vs intraday measurement, data cleaning and shared sample, 3D structure, verdict ML model).
+- **Omar:** TODO (e.g. the risk suspect, website structure).
 - **Ismail:** TODO (e.g. the news suspect, 8-K data collection and matching, verdict ML model).
 - **Rania:** the crowd suspect (abnormal volume, event study, Google Trends), trading-cost estimation (Corwin–Schultz spreads, net strategy returns), crowd and price-tag chapters of the website, code simplification and cleanup.
 - **Majd:** TODO (e.g. the confused tickers proof, FORD/F and ZOOM/ZM).
