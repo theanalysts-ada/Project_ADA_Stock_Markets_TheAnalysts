@@ -1,92 +1,68 @@
-# Who Makes Money While Wall Street Sleeps?
+# The Night Shift: who is stealing the day's returns?
+
+**Data story:** [link to the website](TODO-paste-the-GitHub-Pages-URL)
+**Results notebook:** [`results.ipynb`](results.ipynb)
 
 ## Abstract
 
-Buy an S&P 500 fund at every close and sell it at the next open: from 1998 to 2020, one dollar becomes \$4.74. Hold it only during the trading day, and it shrinks to 80 cents. So who makes money while Wall Street sleeps? We question three suspects: **risk**, whether longer nights are rewarded; **news**, whether the night gain comes from announcements made after the close; and **the crowd**, investors who rush into stocks that get attention, whether it pushes prices up overnight. But news and the crowd often come together, so they are hard to separate. We therefore use a natural experiment: tickers that investors mistake for famous ones receive the crowd's attention without any news of their own.
+Since the late 1990s, almost all of the US stock market's gains have come while the market is closed: between one day's close and the next day's open. During trading hours, returns are close to zero or even negative. We treat this as a crime scene. Using daily prices for thousands of US stocks and ETFs (1998–2020), we first measure the "crime": how much of the return happens overnight versus intraday, and whether it holds across stocks, sizes and years. We then interrogate three suspects. Is it a reward for the **risk** of holding stocks overnight? Is it **news**, since companies often publish important information after the close? Or is it the **crowd**, retail investors who pile in at the open when a stock gets attention? Two confused tickers (FORD/F and ZOOM/ZM) give us a natural experiment to test the crowd story. Finally, we ask whether the effect has stopped, whether a model can predict good nights, and whether anyone could actually profit once trading costs are paid.
 
-## Research Questions
+## Research questions
 
-1. **Crime:** do overnight returns beat intraday returns, even after cleaning and testing?
-2. **Risk:** do longer closures earn more overnight?
-3. **News:** do corporate disclosures cluster outside trading hours, and how much of the return gap persists away from observed releases?
-4. **Crowd:** does an attention spike bring an overnight gain, then an intraday loss?
-5. **Proof:** does a stock mistaken for a famous one gain more overnight after that company's attention spikes than after placebo spikes?
+1. **The crime.** How large is the overnight return compared with the intraday return, and is the gap stable across years, stock sizes and asset types?
+2. **Suspect 1: risk.** Can the overnight premium be explained as compensation for overnight risk (volatility, market exposure)?
+3. **Suspect 2: news.** Is the overnight return concentrated on nights with company news? We use **8-K filings**, the forms US companies must file with the SEC to announce important events (earnings, mergers, CEO changes).
+4. **Suspect 3: the crowd.** After a stock suddenly gets attention (a volume spike), is its next overnight return unusually high, and does the price give some of it back during the next day? This matters because if the day partly *undoes* the night, the crowd's buying at the open is a plausible cause of the pattern.
+5. **The proof.** When retail investors buy the wrong ticker by mistake (FORD instead of F, ZOOM instead of ZM), does the wrong stock show the same overnight pattern, even though nothing happened to the company?
+6. **The verdict.** Has the effect weakened recently? Can a model predict which nights will be good? And does any strategy survive realistic trading costs?
 
-## Proposed additional datasets
+## Data
 
-### Corporate disclosures (Part IV)
+- **Main dataset:** Kaggle *Stock Market Dataset* (daily Open, High, Low, Close, Adjusted Close and Volume for NASDAQ-listed stocks and ETFs). We use adjusted prices to remove splits and dividends from returns.
+- **SEC EDGAR 8-K filings:** filing dates per company, matched to tickers, used to separate spikes with and without news.
+- **Google Trends:** search interest for the confused tickers (FORD, ZOOM) and their companies.
+- **Market index (SPY):** used to remove market-wide moves from each stock's returns.
 
-[SEC Form 8-K](https://www.sec.gov/files/form8-k.pdf) is a current report that public companies use to disclose material events, including earnings. `scripts/collect_news.py` verifies ticker-to-issuer matches and retrieves filings from SEC EDGAR. Acceptance timestamps support night-versus-day comparisons from 2003. Filing dates support a longer quiet-day check.
-
-### Macroeconomic calendar (Part IV)
-
-We use SPY to compare returns around the jobs report, CPI, PPI, retail sales, GDP, and FOMC decisions. The expanded comparison covers 2003 through April 2020. The [release calendar notes](external/macro/README.md) document publication dates, source times, coverage, and cache regeneration.
-
-### NYSE trading calendar (Part III)
-
-`pandas_market_calendars` gives the historical schedule (holidays, early closes, daylight saving), hence the length of each night: **17.5 hours** on weekdays, about **66** over a weekend.
-
-### Google Trends (Part V, for P3)
-
-Tested with the unofficial `pytrends` on ten large companies: "*X* stock" works better than the company name, but daily data come only in short windows. We will use it for about 30 large companies, with abnormal volume as fallback.
+Cleaning: we remove illiquid stocks (liquidity filter), rows where the open equals the previous close or the close (stale prices), and keep a shared sample for all parts.
 
 ## Methods
 
-### Data handling (Part I)
+- **Overnight and intraday returns:** r_night = Open(t) / Close(t−1) − 1 and r_day = Close(t) / Open(t) − 1, using dividend-adjusted opens. Uncertainty is measured with a 21-day block bootstrap.
+- **Risk:** TODO (Omar, one or two sentences: regressions on volatility / market beta…).
+- **News:** TODO (Ismail, one or two sentences: matching 8-K dates to nights, comparing nights with and without filings…).
+- **Crowd (event study):** abnormal volume = today's volume / average volume of the previous 20 days; a spike is a ratio above 3 (2 and 5 as robustness checks). We follow returns from 5 days before to 5 days after each spike. Confidence intervals are clustered by date because many spikes happen on the same day. We repeat the study with market-adjusted returns, with and without an 8-K, and without dividends.
+- **Confused tickers:** TODO (Majd, one or two sentences: placebo comparison of the wrong ticker on the right ticker's spike days…).
+- **Verdict model:** a logistic regression predicts whether tomorrow's overnight return is positive from today's information (returns, abnormal volume, spikes, news, size). It is trained only on past years and tested on each following year (walk-forward, 2006–2020).
+- **Trading costs:** we estimate each stock's bid-ask spread from its daily high and low prices with the **Corwin–Schultz (2012)** estimator, averaged over 21 days. Net return of a night = (1 + gross return) × (1 − spread) − 1.
 
-Kaggle daily prices of **8,049** Nasdaq-traded stocks and ETFs (1962 to 2020, **28 million rows**), stored as typed Parquet (0.70 GB instead of 2.75 GB, loaded in about 3 seconds). Prices are adjusted for dividends, and each day is split into an **overnight** (close to open) and an **intraday** (open to close) return. From **1998**, the first year without missing opens, a **liquidity filter** uses previous-day values only (close of at least \$5, dollar volume above the bottom 20 % of its year). Foreign, leveraged and inverse ETFs are excluded.
+## Main results
 
-### The crime (Part II)
+- **Crime:** TODO (Sara: the key numbers).
+- **Risk:** TODO. **News:** TODO.
+- **Crowd:** after a volume spike, the next overnight return rises from about 0.07% to 0.15% (excess ≈ 0.08%, 311,113 spikes). The effect is strongest for spikes **without** news (0.16% at night, −0.10% the next day), and almost disappears when there is an 8-K. The crowd is our prime suspect.
+- **Confused tickers:** TODO (Majd).
+- **Verdict:** the model barely predicts good nights (AUC 0.518, above 0.5 in 13 of 15 test years). The best signal, quiet volume spikes, earns about 18.6 basis points per night before costs, but the estimated spread on those stocks is about 19.2 bp, so the strategy loses about 24 bp per night after costs. **The effect is real but too costly to exploit, which may explain why it has not disappeared.**
 
-We follow \$1 invested only overnight or only intraday and split the log return between the two halves, for SPY, portfolios, tickers, years and quality filters. The gap is tested with a night-indicator regression clustered by date and a 21-day block bootstrap.
+## Repository structure
 
-### Risk (Part III)
+```
+├── results.ipynb          # single notebook with all results
+├── src/
+│   ├── data/              # loading, cleaning, sample, Google Trends
+│   ├── features/          # returns, abnormal volume
+│   ├── analysis/          # crime, risk, news, crowd, confusion, witness (ML), costs
+│   └── visualization/     # plotting helpers
+├── scripts/               # export the data used by the website
+├── docs/                  # Jekyll website (data story)
+└── requirements.txt
+```
 
-We test two predictions: a return **per hour** (a weekend earning 3.7 times a weekday night) or **per closure**. We regress each overnight return on the closure length: per hour predicts a slope proportional to the mean, per closure a zero slope.
+To reproduce: `pip install -r requirements.txt`, download the Kaggle dataset into `data/`, then run `results.ipynb` from top to bottom.
 
-### News (Part IV)
+## Contributions
 
-We compare equal-weight overnight and intraday returns for verified issuers in the shared domestic sample. The primary quiet window excludes stock-days within two NYSE sessions of an observed filing. Gap intervals and paired changes use a 21-session block bootstrap. Price-only returns check the role of dividends. Date fixed effects with date and ticker clustering compare returns around overnight filings, and SPY macro regressions use HAC errors.
-
-In 2003–2020, 73.9% of observed Form 8-K filings arrived outside trading hours. An overnight earnings filing was associated with a 256 bp larger absolute move, with an imprecise signed-return estimate. The main covered-stock gap fell from 8.42% to 6.86% annualized after the corporate exclusion. The quiet gap's 95% interval includes zero, and its point estimate depends on the quality screen. Excluding tracked macro sessions left SPY's gap estimate broadly similar.
-
-The [integration guide](NEWS_INTEGRATION.md) shows how to join nullable corporate filing flags to attention spikes and confused-ticker events.
-
-### Crowd (Part V)
-
-A spike is a day with volume above three times its previous 20-day mean. An **event study** averages overnight and intraday returns over the five days around each spike, looking for the **hangover**, then repeats it at thresholds 2 and 5 to check it grows with attention.
-
-### Proof (Part VI)
-
-A stock mistaken for a famous company has no news of its own, so an overnight gain after that company's spikes points to the crowd. The famous case `ZOOM` / `ZM` is absent from our data, so we study a similar one, `FORD` (Forward Industries) and `F` (Ford Motor), against a **placebo** of 100 similar-size stocks.
-
-### Limitations
-
-- *Survivorship bias:* only securities listed in 2020.
-- *Daily data:* noisy opens for rarely traded names; effects lasting hours are invisible.
-- *Fragile significance:* the SPY gap depends on the method (clustered p = 0.073).
-- *Associations, not causes:* firms choose when to file, spikes often come with news, and the proof rests on one case.
-
-## Proposed timeline
-
-- 9–20 Nov: P3 analyses of each part start.
-- 20 Nov: P2 feedback, used to adjust the plan.
-- 21 Nov–4 Dec: P3 analyses completed; results frozen on 4 Dec.
-- 5–10 Dec: data story drafted (Jekyll), built as the investigation: crime, suspects, proof, verdict.
-- 11 Dec: office hour with the TA.
-- 12–17 Dec: final figures, notebook run end to end, code clean-up, README with contributions.
-- 18 Dec: P3 submission.
-
-## Organization within the team
-
-Each member carries out the P3 next steps of their part (see the notebook):
-
-- Sara: data pipeline and the crime (Parts I–II).
-- Omar: risk (Part III).
-- Ismail: news (Part IV).
-- Rania: crowd and Google Trends (Part V).
-- Majd: proof (Part VI) and code review.
-
-## Questions for TAs
-
-1. Given these limitations, some suspects may stay unresolved. Should we seek other suspects, or deepen our analyses?
+- **Sara:** TODO (e.g. the crime: overnight vs intraday measurement, data cleaning and shared sample, website structure).
+- **Omar:** TODO (e.g. the risk suspect, verdict ML model).
+- **Ismail:** TODO (e.g. the news suspect, 8-K data collection and matching, verdict ML model).
+- **Rania:** the crowd suspect (abnormal volume, event study, Google Trends), trading-cost estimation (Corwin–Schultz spreads, net strategy returns), crowd and price-tag chapters of the website, code simplification and cleanup.
+- **Majd:** TODO (e.g. the confused tickers proof, FORD/F and ZOOM/ZM).
