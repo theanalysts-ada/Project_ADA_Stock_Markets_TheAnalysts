@@ -16,6 +16,19 @@ def _interval_text(low: pd.Series, high: pd.Series, digits: int = 2) -> pd.Serie
     return "[" + low.round(digits).astype(str) + ", " + high.round(digits).astype(str) + "]"
 
 
+def closure_table(summaries: pd.DataFrame, contrasts: pd.DataFrame) -> pd.DataFrame:
+    """Show closure means and paired bootstrap differences from weekday nights."""
+    table = summaries[["portfolio", "night_type", "n nights", "mean (bp)"]].copy()
+    table["contrast"] = table["night_type"].astype(str) + " - Weekday"
+    table = table.merge(contrasts, on=["portfolio", "contrast"], how="left", validate="one_to_one")
+    table["95% CI for gap"] = _interval_text(table["CI 95% low"], table["CI 95% high"])
+    weekday = table["night_type"].eq("Weekday")
+    table.loc[weekday, "95% CI for gap"] = "Reference"
+    table.loc[weekday, "gap (bp)"] = 0.0
+    columns = ["n nights", "mean (bp)", "gap (bp)", "95% CI for gap"]
+    return table.set_index(["portfolio", "night_type"])[columns].round(2)
+
+
 def robustness_table(results: pd.DataFrame, filters: pd.DataFrame) -> pd.DataFrame:
     """Display full-period slopes and 95% intervals, one column per portfolio."""
     alternatives = filters.copy()
