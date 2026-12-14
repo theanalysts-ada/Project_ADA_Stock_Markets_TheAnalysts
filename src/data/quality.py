@@ -88,19 +88,6 @@ def suspicious_share_by_year(df: pd.DataFrame) -> pd.DataFrame:
     return flags.groupby([df["asset_type"], year], observed=True).mean()
 
 
-def flag_count_by_year(df: pd.DataFrame, flag: str) -> pd.Series:
-    """Number of observations raising one flag, per year.
-
-    Args:
-        df: Table from flag_suspicious.
-        flag: Name of the flag column.
-
-    Returns:
-        Number of flagged observations, indexed by year.
-    """
-    return df[flag].groupby(df["date"].dt.year.rename("year")).sum()
-
-
 def stale_share_by_liquidity(df: pd.DataFrame, start_year: int) -> pd.DataFrame:
     """Share of stale opens (%) by quintile of the previous day's dollar volume and by previous close.
 
@@ -126,48 +113,6 @@ def stale_share_by_liquidity(df: pd.DataFrame, start_year: int) -> pd.DataFrame:
     by_quintile.columns = [f"Q{q:.0f}" for q in by_quintile.columns]
     by_price = stale.groupby([asset, price], observed=True).mean().unstack()
     return (100 * pd.concat([by_quintile, by_price], axis=1)).round(1).rename_axis(index="asset_type")
-
-
-def splice_examples(df: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
-    """Describe the last price jump that defines the spliced history of some tickers.
-
-    Args:
-        df: Table from flag_suspicious.
-        tickers: Tickers to describe.
-
-    Returns:
-        One row per ticker: first date, date of the jump, close before and after it, and number of flagged rows.
-    """
-    rows = {}
-    for ticker in tickers:
-        t = df[df["ticker"] == ticker]
-        jump = t["date"][t["spliced_history"]].max()
-        after = t[t["date"] > jump].iloc[0]
-        rows[ticker] = {
-            "first date": t["date"].min().date(), "jump date": after["date"].date(),
-            "close before": float(t.loc[t["date"] == jump, "close"].iloc[0]), "close after": float(after["close"]),
-            "flagged rows": int(t["spliced_history"].sum()),
-        }
-    return pd.DataFrame.from_dict(rows, orient="index").round(2)
-
-
-def filter_summary(df: pd.DataFrame, start_year: int, filters: dict[str, list[str]] = FILTERS) -> pd.DataFrame:
-    """Rows kept by each quality filter.
-
-    Args:
-        df: Table from flag_suspicious.
-        start_year: First year of the study period.
-        filters: Filter name -> flags whose observations are removed.
-
-    Returns:
-        One row per filter: rows kept, and their share (%) of all rows and of the rows of the study period.
-    """
-    in_period = (df["date"].dt.year >= start_year).sum()
-    summary = {}
-    for name, flags in filters.items():
-        kept = keep_mask(df, start_year, flags).sum()
-        summary[name] = {"rows kept": kept, "% of all rows": 100 * kept / len(df), "% of study period": 100 * kept / in_period}
-    return pd.DataFrame.from_dict(summary, orient="index").round(1)
 
 
 def apply_quality_filter(df: pd.DataFrame, start_year: int, drop_flags: list[str]) -> pd.DataFrame:

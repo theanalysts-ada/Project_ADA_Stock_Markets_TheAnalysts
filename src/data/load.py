@@ -41,6 +41,7 @@ def build_prices(data_dir: Path = DATA_DIR, force: bool = False) -> None:
     clean.to_parquet(data_dir / PRICES_FILE, index=False)
     dropped.to_parquet(data_dir / DROPPED_FILE, index=False)
 
+
 def load_prices(tickers: list[str] | None = None, columns: list[str] | None = None, data_dir: Path = DATA_DIR) -> pd.DataFrame:
     """Load the processed price table shared by the whole team.
 
@@ -83,13 +84,8 @@ def read_all_csv(data_dir: Path) -> pd.DataFrame:
     Returns:
         Concatenated table, with ticker and asset_type stored as categories.
     """
-    frames = []
-    for path in (data_dir/"stocks").glob("*.csv"):
-        df = read_one_csv(path, "stock")
-        frames.append(df)
-    for path in (data_dir/"etfs").glob("*.csv"):
-        df = read_one_csv(path, "etf")
-        frames.append(df)
+    frames = [read_one_csv(path, asset) for asset, folder in [("stock", "stocks"), ("etf", "etfs")]
+              for path in (data_dir / folder).glob("*.csv")]
     df = pd.concat(frames, ignore_index=True)
     df["ticker"] = df["ticker"].astype("category")
     df["asset_type"] = df["asset_type"].astype("category")

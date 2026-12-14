@@ -1,16 +1,11 @@
 import numpy as np
 import pandas as pd
 
+from src.analysis.crime import block_means
+
 COSTS_BP = (0, 2, 5, 10, 20)  # cost per round trip, in basis points
 VERDICT_BOOKS = ("SPY", "Stocks, equal-weighted")
 SPLIT = "2009-01-01"  # Cliff, Cooper and Gulen published the anomaly in 2008
-
-
-def block_means(x, block=21, n=1000, seed=0):
-    """Means of n block-bootstrap samples of x (blocks of consecutive days, as in Part II)."""
-    starts = np.random.default_rng(seed).integers(0, len(x) - block + 1, size=(n, len(x) // block + 1))
-    idx = (starts[:, :, None] + np.arange(block)).reshape(n, -1)[:, :len(x)]
-    return x[idx].mean(axis=1)
 
 
 def gap_before_after(books, split=SPLIT):

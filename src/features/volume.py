@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 
 
 # 20 sessions approximate a trading month; 3x is a heuristic attention-spike cutoff.

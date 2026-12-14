@@ -17,9 +17,9 @@ import pandas as pd
 from sklearn.inspection import permutation_importance
 
 from scripts.export_costs_story import costs_studies, write_costs_story
-from src.analysis.crime import make_books, study_portfolios
 from src.analysis.trial import lineup, suspect_nights
-from src.analysis.verdict import VERDICT_BOOKS, block_means, break_even_costs, gap_before_after
+from src.analysis.crime import block_means, make_books, study_portfolios
+from src.analysis.verdict import VERDICT_BOOKS, break_even_costs, gap_before_after
 from src.analysis.witness import (CLUES, add_clues, boosted_witness, decision_inputs, decision_panel,
                                   night_and_day_after, night_auc, strategy_books, strategy_table, walk_forward)
 from src.config import STUDY_START_YEAR

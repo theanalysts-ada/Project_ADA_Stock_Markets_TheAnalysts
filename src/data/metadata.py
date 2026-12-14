@@ -5,47 +5,21 @@ import pandas as pd
 
 from src.config import DATA_DIR, META_FILE
 
-# Decode the listing codes supplied in the Nasdaq metadata file.
-EXCHANGES = {"A": "NYSE American", "N": "NYSE", "P": "NYSE Arca", "Q": "Nasdaq", "Z": "Cboe BZX"}
-MARKET_CATEGORIES = {"Q": "Global Select", "G": "Global Market", "S": "Capital Market"}
-FINANCIAL_STATUS = {"N": "Normal", "D": "Deficient", "E": "Delinquent", "H": "Deficient and delinquent"}
-
-
 def load_metadata(data_dir: Path = DATA_DIR) -> pd.DataFrame:
-    """Load the ticker metadata with readable column names and values.
+    """Load the ticker metadata.
 
     Args:
         data_dir: Folder containing symbols_valid_meta.csv.
 
     Returns:
-        One row per ticker: ticker (matches the CSV file names and prices.ticker),
-        security_name, is_etf, listing_exchange, market_category, financial_status.
-        Market category and financial status only exist for Nasdaq listings (NaN otherwise).
+        One row per ticker: ticker (matches the CSV file names and prices.ticker), security_name and is_etf.
     """
     meta = pd.read_csv(data_dir / META_FILE)
     return pd.DataFrame({
         "ticker": meta["NASDAQ Symbol"],
         "security_name": meta["Security Name"],
         "is_etf": meta["ETF"].eq("Y"),
-        "listing_exchange": meta["Listing Exchange"].map(EXCHANGES).astype("category"),
-        "market_category": meta["Market Category"].str.strip().map(MARKET_CATEGORIES).astype("category"),
-        "financial_status": meta["Financial Status"].map(FINANCIAL_STATUS).astype("category"),
     })
-
-
-def exchange_breakdown(meta: pd.DataFrame) -> pd.DataFrame:
-    """Count stocks and ETFs per listing exchange.
-
-    Args:
-        meta: Table returned by load_metadata.
-
-    Returns:
-        One row per exchange (plus a total row), columns stock, etf and total.
-    """
-    asset_type = meta["is_etf"].map({False: "stock", True: "etf"})
-    table = pd.crosstab(meta["listing_exchange"], asset_type, margins=True, margins_name="total")[["stock", "etf", "total"]]
-    order = table.drop(index="total").sort_values("total", ascending=False).index.tolist() + ["total"]
-    return table.loc[order].rename_axis(index="exchange", columns=None)
 
 
 # Name screen for ETFs exposed to markets outside the US: regions, countries,
@@ -136,29 +110,9 @@ def commodity_vol_etfs(meta: pd.DataFrame) -> pd.Series:
         Ticker series. Equity names that only share a substring, such as Goldman or miners, are kept.
     """
     name = meta["security_name"].fillna("").str.lower()
-    hit = meta["is_etf"] & name.str.contains("|".join(VOL_COMMODITY_KEYWORDS))
-    skip = name.str.contains("|".join(VOL_COMMODITY_EXCEPTIONS))
+    hit = meta["is_etf"] & name.str.contains(_any_of(VOL_COMMODITY_KEYWORDS))
+    skip = name.str.contains(_any_of(VOL_COMMODITY_EXCEPTIONS))
     return meta.loc[hit & ~skip, "ticker"]
-
-
-def etf_exclusion_counts(meta: pd.DataFrame) -> pd.DataFrame:
-    """Count ETFs excluded as foreign, leveraged/inverse, or both.
-
-    Args:
-        meta: Table returned by tag_special_etfs.
-
-    Returns:
-        One row per category, with the number of ETFs.
-    """
-    etf = meta[meta["is_etf"]]
-    both = etf["foreign_etf"] & etf["leveraged_etf"]
-    return pd.Series({
-        "all ETFs": len(etf),
-        "foreign": int(etf["foreign_etf"].sum()),
-        "leveraged / inverse": int(etf["leveraged_etf"].sum()),
-        "both": int(both.sum()),
-        "kept in the main analysis": int((~etf["foreign_etf"] & ~etf["leveraged_etf"]).sum()),
-    }).rename("ETFs").to_frame()
 
 
 def exclude_special_etfs(df: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:

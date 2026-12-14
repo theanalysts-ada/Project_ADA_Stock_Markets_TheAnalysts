@@ -8,7 +8,8 @@ from sklearn.preprocessing import StandardScaler
 
 from src.analysis.macro import macro_flags, place_events
 from src.analysis.news_study import news_inputs
-from src.analysis.verdict import COSTS_BP, block_means
+from src.analysis.crime import block_means
+from src.analysis.verdict import COSTS_BP
 from src.data.macro import news_release_calendar
 from src.data.sample import foreign_stocks
 from src.features.volume import abnormal_volume
