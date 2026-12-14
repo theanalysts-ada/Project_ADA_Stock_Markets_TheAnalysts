@@ -1,5 +1,6 @@
 import pandas as pd
 
+from src.analysis.risk import MAIN_SPEC
 from src.features.calendar import night_calendar_summary
 
 
@@ -17,19 +18,16 @@ def _interval_text(low: pd.Series, high: pd.Series, digits: int = 2) -> pd.Serie
 
 def robustness_table(results: pd.DataFrame, filters: pd.DataFrame) -> pd.DataFrame:
     """Display full-period slopes and 95% intervals, one column per portfolio."""
-    checks = results.copy()
     alternatives = filters.copy()
     alternatives["specification"] = alternatives["filter"].replace({
         "stale": "Stale-open filter", "light": "Light filter",
     })
-    shown = checks
-    if not alternatives.empty:
-        shown = pd.concat([checks, alternatives], ignore_index=True)
+    shown = pd.concat([results, alternatives], ignore_index=True)
     shown["slope [95% CI]"] = (
         shown["beta (bp/hour)"].round(3).astype(str) + " "
         + _interval_text(shown["CI 95% low"], shown["CI 95% high"], digits=3)
     )
-    order = ["Main, 21-session blocks", "5-session blocks", "63-session blocks", "Include exceptional full-day closures",
+    order = [MAIN_SPEC, "5-session blocks", "63-session blocks", "Include exceptional full-day closures",
              "Stale-open filter", "Light filter"]
     table = shown.pivot(index="specification", columns="portfolio", values="slope [95% CI]")
     return table.reindex(index=order, columns=results["portfolio"].unique())

@@ -2,6 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from src.analysis.risk import MAIN_SPEC, REFERENCE_NIGHT_HOURS
+
 # Figure sizes, fonts, offsets and rounding below are display choices only.
 # Use consistent colors for night/day returns, buy-and-hold, stocks and ETFs.
 NIGHT = "#1f3a68"
@@ -252,7 +254,7 @@ def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame
 
         # Read the baseline model coefficients and their bootstrap intervals.
         main = results.loc[(results["portfolio"] == name)
-                           & (results["specification"] == "Main, 21-session blocks")].iloc[0]
+                           & (results["specification"] == MAIN_SPEC)].iloc[0]
         slope = main["beta (bp/hour)"]
         low, high = main["CI 95% low"], main["CI 95% high"]
         mu = main["mu (bp/night)"]
@@ -261,7 +263,7 @@ def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame
         # Format beta and mu with their intervals and display them inside the panel.
         coefficient_label = (
             f"Beta = {slope:+.3f} [{low:+.3f}, {high:+.3f}] bp/hour\n"
-            f"Mu (17.5 h) = {mu:+.2f} [{mu_low:+.2f}, {mu_high:+.2f}] bp/night"
+            f"Mu ({REFERENCE_NIGHT_HOURS} h) = {mu:+.2f} [{mu_low:+.2f}, {mu_high:+.2f}] bp/night"
         )
         ax.text(0.97, 0.06, coefficient_label,
                 transform=ax.transAxes, ha="right", va="bottom", fontsize=10,
@@ -283,6 +285,8 @@ def plot_weekday_means(weekdays: pd.DataFrame) -> plt.Figure:
     names = weekdays["portfolio"].unique()
     x = np.arange(len(groups))
     width = 0.72 / len(names)
+    marker_half_width = width * 0.3
+    cap_half_width = width / 7
     colors = [STOCK, DAY, ETF, NIGHT]
     fig, ax = plt.subplots(figsize=(9, 4.5))
 
@@ -290,16 +294,17 @@ def plot_weekday_means(weekdays: pd.DataFrame) -> plt.Figure:
         table = weekdays.loc[weekdays["portfolio"] == name].set_index("group").reindex(groups)
         positions = x + (i - (len(names) - 1) / 2) * width
         low, high = table["mean CI 95% low"], table["mean CI 95% high"]
-        ax.hlines(table["mean (bp)"], positions - width * 0.3, positions + width * 0.3,
+        ax.hlines(table["mean (bp)"], positions - marker_half_width, positions + marker_half_width,
                   color=colors[i], lw=4, label=name, zorder=4)
-        ax.vlines(positions, low, high, color="#262626", lw=1.2, zorder=3)
-        ax.hlines(low, positions - width / 7, positions + width / 7, color="#262626", lw=1.2, zorder=3)
-        ax.hlines(high, positions - width / 7, positions + width / 7, color="#262626", lw=1.2, zorder=3)
+        interval_style = {"color": "#262626", "lw": 1.2, "zorder": 3}
+        ax.vlines(positions, low, high, **interval_style)
+        for bound in (low, high):
+            ax.hlines(bound, positions - cap_half_width, positions + cap_half_width, **interval_style)
 
     ax.axhline(0, color=BUY_HOLD, ls="--", lw=1)
     ax.grid(False, axis="x")
     ax.set(xticks=x, xticklabels=groups, ylabel="Mean overnight return (bp)",
-           title="Mean returns on 17.5-hour nights with 95 % block-bootstrap intervals")
+           title=f"Mean returns on {REFERENCE_NIGHT_HOURS}-hour nights with 95 % block-bootstrap intervals")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=len(names))
     fig.tight_layout()
     return fig

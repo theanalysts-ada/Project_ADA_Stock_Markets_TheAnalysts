@@ -10,15 +10,8 @@ from src.features.calendar import study_night_calendar
 from src.features.returns import add_dollar_volume, add_price_night, add_returns
 
 
-def main():
-    prices = flag_suspicious(add_dollar_volume(add_price_night(add_returns(load_prices()))))
-    study = study_sample(prices, tag_special_etfs(load_metadata()))
-    calendar = study_night_calendar(prices, start_year=STUDY_START_YEAR)
-    samples = risk_samples(study, calendar)
-    summaries, contrasts = risk_type_analysis(samples)
-    profiles = risk_profiles(samples)
-
-    # Keep the interval for the paired difference separate from the two mean intervals.
+def _closure_exhibit(summaries, contrasts):
+    """Combine closure means with the paired weekend gap for each portfolio."""
     weekends = contrasts.loc[contrasts["contrast"] == "Weekend - Weekday"].set_index("portfolio")
     portfolios = {}
     for name, rows in summaries.groupby("portfolio", sort=False):
@@ -33,15 +26,36 @@ def main():
             "low": round(gap["CI 95% low"], 2),
             "high": round(gap["CI 95% high"], 2),
         }
+    return portfolios
 
-    stocks = profiles.loc[profiles["portfolio"] == "Stocks, equal-weighted"].set_index("period")
+
+def _risk_exhibit(stocks):
+    """Keep the chart order and units used in the equal-weighted stock comparison."""
     periods = stocks.loc[["Intraday", "Overnight", "Weekday", "Weekend"]]
     returns = periods[["mean (bp)", "worst 5% mean (bp)"]].rename(
         columns={"mean (bp)": "mean", "worst 5% mean (bp)": "worst"}
-    ).round(2)
+    )
+    return returns.round(2).to_dict("index")
+
+
+def main():
+    """Build the two exhibits and the figures quoted in the Risk chapter."""
+    prices = add_returns(load_prices())
+    prices = add_dollar_volume(add_price_night(prices))
+    prices = flag_suspicious(prices)
+    study = study_sample(prices, tag_special_etfs(load_metadata()))
+    calendar = study_night_calendar(prices, start_year=STUDY_START_YEAR)
+    samples = risk_samples(study, calendar)
+
+    summaries, contrasts = risk_type_analysis(samples)
+    portfolios = _closure_exhibit(summaries, contrasts)
+    profiles = risk_profiles(samples)
+    stocks = profiles.loc[profiles["portfolio"] == "Stocks, equal-weighted"].set_index("period")
+
     docs = ROOT_DIR / "docs"
     write_json(docs / "assets/data/risk/exhibits.json", {
-        "portfolios": portfolios, "returns": returns.to_dict("index"),
+        "portfolios": portfolios,
+        "returns": _risk_exhibit(stocks),
     })
     write_json(docs / "_data/risk.json", {
         "portfolios": list(portfolios),
