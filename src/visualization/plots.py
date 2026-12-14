@@ -72,55 +72,6 @@ def plot_suspicious_share(share: pd.DataFrame, etf_start: int = 1993) -> plt.Fig
     return fig
 
 
-def plot_return_distributions(df: pd.DataFrame, limit: float = 20) -> plt.Figure:
-    """Figure D2: distributions of overnight vs intraday returns, stocks and ETFs.
-
-    Args:
-        df: Table with asset_type, r_night and r_day.
-        limit: Returns are shown between -limit % and +limit %.
-
-    Returns:
-        The figure.
-    """
-    # 200 bins within +/-20% by default make the central distribution readable.
-    bins = np.linspace(-limit, limit, 201)
-    fig, axes = plt.subplots(1, 2, sharey=True, figsize=(13, 4.5))
-    for ax, asset, title in zip(axes, ["stock", "etf"], ["Stocks", "ETFs"]):
-        subset = df[df["asset_type"] == asset]
-        for column, label, color in [("r_night", "Overnight", NIGHT), ("r_day", "Intraday", DAY)]:
-            r = 100 * subset[column].dropna()
-            ax.hist(r, bins=bins, weights=np.full(len(r), 100 / len(r)), histtype="step", lw=1.5, color=color, label=label)
-        ax.set(title=title, yscale="log", xlabel="Daily return (%)")
-    axes[0].set_ylabel("Share of observations (%, log scale)")
-    axes[1].legend()
-    fig.suptitle("Distributions of overnight and intraday returns")
-    return fig
-
-
-def plot_volume_distribution(df: pd.DataFrame) -> plt.Figure:
-    """Figure D3: distribution of daily dollar volume (log scale), stocks vs ETFs.
-
-    Args:
-        df: Table with asset_type and dollar_volume.
-
-    Returns:
-        The figure.
-    """
-    # 80 logarithmic bins cover $100 to $1 trillion across very different liquidity levels.
-    bins = np.logspace(2, 12, 81)
-    fig, ax = plt.subplots()
-    for asset, label, color in [("stock", "Stocks", STOCK), ("etf", "ETFs", ETF)]:
-        dollar = df.loc[df["asset_type"] == asset, "dollar_volume"].to_numpy(dtype="float64")
-        zero_share = 100 * np.mean(dollar == 0)
-        positive = dollar[dollar > 0]
-        ax.hist(positive, bins=bins, weights=np.full(len(positive), 100 / len(dollar)), histtype="step", lw=1.5,
-                color=color, label=f"{label}: {zero_share:.1f} % zero-volume days (not shown)")
-    ax.set(xscale="log", title="Distribution of daily dollar volume",
-           xlabel="Dollar volume (close × shares, log scale)", ylabel="Share of observations (%)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2, fontsize=10)
-    return fig
-
-
 # Reference dates used to locate the dot-com, 2008 and COVID episodes on wealth plots.
 CRISES = (
     (pd.Timestamp("2000-03-24"), "2000 dot-com"),
@@ -268,39 +219,6 @@ def _portfolio_grid(names: pd.Index) -> tuple[plt.Figure, np.ndarray]:
     for ax in axes.flat[len(names):]:
         ax.set_visible(False)
     return fig, axes
-
-
-def plot_risk_by_night_type(summaries: pd.DataFrame) -> plt.Figure:
-    """Mean overnight returns and bootstrap intervals by ordinary closure type.
-
-    Args:
-        summaries: Summary table returned by risk_type_analysis (returns in bp).
-
-    Returns:
-        One panel per portfolio, with returns and 95 % intervals in basis points per night.
-    """
-    names = summaries["portfolio"].unique()
-    fig, axes = _portfolio_grid(names)
-    labels = {"Long weekend": "Long\nweekend", "Midweek holiday": "Midweek\nholiday"}
-    for ax, name in zip(axes.flat, names):
-        table = summaries.loc[(summaries["portfolio"] == name) & (summaries["night_type"] != "Exceptional closure")]
-        table = table.sort_values("mean hours")
-        x = table["mean hours"].to_numpy()
-        color = STOCK if name.startswith("Stocks") else ETF
-        low, high = table["CI 95% low"], table["CI 95% high"]
-        ax.vlines(x, low, high, color=color, lw=1.5)
-        ax.hlines(low, x - 1, x + 1, color=color, lw=1.5)
-        ax.hlines(high, x - 1, x + 1, color=color, lw=1.5)
-        ax.scatter(x, table["mean (bp)"], color=color, zorder=3)
-        ticks = [f"{hours:.1f}\n{labels.get(kind, kind)}" for kind, hours in zip(table["night_type"], x)]
-        ax.axhline(0, color=BUY_HOLD, ls="--", lw=1)
-        ax.set(xticks=x, xticklabels=ticks, title=name, xlabel="Mean closure duration (hours)")
-        ax.tick_params(axis="x", labelsize=10, labelbottom=True)
-    for ax in axes[:, 0]:
-        ax.set_ylabel("Mean overnight return (bp per night)")
-    fig.suptitle("Do longer market closures earn more? 95 % block-bootstrap intervals")
-    fig.tight_layout()
-    return fig
 
 
 def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame, results: pd.DataFrame) -> plt.Figure:

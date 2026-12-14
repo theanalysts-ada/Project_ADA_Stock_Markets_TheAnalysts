@@ -15,15 +15,6 @@ def _interval_text(low: pd.Series, high: pd.Series, digits: int = 2) -> pd.Serie
     return "[" + low.round(digits).astype(str) + ", " + high.round(digits).astype(str) + "]"
 
 
-def contrast_table(contrasts: pd.DataFrame) -> pd.DataFrame:
-    """Show routine closures against weekday nights, in basis points."""
-    routine = contrasts["contrast"] != "Exceptional closure - Weekday"
-    shown = contrasts.loc[routine].copy()
-    shown["gap (bp)"] = shown["gap (bp)"].round(2)
-    shown["95% CI"] = _interval_text(shown["CI 95% low"], shown["CI 95% high"])
-    return shown[["portfolio", "contrast", "gap (bp)", "95% CI"]]
-
-
 def robustness_table(results: pd.DataFrame, filters: pd.DataFrame) -> pd.DataFrame:
     """Display full-period slopes and 95% intervals, one column per portfolio."""
     checks = results.copy()

@@ -33,21 +33,6 @@ def load_metadata(data_dir: Path = DATA_DIR) -> pd.DataFrame:
     })
 
 
-def exchange_breakdown(meta: pd.DataFrame) -> pd.DataFrame:
-    """Count stocks and ETFs per listing exchange.
-
-    Args:
-        meta: Table returned by load_metadata.
-
-    Returns:
-        One row per exchange (plus a total row), columns stock, etf and total.
-    """
-    asset_type = meta["is_etf"].map({False: "stock", True: "etf"})
-    table = pd.crosstab(meta["listing_exchange"], asset_type, margins=True, margins_name="total")[["stock", "etf", "total"]]
-    order = table.drop(index="total").sort_values("total", ascending=False).index.tolist() + ["total"]
-    return table.loc[order].rename_axis(index="exchange", columns=None)
-
-
 # Name screen for ETFs exposed to markets outside the US: regions, countries,
 # "outside the US" wording, global funds and foreign currencies.
 FOREIGN_KEYWORDS = (
@@ -139,26 +124,6 @@ def commodity_vol_etfs(meta: pd.DataFrame) -> pd.Series:
     hit = meta["is_etf"] & name.str.contains("|".join(VOL_COMMODITY_KEYWORDS))
     skip = name.str.contains("|".join(VOL_COMMODITY_EXCEPTIONS))
     return meta.loc[hit & ~skip, "ticker"]
-
-
-def etf_exclusion_counts(meta: pd.DataFrame) -> pd.DataFrame:
-    """Count ETFs excluded as foreign, leveraged/inverse, or both.
-
-    Args:
-        meta: Table returned by tag_special_etfs.
-
-    Returns:
-        One row per category, with the number of ETFs.
-    """
-    etf = meta[meta["is_etf"]]
-    both = etf["foreign_etf"] & etf["leveraged_etf"]
-    return pd.Series({
-        "all ETFs": len(etf),
-        "foreign": int(etf["foreign_etf"].sum()),
-        "leveraged / inverse": int(etf["leveraged_etf"].sum()),
-        "both": int(both.sum()),
-        "kept in the main analysis": int((~etf["foreign_etf"] & ~etf["leveraged_etf"]).sum()),
-    }).rename("ETFs").to_frame()
 
 
 def exclude_special_etfs(df: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
