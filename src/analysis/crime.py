@@ -12,20 +12,19 @@ from src.features.returns import (
 
 
 # Return units: x100 for %, x10000 for bp; rounding only controls displayed precision.
-def ticker_wealth(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
-    """Night-only, day-only and buy-and-hold wealth of $1 for one ticker.
+def strategy_paths(pair: pd.DataFrame) -> pd.DataFrame:
+    """Night-only, day-only and buy-and-hold wealth of $1 from a daily return table.
 
     The three paths use the same dates: a day is kept only when both r_night and r_day are observed.
     Buy-and-hold compounds (1 + r_night) × (1 + r_day) each day.
 
     Args:
-        df: Table with ticker, date, r_night and r_day.
-        ticker: Ticker to keep.
+        pair: Table with date, r_night and r_day (one ticker, or a portfolio).
 
     Returns:
         One row per date, columns night, day and buy_hold.
     """
-    pair = df.loc[df["ticker"] == ticker, ["date", "r_night", "r_day"]].dropna()
+    pair = pair[["date", "r_night", "r_day"]].dropna()
     return pd.DataFrame({
         "date": pair["date"].to_numpy(),
         "night": cumulative_wealth(pair["r_night"]).to_numpy(),
@@ -34,18 +33,17 @@ def ticker_wealth(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
     })
 
 
-def crime_headline(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
-    """Headline numbers of the night / day / buy-and-hold strategies for one ticker.
+def strategy_headline(pair: pd.DataFrame) -> pd.DataFrame:
+    """Headline numbers of the night / day / buy-and-hold strategies from a daily return table.
 
     Args:
-        df: Table with ticker, date, r_night and r_day.
-        ticker: Ticker to keep.
+        pair: Table with date, r_night and r_day (one ticker, or a portfolio).
 
     Returns:
         One row per strategy: first and last date, number of days, final value of $1,
         annualised mean return (252 × daily mean, %) and share of the total log return (%).
     """
-    pair = df.loc[df["ticker"] == ticker, ["date", "r_night", "r_day"]].dropna().astype({"r_night": "float64", "r_day": "float64"})
+    pair = pair[["date", "r_night", "r_day"]].dropna().astype({"r_night": "float64", "r_day": "float64"})
     night, day = pair["r_night"], pair["r_day"]
     hold = (1 + night) * (1 + day) - 1
     lr_night, lr_day = np.log1p(night), np.log1p(day)
@@ -65,25 +63,14 @@ def crime_headline(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
     return pd.DataFrame.from_dict(rows, orient="index").round(2)
 
 
-def strategy_paths(pair: pd.DataFrame) -> pd.DataFrame:
-    """Night-only, day-only and buy-and-hold wealth of $1 from a daily return table.
-
-    Args:
-        pair: Table with date, r_night and r_day (e.g. portfolio_returns reset_index).
-
-    Returns:
-        One row per date, columns night, day and buy_hold.
-    """
-    pair = pair[["date", "r_night", "r_day"]].dropna()
-    dummy = pair.assign(ticker="portfolio")
-    return ticker_wealth(dummy, "portfolio")
+def ticker_wealth(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
+    """strategy_paths for one ticker of a price table."""
+    return strategy_paths(df[df["ticker"] == ticker])
 
 
-def strategy_headline(pair: pd.DataFrame) -> pd.DataFrame:
-    """Headline numbers from a daily return table (same columns as crime_headline)."""
-    pair = pair[["date", "r_night", "r_day"]].dropna()
-    dummy = pair.assign(ticker="portfolio")
-    return crime_headline(dummy, "portfolio")
+def crime_headline(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
+    """strategy_headline for one ticker of a price table."""
+    return strategy_headline(df[df["ticker"] == ticker])
 
 
 # Require about one trading year before reporting a ticker-level mean.
@@ -141,10 +128,7 @@ def portfolio_paths(portfolios: dict[str, pd.DataFrame], names: list[str] | None
 
 def portfolio_headlines(portfolios: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Stack strategy_headline for each portfolio."""
-    tables = {}
-    for name, pair in portfolios.items():
-        tables[name] = strategy_headline(pair)
-    return pd.concat(tables, names=["portfolio", "strategy"])
+    return pd.concat({name: strategy_headline(pair) for name, pair in portfolios.items()}, names=["portfolio", "strategy"])
 
 
 def night_day_gap_by_ticker(df: pd.DataFrame, min_obs: int = MIN_OBS) -> pd.DataFrame:
@@ -256,6 +240,13 @@ def night_indicator_regression(df: pd.DataFrame, log: bool = False) -> pd.DataFr
 
 
 # 21 sessions ~ one trading month; 1000 draws balance precision and runtime; seed=0 fixes the draws.
+def block_means(x: np.ndarray, block: int = 21, n: int = 1000, seed: int = 0) -> np.ndarray:
+    """Means of n block-bootstrap samples of x: blocks of consecutive days, drawn at random and glued together."""
+    starts = np.random.default_rng(seed).integers(0, len(x) - block + 1, size=(n, -(-len(x) // block)))
+    idx = (starts[:, :, None] + np.arange(block)).reshape(n, -1)[:, :len(x)]
+    return x[idx].mean(axis=1)
+
+
 def block_bootstrap_ci(diff: pd.Series, block: int = 21, n: int = 1000, seed: int = 0) -> pd.DataFrame:
     """Block-bootstrap 95 % CI for the mean of a daily night − day series.
 
@@ -268,17 +259,9 @@ def block_bootstrap_ci(diff: pd.Series, block: int = 21, n: int = 1000, seed: in
     Returns:
         Mean (daily and annualised, %) and the 95 % percentile interval (annualised, %).
     """
-    rng = np.random.default_rng(seed)
     x = diff.dropna().astype("float64").to_numpy()
-    n_obs = len(x)
-    n_blocks = int(np.ceil(n_obs / block))
-    means = np.empty(n)
-    for i in range(n):
-        starts = rng.integers(0, n_obs - block + 1, size=n_blocks)
-        sample = np.concatenate([x[s:s + block] for s in starts])[:n_obs]
-        means[i] = sample.mean()
     # Leave 2.5% in each tail for a central 95% bootstrap interval.
-    lo, hi = np.percentile(means, [2.5, 97.5])
+    lo, hi = np.percentile(block_means(x, block, n, seed), [2.5, 97.5])
     return pd.DataFrame([{
         "block": block,
         "resamples": n,
