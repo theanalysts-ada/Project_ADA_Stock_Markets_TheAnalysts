@@ -10,12 +10,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const draw = () => {
         const selected = portfolios[portfolio.value];
         const rows = selected.closures;
-        const direction = selected.gap < 0 ? 'less' : 'more';
-        gap.textContent = `A weekend earns ${Math.abs(selected.gap).toFixed(2)} bp ${direction} than a weeknight on average. The 95% interval for the difference runs from ${selected.low.toFixed(2)} to ${selected.high.toFixed(2)} bp and includes zero.`;
+        const labels = rows.map((row) => `${row.label}<br>${row.hours.toFixed(1)} h`);
+        const weekend = rows.findIndex((row) => row.label === 'Weekend');
+        const observed = rows[weekend].mean;
+        const expected = selected.weekend_if_hourly;
+        gap.textContent = `At the weeknight rate, a weekend would earn ${expected.toFixed(2)} bp. It earned ${observed.toFixed(2)} bp on average. `
+          + `The difference between weekends and weeknights was ${selected.gap.toFixed(2)} bp `
+          + `(95% interval from ${selected.low.toFixed(2)} to ${selected.high.toFixed(2)} bp).`;
         return Plotly.react(el, [{
           type: 'scatter', mode: 'markers',
           x: rows.map((row) => row.mean),
-          y: rows.map((row) => `${row.label}<br>${row.hours.toFixed(1)} h`),
+          y: labels,
           marker: { color: NH.colors.night, size: 11 },
           error_x: {
             type: 'data', symmetric: false, color: NH.colors.night, thickness: 1.5,
@@ -24,8 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           customdata: rows.map((row) => [row.count, row.low, row.high]),
           hovertemplate: '%{x:.2f} bp over %{customdata[0]:,} nights<br>95% interval [%{customdata[1]:.2f}, %{customdata[2]:.2f}]<extra></extra>',
+        }, {
+          type: 'scatter', mode: 'markers',
+          x: [expected], y: [labels[weekend]],
+          marker: { symbol: 'diamond-open', color: NH.colors.neutral, size: 13, line: { width: 2 } },
+          hovertemplate: 'Weekend at the weeknight rate<br>%{x:.2f} bp<extra></extra>',
         }], NH.layout({
-          height: 330,
+          height: 330, showlegend: false,
           xaxis: { title: { text: 'Mean return (bp)' }, fixedrange: true },
           yaxis: { autorange: 'reversed', showgrid: false, fixedrange: true },
         }), NH.config);

@@ -20,7 +20,12 @@ def _closure_exhibit(summaries, contrasts):
             "night_type": "label", "mean hours": "hours", "n nights": "count",
             "mean (bp)": "mean", "CI 95% low": "low", "CI 95% high": "high",
         })
+        # Scale the observed weeknight mean by elapsed hours before rounding.
+        by_type = closures.set_index("label")
+        weekday = by_type.loc["Weekday"]
+        hourly_rate = weekday["mean"] / weekday["hours"]
         portfolios[name] = {
+            "weekend_if_hourly": round(hourly_rate * by_type.at["Weekend", "hours"], 2),
             "closures": closures.drop(columns="portfolio").round(2).to_dict("records"),
             "gap": round(gap["gap (bp)"], 2),
             "low": round(gap["CI 95% low"], 2),
