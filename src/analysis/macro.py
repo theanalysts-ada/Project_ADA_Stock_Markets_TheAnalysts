@@ -32,8 +32,6 @@ def macro_flags(placed: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFrame:
     return flags
 
 
-# Five HAC lags allow dependence over roughly one trading week; a modelling choice.
-# Five HAC lags allow dependence over roughly one trading week; a modelling choice.
 def expanded_macro_flags(placed: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFrame:
     """Per-release and union indicators on the full NYSE session grid."""
     flags = windows[["date"]].copy()
@@ -50,7 +48,9 @@ def expanded_macro_flags(placed: pd.DataFrame, windows: pd.DataFrame) -> pd.Data
     return flags
 
 
+# Five HAC lags allow dependence over roughly one trading week; a modelling choice.
 def _hac_rows(y: pd.Series, x: pd.DataFrame, maxlags: int = 5) -> list[dict]:
+    """Regress y (in bp) on the event flags x with HAC errors: one row per event with its difference, CI and p-value."""
     x = x.loc[:, x.any() & ~x.all()]
     fit = sm.OLS(1e4 * y.astype(float), sm.add_constant(x.astype(float))).fit(
         cov_type="HAC", cov_kwds={"maxlags": maxlags},

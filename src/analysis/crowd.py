@@ -1,4 +1,3 @@
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -97,7 +96,7 @@ def event_study(df, window=5, start_year=STUDY_START_YEAR, drop_flags=None, even
 
     Returns:
         A table with, for each day and each return type: mean, median, 95% CI clustered by date
-        (ci95), the usual 95% CI that treats events as independent (ci95_iid) and the number of events.
+        (ci95) and the number of events.
     """
     df = df.sort_values(["ticker", "date"]).reset_index(drop=True)
 
@@ -128,7 +127,6 @@ def event_study(df, window=5, start_year=STUDY_START_YEAR, drop_flags=None, even
                 "median": values.median(),
                 "ci95": clustered_ci95(values, event_dates[values.index]),
                 # 1.96 is the standard-normal cutoff for an approximate two-sided 95% interval.
-                "ci95_iid": 1.96 * values.std() / np.sqrt(len(values)),
                 "n": len(values),
             })
     return pd.DataFrame(results)
@@ -157,34 +155,3 @@ def hangover_table(results):
         row["events"] = int(res.loc[(res["day"] == 1) & (res["return"] == "r_night"), "n"].iloc[0])
         rows[name] = row
     return pd.DataFrame.from_dict(rows, orient="index").round(3)
-
-
-def plot_event_study(res, stat="mean", title=None):
-    """Plot the night and day returns around spikes.
-
-    Args:
-        res: Output of event_study.
-        stat: "mean" (with 95% confidence intervals clustered by date) or "median".
-        title: Plot title.
-
-    Returns:
-        The figure.
-    """
-    night = res[res["return"] == "r_night"]
-    day = res[res["return"] == "r_day"]
-
-    fig, ax = plt.subplots(figsize=(8, 4))
-    if stat == "mean":
-        ax.errorbar(night["day"], night["mean"] * 100, yerr=night["ci95"] * 100, marker="o", capsize=3, label="Night")
-        ax.errorbar(day["day"], day["mean"] * 100, yerr=day["ci95"] * 100, marker="o", capsize=3, label="Day")
-    else:
-        ax.plot(night["day"], night["median"] * 100, marker="o", label="Night")
-        ax.plot(day["day"], day["median"] * 100, marker="o", label="Day")
-
-    ax.axhline(0, color="grey")
-    ax.axvline(0, color="grey", linestyle="--")
-    ax.set_xlabel("Days relative to the volume spike")
-    ax.set_ylabel(stat + " return (%)")
-    ax.set_title(title)
-    ax.legend()
-    return fig

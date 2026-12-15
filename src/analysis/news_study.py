@@ -34,10 +34,12 @@ def news_inputs(end: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataF
 
 
 def _quiet_only(books: dict) -> dict:
+    """Keep the books that do not exclude macro releases."""
     return {name: book for name, book in books.items() if name not in {"Exclude macro", "Exclude both"}}
 
 
 def _night_share(panel: pd.DataFrame, col: str) -> pd.Series:
+    """Number and share of stock-days with an overnight 8-K, and their share of the summed returns of col."""
     observed = panel.loc[panel["timed"] & ~panel["unknown"]]
     returns = observed[col].astype(float)
     filing = observed["news_night"]
@@ -126,7 +128,6 @@ def run_news_study(study: pd.DataFrame, prices: pd.DataFrame) -> dict:
     result["macro_counts"] = pd.crosstab(common_releases["event"], common_releases["timing"])
     result["macro_returns"] = expanded_macro_returns(spy_common, macro_flags)
     result["macro_contribution"] = macro_night_contribution(spy_common, macro_flags)
-    result["legacy_bls"] = macro_night_contribution(spy, macro_flags).loc["BLS night"]
     result["fomc_drift"] = prefomc_drift(spy, macro_flags)
     spy_gaps = {}
     for label, night_col in NIGHT_VARIANTS.items():
