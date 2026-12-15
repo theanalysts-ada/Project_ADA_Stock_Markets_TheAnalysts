@@ -66,7 +66,7 @@
         0.044,
         0.042
       ],
-      "events": 311113
+      "events": 311118
     },
     "market-adjusted": {
       "day": [
@@ -134,7 +134,7 @@
         0.039,
         0.03
       ],
-      "events": 311113
+      "events": 311118
     },
     "with an 8-K": {
       "day": [
@@ -270,7 +270,7 @@
         0.056,
         0.056
       ],
-      "events": 120153
+      "events": 120156
     }
   },
   "excess": [
@@ -280,7 +280,7 @@
       "night_ci": 0.045,
       "day": 0.032,
       "day_ci": 0.051,
-      "events": 816657
+      "events": 816666
     },
     {
       "group": "all spikes",
@@ -288,7 +288,7 @@
       "night_ci": 0.038,
       "day": -0.035,
       "day_ci": 0.046,
-      "events": 311113
+      "events": 311118
     },
     {
       "group": "threshold 5",
@@ -296,7 +296,7 @@
       "night_ci": 0.034,
       "day": -0.116,
       "day_ci": 0.044,
-      "events": 105552
+      "events": 105556
     },
     {
       "group": "with an 8-K",
@@ -312,7 +312,7 @@
       "night_ci": 0.043,
       "day": -0.1,
       "day_ci": 0.058,
-      "events": 120153
+      "events": 120156
     }
   ]
 }
