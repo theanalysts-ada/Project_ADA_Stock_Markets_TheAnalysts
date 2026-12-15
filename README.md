@@ -35,16 +35,16 @@ Cleaning: we remove illiquid stocks (liquidity filter), rows where the open equa
 - **News:** TODO (Ismail, one or two sentences: matching 8-K dates to nights, comparing nights with and without filings…).
 - **Crowd (event study):** abnormal volume = today's volume / average volume of the previous 20 days; a spike is a ratio above 3 (2 and 5 as robustness checks). We follow returns from 5 days before to 5 days after each spike. Confidence intervals are clustered by date because many spikes happen on the same day. We repeat the study with market-adjusted returns, with and without an 8-K, and without dividends.
 - **Confused tickers:** TODO (Majd, one or two sentences: placebo comparison of the wrong ticker on the right ticker's spike days…).
-- **Verdict model:** a logistic regression predicts whether tomorrow's overnight return is positive from today's information (returns, abnormal volume, spikes, news, size). It is trained only on past years and tested on each following year (walk-forward, 2006–2020).
+- **The witness:** a model predicts from today's information (returns, volume, spikes, news, size) whether a stock's next night will beat the mean stock, trained on past years and tested on each next year (2006–2020). We keep a gradient boosting model.
 - **Trading costs:** we estimate each stock's bid-ask spread from its daily high and low prices with the **Corwin–Schultz (2012)** estimator, averaged over 21 days. Net return of a night = (1 + gross return) × (1 − spread) − 1.
 
 ## Main results
 
-- **Crime:** TODO (Sara: the key numbers).
+- **Crime:** from 1998 to 2020, $1 in SPY became $4.74 overnight only and $0.80 during the day only. The night beats the day in all four portfolios, by 7.7 % to 23.2 % a year, most for the most traded stocks and for ETFs. For SPY alone, the result depends on the test.
 - **Risk:** TODO. **News:** TODO.
 - **Crowd:** after a volume spike, the next overnight return rises from about 0.07% to 0.15% (excess ≈ 0.08%, 311,113 spikes). The effect is strongest for spikes **without** news (0.16% at night, −0.10% the next day), and almost disappears when there is an 8-K. The crowd is our prime suspect.
 - **Confused tickers:** TODO (Majd).
-- **Verdict:** the model barely predicts good nights (AUC 0.518, above 0.5 in 13 of 15 test years). The best signal, quiet volume spikes, earns about 18.6 basis points per night before costs, but the estimated spread on those stocks is about 19.2 bp, so the strategy loses about 24 bp per night after costs. **The effect is real but too costly to exploit, which may explain why it has not disappeared.**
+- **Verdict:** the gap has faded for SPY and the largest stocks, not for the average stock. The witness predicts good nights only a little (AUC 0.573). Once each stock pays its own spread, no strategy makes money: the best loses 2.6 bp a night. **The effect is real but costs about as much as it earns.**
 
 ## Repository structure
 
@@ -64,7 +64,7 @@ To reproduce: `pip install -r requirements.txt`, download the Kaggle dataset int
 
 ## Contributions
 
-- **Sara:** TODO (e.g. the crime: overnight vs intraday measurement, data cleaning and shared sample, 3D structure, verdict ML model).
+- **Sara:** the data and the crime (Parts I and II: cleaning and study sample, overnight and intraday returns, portfolios and bootstrap tests), the verdict (Part VII: has the crime stopped, the witness model, the strategies and their break-even costs), the story layout of the website, and the 3D version of the story.
 - **Omar:** TODO (e.g. the risk suspect, website structure).
 - **Ismail:** TODO (e.g. the news suspect, 8-K data collection and matching, verdict ML model).
 - **Rania:** the crowd suspect (abnormal volume, event study, Google Trends), trading-cost estimation (Corwin–Schultz spreads, net strategy returns), crowd and price-tag chapters of the website, code simplification and cleanup.
