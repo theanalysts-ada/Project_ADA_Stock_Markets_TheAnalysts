@@ -13,7 +13,7 @@ Since the late 1990s, almost all of the US stock market's gains have come while 
 ## Research questions
 
 1. **The crime.** How large is the overnight return compared with the intraday return, and is the gap stable across years, stock sizes and asset types?
-2. **Suspect 1: risk.** Can the overnight premium be explained as compensation for overnight risk (volatility, market exposure)?
+2. **Suspect 1: risk.** Is holding stocks over a weekend riskier than holding them overnight during the week? If so, do investors earn more for taking that extra risk?
 3. **Suspect 2: news.** Is the overnight return concentrated on nights with company news? We use **8-K filings**, the forms US companies must file with the SEC to announce important events (earnings, mergers, CEO changes).
 4. **Suspect 3: the crowd.** After a stock suddenly gets attention (a volume spike), is its next overnight return unusually high, and does the price give some of it back during the next day?
 5. **The experiment.** When a well-known stock is in the news and some investors buy a look-alike ticker by mistake (FORD instead of F), does the wrong stock trade more and gain overnight, even though nothing happened to its company?
@@ -31,7 +31,7 @@ Cleaning: we remove illiquid stocks (liquidity filter), rows where the open equa
 ## Methods
 
 - **Overnight and intraday returns:** r_night = Open(t) / Close(t−1) − 1 and r_day = Close(t) / Open(t) − 1, using dividend-adjusted opens. Uncertainty is measured with a 21-day block bootstrap.
-- **Risk:** TODO (Omar, one or two sentences: regressions on volatility / market beta…).
+- **Risk:** we use the New York Stock Exchange calendar to measure the hours from each close to the next open and regress overnight returns on closure duration. We compare volatility and average losses in the worst 5% of periods, then check whether the weekday or proximity to a holiday matters for nights of the same length.
 - **News:** TODO (Ismail, one or two sentences: matching 8-K dates to nights, comparing nights with and without filings…).
 - **Crowd (event study):** abnormal volume = today's volume / average volume of the previous 20 days; a spike is a ratio above 3 (2 and 5 as robustness checks). We follow returns from 5 days before to 5 days after each spike. Confidence intervals are clustered by date because many spikes happen on the same day. We repeat the study with market-adjusted returns, with and without an 8-K, and without dividends.
 - **Confused tickers:** six documented pairs (for example F/FORD and HPQ/HP). The events are the volume spikes of the well-known stock, without the days when the small stock files its own 8-K. We compare the abnormal volume and the overnight return of the small stock after these spikes with placebos (the spikes of the 100 US stocks closest in size to the well-known one), pair by pair and for the six pairs together (10,000 random draws).
@@ -41,7 +41,8 @@ Cleaning: we remove illiquid stocks (liquidity filter), rows where the open equa
 ## Main results
 
 - **Crime:** from 1998 to 2020, $1 in SPY became $4.74 overnight only and $0.80 during the day only. The night beats the day in all four portfolios, by 7.7 % to 23.2 % a year, most for the most traded stocks and for ETFs. For SPY alone, the result depends on the test.
-- **Risk:** TODO. **News:** TODO.
+- **Risk:** a weekend lasts almost four times as long as a weeknight (65.5 vs 17.5 hours). For equal-weighted stocks, volatility rises from 54 to 69 basis points, yet the average return barely changes (3.87 vs 4.00 basis points). None of the four portfolios shows a clear reward for each extra hour. A premium for holding overnight regardless of duration remains possible.
+- **News:** TODO.
 - **Crowd:** after a volume spike, the next overnight return rises from about 0.07 % to 0.15 %, 0.08 points above the usual night. The effect is strongest for spikes without news (+0.16 points at night, −0.10 the next day) and disappears when there is an 8-K. The crowd is our main suspect, but not proven.
 - **Confused tickers:** the mix-up does not show in the daily volume of the small stock (p = 0.50), so the experiment is an illustration, not a proof. Overnight, the six pairs gain +0.13 points (p = 0.20), driven by two nights of FORD. The test could only detect an effect of about 0.5 points, so it neither shows nor rules out that demand without information lifts prices overnight.
 - **Verdict:** the gap has faded for SPY and the largest stocks, not for the average stock. The witness predicts good nights only a little (AUC 0.573). Once each stock pays its own spread, no strategy makes money: the best loses 2.6 bp a night. **The effect is real but costs about as much as it earns.**
@@ -65,7 +66,7 @@ To reproduce: `pip install -r requirements.txt`, then run `results.ipynb` from t
 ## Contributions
 
 - **Sara:** the data and the crime (Parts I and II: cleaning and study sample, overnight and intraday returns, portfolios and bootstrap tests), the verdict (Part VII: has the crime stopped, the witness model, the strategies and their break-even costs), the story layout of the website, and the 3D version of the story.
-- **Omar:** TODO (e.g. the risk suspect, website structure).
+- **Omar:** the risk suspect (Part III of the notebook, closure duration, volatility, tail losses and calendar effects), the Risk chapter and its interactive charts on the website, and the initial 3D investigation room.
 - **Ismail:** TODO (e.g. the news suspect, 8-K data collection and matching, verdict ML model).
 - **Rania:** the crowd suspect (abnormal volume, event study, Google Trends), trading-cost estimation (Corwin–Schultz spreads, net strategy returns), crowd and price-tag chapters of the website, code simplification and cleanup.
 - **Majd:** the confused-ticker experiment (search for ticker pairs in P2, placebo and pooled tests, Part VI of the notebook and its section of the website), code cleanup, and consistency of the project.
