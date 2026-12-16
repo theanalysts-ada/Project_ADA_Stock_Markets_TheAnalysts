@@ -150,6 +150,11 @@ p { margin: 0; }
   font: 600 16px var(--sans);
   cursor: pointer;
 }
+#risk-portfolio { color-scheme: dark; }
+#risk-portfolio option {
+  color: CanvasText;
+  background-color: Canvas;
+}
 .btn[aria-pressed="true"] { background: rgba(232, 230, 225, 0.15); }
 .btn--big { min-height: 56px; padding: 0 28px; font-size: 17px; border-width: 2px; }
 .btn--night { border-color: var(--night); }

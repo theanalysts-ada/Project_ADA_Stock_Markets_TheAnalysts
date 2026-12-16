@@ -6,7 +6,7 @@
   <p class="prose"><span class="tag">Motive ·</span> If investors earn a premium for every hour they spend at risk while the market is closed, a weekend should pay more than a weeknight.</p>
 
   <p class="prose">Thursday, 4 p.m. in New York. You invest your dollar at the close and sell at Friday’s open, 17½ hours later. Make the same bet on Friday and you wait until Monday morning. That’s 65½ hours. Shouldn’t you earn almost four times as much?</p>
-  <p class="prose">We split your dollar equally across stocks. A weeknight earns {{ risk.weekday }} basis points on average. A weekend earns {{ risk.weekend }}. One basis point (bp) is 0.01%. Try the same comparison with the other portfolios.</p>
+  <p class="prose">Start with your dollar split equally across stocks. On the weekend row, how close is the actual return (the dot) to your prediction (the diamond)? Try another portfolio. One basis point (bp) is 0.01%.</p>
 
   <div class="btn-row" role="group" aria-label="Portfolio for the weekend comparison">
     <label for="risk-portfolio">Portfolio</label>
@@ -15,29 +15,31 @@
     </select>
   </div>
   {% include exhibit.html id="chart-risk-length" label="Exhibit E1 · 00:30 · The Friday bet"
-     title="Two extra days bring no clear bonus"
+     title="What are two extra days worth?"
      aria="Observed returns by closure type with 95 percent intervals. A diamond marks the weekend return implied by the weeknight rate per hour."
      height=330 caption="Dots show average returns and lines show 95% intervals. The diamond shows what a weekend would earn at the same hourly rate as a weeknight. Hours are averages for each type of closure." %}
   <p class="prose" id="risk-gap" aria-live="polite"></p>
 
   <p class="prose"><span class="tag">Alibi check ·</span> Maybe waiting until Monday is no riskier than waiting until Friday. How much would you have lost on the worst 5% of weekends? And on the worst 5% of weeknights?</p>
-  <p class="prose">Back in our equal-weighted stock portfolio, the average loss in those worst cases rises from {{ risk.loss.Weekday }} basis points on weeknights to {{ risk.loss.Weekend }} on weekends. Switch to “All observations” to see what you earned on average for taking that risk.</p>
+  <p class="prose">We’re back to equal weights across stocks. Compare the last two bars, then switch to “All observations”. Does waiting through the weekend pay off on average?</p>
 
   <div class="btn-row" role="group" aria-label="Returns shown for equal-weighted stocks" id="risk-measure">
     <button type="button" class="btn btn--night" data-measure="worst" aria-pressed="true">Worst 5%</button>
     <button type="button" class="btn btn--night" data-measure="mean" aria-pressed="false">All observations</button>
   </div>
   {% include exhibit.html id="chart-risk-losses" label="Exhibit E2 · 00:30 · The bad nights"
-     title="The weekend costs more when things go wrong"
+     title="What happens when things go wrong?"
      aria="Mean returns for equal-weighted stocks during the day, overnight, on weekday nights and on weekends."
      height=310 caption="Equal-weighted stocks. We compare day and night on the same dates, then split out ordinary weeknights and weekends. Each group has its own worst 5%." %}
 
-  <p class="prose">Remember the COVID crash? SPY suffered most of its losses overnight. Was that typical? Look at the first two rows under “Worst 5%”. For equal-weighted stocks over the full study period, the average loss was {{ risk.loss.Overnight }} basis points on the worst nights and {{ risk.loss.Intraday }} on the worst trading days.</p>
+  <p class="prose" id="risk-comparison" aria-live="polite"></p>
+
+  <p class="prose">Remember the COVID crash? Most of SPY’s losses came overnight. What about our equal-weighted stock portfolio over the full 1998–2020 period? Under “Worst 5%”, the first two bars show an average loss of {{ risk.loss.Intraday }} bp during the day and {{ risk.loss.Overnight }} bp overnight.</p>
 
   {% include stamp.html state=ruling.state text=ruling.stamp %}
-  <p class="prose">Risk could still explain why investors earn a premium for holding overnight. We found little evidence that they get paid by the hour.</p>
+  <p class="prose">Investors may still demand compensation for holding stocks until the market reopens, however long the wait. We found little evidence that they get paid by the hour.</p>
 
   <p class="prose">So what else happens between the two bells? At 4:05 p.m., a company can tell the world how much it earned. How much of the night’s gain comes from announcements like that?</p>
-  {% include forensics-box.html text="We use the New York Stock Exchange calendar, including early closes and clock changes. We set aside five exceptional closures and estimate how much each extra hour earns. In all four portfolios, the 95% interval for the return per extra hour includes zero. We also test whether doubling the hours doubles the expected return. All four portfolios reject that prediction. We resample blocks of 21 trading sessions 1,000 times, comparing weekends and weeknights within each draw." section="Part III" %}
+  {% include forensics-box.html text="We use the New York Stock Exchange calendar, including early closes and clock changes. We set aside five exceptional closures and estimate how much each extra hour earns. In all four portfolios, the 95% interval for the return per extra hour includes zero. We also test whether doubling the hours doubles the expected return. All four portfolios reject that prediction. We resample blocks of 21 trading sessions 1,000 times, recomputing the worst 5% for each group and comparing weekends with weeknights in every draw." section="Part III" %}
   <script src="{{ '/assets/js/risk.js' | relative_url }}" defer></script>
 </section>

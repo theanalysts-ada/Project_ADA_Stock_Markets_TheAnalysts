@@ -255,29 +255,65 @@ def risk_filter_comparison(prices, calendar, start_year, meta, n=BOOTSTRAP_DRAWS
 
 # Risk by holding period and calendar effects
 
+def _risk_periods(data):
+    """Keep the session grid intact and match night and day on the same dates."""
+    data = _routine_nights(_daily_sample(data))
+    paired = data["r_night"].notna() & data["r_day"].notna()
+    return pd.DataFrame({
+        "Overnight": data["r_night"].where(paired),
+        "Intraday": data["r_day"].where(paired),
+        "Weekday": data["r_night"].where(data["night_type"].eq("Weekday")),
+        "Weekend": data["r_night"].where(data["night_type"].eq("Weekend")),
+    }, dtype=float) * BP_PER_UNIT
+
+
+def _risk_measures(values):
+    """Compute sample volatility and the mean of the bottom 5% by rank."""
+    observed = values[np.isfinite(values)]
+    if len(observed) < 2:
+        return np.array([np.nan, np.nan])
+    count = int(np.ceil(TAIL_FRACTION * len(observed)))
+    tail = np.partition(observed, count - 1)[:count]
+    return np.array([observed.std(ddof=1), tail.mean()])
+
+
 def risk_profiles(samples: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Compare matched night/day returns and weekday/weekend risk per holding period."""
     rows = []
     for name, data in samples.items():
-        data = _routine_nights(_daily_sample(data))
-        paired = data[["r_night", "r_day"]].dropna()
-        periods = {
-            ("Night and day", "Overnight"): paired["r_night"],
-            ("Night and day", "Intraday"): paired["r_day"],
-            ("Routine closures", "Weekday"): data.loc[data["night_type"] == "Weekday", "r_night"],
-            ("Routine closures", "Weekend"): data.loc[data["night_type"] == "Weekend", "r_night"],
-        }
-        for (comparison, period), returns in periods.items():
-            returns = returns.dropna().astype("float64")
-            # Take the worst 5% by rank so ties at the threshold do not change the tail size.
-            tail_count = int(np.ceil(TAIL_FRACTION * len(returns)))
-            mean, volatility = returns.mean(), returns.std()
+        for period, returns in _risk_periods(data).items():
+            volatility, tail = _risk_measures(returns.to_numpy())
+            comparison = "Night and day" if period in ("Overnight", "Intraday") else "Routine closures"
             rows.append({
                 "portfolio": name, "comparison": comparison, "period": period,
-                "n periods": len(returns), "mean (bp)": BP_PER_UNIT * mean,
-                "volatility (bp)": BP_PER_UNIT * volatility,
-                "worst 5% mean (bp)": BP_PER_UNIT * returns.nsmallest(tail_count).mean(),
+                "n periods": returns.count(), "mean (bp)": returns.mean(),
+                "volatility (bp)": volatility, "worst 5% mean (bp)": tail,
             })
+    return pd.DataFrame(rows)
+
+
+def _risk_differences(periods):
+    """Recompute the tail cutoffs separately for each period in each draw."""
+    measures = {key: _risk_measures(values.to_numpy()) for key, values in periods.items()}
+    return np.array([measures["Overnight"] - measures["Intraday"],
+                     measures["Weekend"] - measures["Weekday"]])
+
+
+def risk_gaps(samples, block=BLOCK_SESSIONS, n=BOOTSTRAP_DRAWS, seed=0):
+    """Use the same resampled sessions for both sides of each risk difference."""
+    rows = []
+    for name, data in samples.items():
+        periods = _risk_periods(data)
+        gaps = _risk_differences(periods)
+        draws = [_risk_differences(sample) for sample in _block_samples(periods, block, n, seed)]
+        low, high = np.nanquantile(draws, [CI_LOW, CI_HIGH], axis=0)
+        for i, label in enumerate(["Overnight − Intraday", "Weekend − Weekday"]):
+            row = {"portfolio": name, "difference": label}
+            for j, metric in enumerate(["volatility", "worst 5% mean"]):
+                row[metric] = gaps[i, j]
+                row[metric + " low"] = low[i, j]
+                row[metric + " high"] = high[i, j]
+            rows.append(row)
     return pd.DataFrame(rows)
 
 
@@ -313,6 +349,31 @@ def _holiday_groups(night_types: pd.Series, regular: pd.Series) -> pd.Series:
     return labels.where(regular)
 
 
+def _matched_holiday_gap(sessions):
+    """Weight within-weekday differences by the weekday mix of holiday-adjacent nights."""
+    observed = sessions.dropna()
+    near = observed["near"]
+    ordinary = observed.loc[~near].groupby("weekday")["return"].mean()
+    adjacent = observed.loc[near]
+    matched = adjacent["weekday"].map(ordinary)
+    if matched.isna().any():
+        return np.nan
+    return (adjacent["return"] - matched).mean()
+
+
+def _holiday_adjustment(data, groups, block, n, seed):
+    """Match after resampling so both weekday means and weights vary across draws."""
+    sessions = pd.DataFrame({
+        "return": data["r_night"].where(groups.notna()) * BP_PER_UNIT,
+        "weekday": data["date"].dt.dayofweek,
+        "near": groups.eq("Near a holiday"),
+    })
+    gap = _matched_holiday_gap(sessions)
+    draws = [_matched_holiday_gap(sample) for sample in _block_samples(sessions, block, n, seed)]
+    low, high = np.nanquantile(draws, [CI_LOW, CI_HIGH])
+    return gap, low, high
+
+
 def calendar_comparison(samples: dict[str, pd.DataFrame], block=BLOCK_SESSIONS,
                         n=BOOTSTRAP_DRAWS, seed=0) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Compare regular nights by weekday and by proximity to a holiday."""
@@ -329,6 +390,10 @@ def calendar_comparison(samples: dict[str, pd.DataFrame], block=BLOCK_SESSIONS,
 
         groups = _holiday_groups(data["night_type"], regular)
         holiday = _calendar_contrasts(data, groups, "Other regular nights", block, n, seed)
+        adjusted = ["adjusted gap (bp)", "adjusted low", "adjusted high"]
+        holiday.loc[holiday["group"].eq("Near a holiday"), adjusted] = _holiday_adjustment(
+            data, groups, block, n, seed
+        )
         holidays.append(holiday.assign(portfolio=name))
 
     return pd.concat(weekdays, ignore_index=True), pd.concat(holidays, ignore_index=True)
@@ -346,6 +411,7 @@ def run_risk_study(study: pd.DataFrame, calendar: pd.DataFrame) -> dict[str, pd.
         "results": results,
         "predictions": predictions,
         "profiles": risk_profiles(samples),
+        "risk_gaps": risk_gaps(samples),
         "weekdays": weekdays,
         "holidays": holidays,
     }

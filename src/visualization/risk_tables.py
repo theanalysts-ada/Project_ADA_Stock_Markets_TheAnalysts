@@ -63,4 +63,34 @@ def holiday_table(holidays: pd.DataFrame) -> pd.DataFrame:
     table["95% CI for gap"] = _interval_text(table["CI 95% low"], table["CI 95% high"])
     table.loc[table["group"] == "Other regular nights", "95% CI for gap"] = "Reference"
     columns = ["portfolio", "group", "n nights", "mean (bp)", "gap (bp)", "95% CI for gap"]
-    return table[columns].set_index(["portfolio", "group"]).round(2)
+    table["adjusted 95% CI"] = _interval_text(table["adjusted low"], table["adjusted high"])
+    table.loc[table["group"] == "Other regular nights", "adjusted 95% CI"] = "Reference"
+    columns += ["adjusted gap (bp)", "adjusted 95% CI"]
+    return table[columns].set_index(["portfolio", "group"]).round(2).fillna("—")
+
+
+def proportionality_table(results: pd.DataFrame) -> pd.DataFrame:
+    """Show the restriction tested under a constant return per hour."""
+    main = results.loc[results["specification"].eq(MAIN_SPEC)].set_index("portfolio")
+    return pd.DataFrame({
+        "μ − 17.5β (bp)": main["proportionality gap (bp)"].round(2),
+        "95% CI (bp)": _interval_text(main["proportionality CI low"], main["proportionality CI high"]),
+    })
+
+
+def risk_gap_table(gaps: pd.DataFrame) -> pd.DataFrame:
+    """Show signed differences in risk and their paired intervals in basis points."""
+    table = gaps.set_index(["portfolio", "difference"])
+    result = pd.DataFrame(index=table.index)
+    for metric in ["volatility", "worst 5% mean"]:
+        interval = _interval_text(table[metric + " low"], table[metric + " high"])
+        result[metric + " (bp) [95% CI]"] = table[metric].round(2).astype(str) + " " + interval
+    return result
+
+
+def weekday_table(weekdays: pd.DataFrame) -> pd.DataFrame:
+    """Show each paired contrast with Monday–Tuesday, omitting the reference row."""
+    table = weekdays.loc[weekdays["group"].ne("Mon–Tue")].copy()
+    table["95% CI (bp)"] = _interval_text(table["CI 95% low"], table["CI 95% high"])
+    table = table.rename(columns={"gap (bp)": "night − Mon–Tue (bp)", "group": "night"})
+    return table.set_index(["portfolio", "night"])[["night − Mon–Tue (bp)", "95% CI (bp)"]].round(2)

@@ -14,8 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const weekend = rows.findIndex((row) => row.label === 'Weekend');
         const observed = rows[weekend].mean;
         const expected = selected.weekend_if_hourly;
-        gap.textContent = `At the weeknight rate, a weekend would earn ${expected.toFixed(2)} bp. It earned ${observed.toFixed(2)} bp on average. `
-          + `The difference between weekends and weeknights was ${selected.gap.toFixed(2)} bp `
+        const weeknight = rows.find((row) => row.label === 'Weekday').mean;
+        gap.textContent = `At the weeknight rate per hour, a weekend would earn ${expected.toFixed(2)} bp. `
+          + `In the data, weekends earned ${observed.toFixed(2)} bp on average and weeknights earned ${weeknight.toFixed(2)} bp. `
+          + `The observed gap (weekend minus weeknight) was ${selected.gap.toFixed(2)} bp `
           + `(95% interval from ${selected.low.toFixed(2)} to ${selected.high.toFixed(2)} bp).`;
         return Plotly.react(el, [{
           type: 'scatter', mode: 'markers',
@@ -47,8 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   NH.whenVisible(document.getElementById('chart-risk-losses'), (el) => {
     data().then(({ returns }) => {
+      const comparison = document.getElementById('risk-comparison');
       const periods = ['Intraday', 'Overnight', 'Weekday', 'Weekend'];
       const draw = (measure) => {
+        comparison.textContent = measure === 'worst'
+          ? `In the worst 5%, losses averaged ${Math.abs(returns.Weekend.worst).toFixed(0)} bp on weekends and ${Math.abs(returns.Weekday.worst).toFixed(0)} bp on weeknights. `
+            + 'The 95% interval for the difference includes zero, so we can’t be sure weekend losses are generally larger.'
+          : `Across all observations, weekends earned ${returns.Weekend.mean.toFixed(2)} bp on average and weeknights earned ${returns.Weekday.mean.toFixed(2)} bp. `
+            + 'Two extra days brought little extra return.';
         const values = periods.map((period) => returns[period][measure]);
         const title = measure === 'worst' ? 'Mean of worst 5% (bp)' : 'Mean return (bp)';
         return Plotly.react(el, [{

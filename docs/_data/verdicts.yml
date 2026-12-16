@@ -6,7 +6,7 @@ suspects:
   - id: risk
     name: Risk
     state: verdict
-    stamp: Not supported
+    stamp: Not supported, not ruled out
   - id: news
     name: News
     state: verdict
