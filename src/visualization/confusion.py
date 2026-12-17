@@ -70,7 +70,8 @@ def plot_pooled_null(test: dict, title: str | None = None) -> plt.Figure:
     for bar in bars:
         if bar.get_x() + bar.get_width() / 2 >= threshold:
             bar.set_facecolor(NIGHT)
-    ax.axvline(test["score"] * 100, color=DAY, lw=2.5, label=f"our result: {test['score'] * 100:.2f} points (p = {test['p']:.2f})")
+    ax.axvline(test["score"] * 100, color=DAY, lw=2.5,
+               label=f"our result: {test['score'] * 100:.2f} points (p = {test['p']:.2f})")
     ax.axvline(test["min_detectable"] * 100, color="black", lw=1.5, ls="--",
                label=f"effect the test sees reliably: {test['min_detectable'] * 100:.2f}")
 

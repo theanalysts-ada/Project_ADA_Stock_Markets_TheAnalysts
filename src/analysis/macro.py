@@ -30,25 +30,6 @@ def place_events(events: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFrame:
     ).drop_duplicates()
 
 
-def macro_flags(placed: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFrame:
-    """Flags per session: "jobs report night", "CPI night", "FOMC day", "BLS night" and "macro" (any).
-
-    Args:
-        placed: Releases placed in sessions, from place_events.
-        windows: Session table from session_windows.
-
-    Returns:
-        One row per session: date and the five boolean flags.
-    """
-    flags = pd.DataFrame({"date": windows["date"]})
-    for event, timing in [("jobs report", "night"), ("CPI", "night"), ("FOMC", "day")]:
-        dates = placed.loc[(placed["event"] == event) & (placed["timing"] == timing), "date"]
-        flags[f"{event} {timing}"] = flags["date"].isin(dates)
-    flags["BLS night"] = flags["jobs report night"] | flags["CPI night"]
-    flags["macro"] = flags["BLS night"] | flags["FOMC day"]
-    return flags
-
-
 def expanded_macro_flags(placed: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFrame:
     """Per-release and union indicators on the full NYSE session grid.
 
@@ -72,6 +53,21 @@ def expanded_macro_flags(placed: pd.DataFrame, windows: pd.DataFrame) -> pd.Data
         placed.loc[placed["event"].eq("FOMC") & placed["scheduled"] & placed["timing"].eq("day"), "date"]
     )
     return flags
+
+
+def macro_flags(placed: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFrame:
+    """The narrower macro flag of Part VII: a jobs report or CPI release before the open, or an FOMC
+    decision during the session ("macro"), with its three parts and "BLS night".
+
+    Args:
+        placed: Releases placed in sessions, from place_events.
+        windows: Session table from session_windows.
+
+    Returns:
+        One row per session: date and the five boolean flags.
+    """
+    flags = expanded_macro_flags(placed, windows)[["date", "jobs report night", "CPI night", "FOMC day", "BLS night"]]
+    return flags.assign(macro=flags["BLS night"] | flags["FOMC day"])
 
 
 # Five HAC lags allow dependence over roughly one trading week; a modelling choice.

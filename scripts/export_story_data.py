@@ -95,7 +95,8 @@ def main(docs: Path) -> None:
     for name, label in (("Stocks, dollar-volume", "Stocks, weighted by traded value"),
                         ("Stocks, equal-weighted", "Stocks, equal-weighted"),
                         ("ETFs, equal-weighted", "ETFs, equal-weighted")):
-        cases.append({"name": label, "night": float(values.loc[name, "overnight"]), "day": float(values.loc[name, "intraday"])})
+        cases.append({"name": label, "night": float(values.loc[name, "overnight"]),
+                      "day": float(values.loc[name, "intraday"])})
 
     gaps = night_day_gap_by_ticker(study)
     # As in figure G2: shares of all tickers, values outside the range counted but not drawn.
@@ -138,7 +139,8 @@ def main(docs: Path) -> None:
     # Section 7: three-year rolling means.
     rolled = {key: rolling_annualised(books[name], 756) for key, name in
               (("spy", "SPY"), ("stocks_dv", "Stocks, dollar-volume"), ("stocks_ew", "Stocks, equal-weighted"))}
-    write_json(charts / "rolling_3y.json", {key: series(weekly(frame), ["night", "day"], 2) for key, frame in rolled.items()})
+    write_json(charts / "rolling_3y.json",
+               {key: series(weekly(frame), ["night", "day"], 2) for key, frame in rolled.items()})
     windows = night_ahead_share(rolled)
 
     # Numbers quoted in the text.
@@ -151,7 +153,8 @@ def main(docs: Path) -> None:
     facts = {
         "first_date": str(spy.loc["overnight", "first date"]),
         "last_date": str(spy.loc["overnight", "last date"]),
-        "spy": {"night": f"{spy.loc['overnight', 'value of $1']:.2f}", "day": f"{spy.loc['intraday', 'value of $1']:.2f}",
+        "spy": {"night": f"{spy.loc['overnight', 'value of $1']:.2f}",
+                "day": f"{spy.loc['intraday', 'value of $1']:.2f}",
                 "hold": f"{spy.loc['buy-and-hold', 'value of $1']:.2f}",
                 "night_share": f"{spy.loc['overnight', 'share of log return (%)']:.0f}"},
         "cases": [{"name": c["name"], "night": f"{c['night']:.2f}", "day": f"{c['day']:.2f}"} for c in cases],

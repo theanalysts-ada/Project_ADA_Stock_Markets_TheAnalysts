@@ -4,8 +4,29 @@ import pandas as pd
 from src.analysis.news import corporate_news_flags
 from src.analysis.news_study import news_inputs
 from src.config import STUDY_START_YEAR
+from src.data.sample import in_study_sample
+from src.features.volume import abnormal_volume
 
 # Return units: x100 for %, x10000 for bp; rounding only controls displayed precision.
+
+# Rows left out of the event studies: outside the main sample, or an open equal to a close (stale price)
+DROP_FLAGS = ["out_of_sample", "open_equals_prev_close", "open_equals_close"]
+
+
+def crowd_panel(prices: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
+    """Prices ready for the event studies of Part V.
+
+    The rows outside the main sample are flagged, not removed, so "day +1" stays the next session.
+
+    Args:
+        prices: Flagged prices (add_returns, add_price_night, add_dollar_volume, flag_suspicious).
+        meta: Metadata from load_metadata.
+
+    Returns:
+        prices with out_of_sample, the spikes (3 times the usual volume), market-adjusted returns and 8-K flags.
+    """
+    prices["out_of_sample"] = ~in_study_sample(prices, meta)
+    return add_news_flags(market_adjust(abnormal_volume(prices, threshold=3)))
 
 
 def market_adjust(df: pd.DataFrame, market: str = "SPY") -> pd.DataFrame:
@@ -157,3 +178,25 @@ def hangover_table(results: dict[str, pd.DataFrame]) -> pd.DataFrame:
         row["events"] = int(res.loc[(res["day"] == 1) & (res["return"] == "r_night"), "n"].iloc[0])
         rows[name] = row
     return pd.DataFrame.from_dict(rows, orient="index").round(3)
+
+
+def crowd_studies(prices: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """The event studies of Part V: all spikes, market-adjusted, with or without an 8-K, without
+    dividends, and spikes of 2 or 5 times the usual volume.
+
+    Args:
+        prices: Output of crowd_panel.
+
+    Returns:
+        Dictionary {name: output of event_study}.
+    """
+    studies = {
+        "all spikes": event_study(prices, drop_flags=DROP_FLAGS),
+        "market-adjusted": event_study(prices, drop_flags=DROP_FLAGS, night_col="r_night_mkt", day_col="r_day_mkt"),
+        "with an 8-K": event_study(prices, drop_flags=DROP_FLAGS, event_col="spike_news"),
+        "quiet (no 8-K)": event_study(prices, drop_flags=DROP_FLAGS, event_col="spike_quiet"),
+        "without dividends": event_study(prices, drop_flags=DROP_FLAGS, night_col="r_night_price"),
+    }
+    for t in [2, 5]:
+        studies[f"threshold {t}"] = event_study(abnormal_volume(prices, threshold=t), drop_flags=DROP_FLAGS)
+    return studies

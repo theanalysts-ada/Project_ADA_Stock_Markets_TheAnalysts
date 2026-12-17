@@ -69,7 +69,8 @@ def flag_suspicious(
     df["open_missing"] = df["open"].isna()
     df["open_equals_prev_close"] = df["open"].eq(prev_close)
     df["open_equals_close"] = df["open"].eq(df["close"])
-    df["flat_day"] = df["open_adj"].eq(df["high_adj"]) & df["high_adj"].eq(df["low_adj"]) & df["low_adj"].eq(df["close_adj"])
+    df["flat_day"] = (df["open_adj"].eq(df["high_adj"]) & df["high_adj"].eq(df["low_adj"])
+                      & df["low_adj"].eq(df["close_adj"]))
     df["zero_volume"] = df["volume"].eq(0)
     df["extreme_return"] = (df["r_night"].abs() > extreme_threshold) | (df["r_day"].abs() > extreme_threshold)
     ratio = df["close"] / prev_close

@@ -20,7 +20,8 @@ from src.features.returns import add_dollar_volume, add_price_night, add_returns
 def news_type_rows(news_types: dict) -> pd.DataFrame:
     """One row per news type: size, night share, absolute reactions (bp) and overnight weight."""
     absolute = news_types["reactions"].xs("absolute", level="outcome")
-    rows = news_types["profile"][["filings", "filed at night (%)"]].rename(columns={"filed at night (%)": "night_share"})
+    rows = news_types["profile"][["filings", "filed at night (%)"]]
+    rows = rows.rename(columns={"filed at night (%)": "night_share"})
     for half in ["night", "day"]:
         reaction = absolute.xs(half, level="half")
         rows[f"abs_{half}"] = reaction["coef (bp)"]
@@ -43,7 +44,8 @@ def write_news_story(result: dict, docs: Path) -> None:
         "timing": timing,
         "gaps": {name: group.drop(columns="overnight return").to_dict("records") for name, group in gaps},
         "types": types.to_dict("records"),
-        "clock": result["timing_profile"].rename(columns={"other 8-K": "other"}).round(2).reset_index().to_dict("records"),
+        "clock": (result["timing_profile"].rename(columns={"other 8-K": "other"}).round(2)
+                  .reset_index().to_dict("records")),
     }
     headline = {
         "n_8k": f"{int(result['timing'].loc['all 8-Ks', 'n']):,}",

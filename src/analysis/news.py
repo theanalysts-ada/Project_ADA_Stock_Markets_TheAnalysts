@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
+from src.analysis.crime import block_indices
 from src.config import STUDY_START_YEAR
 from src.features.calendar import build_night_calendar
 from src.features.returns import TRADING_DAYS_PER_YEAR
@@ -287,7 +288,7 @@ def corporate_news_flags(
 
 def session_gap_table(
     daily: dict[str, pd.DataFrame], sessions: pd.Series, baseline: str = "All covered",
-    n: int = 1000, seed: int = 0,
+    block: int = 21, n: int = 1000, seed: int = 0,
 ) -> pd.DataFrame:
     """Paired moving-block inference on consecutive NYSE sessions.
 
@@ -298,8 +299,9 @@ def session_gap_table(
     Args:
         daily: Daily portfolios by name, each with date, r_night, r_day and n (e.g. from daily_mean);
             abs_night and abs_day are optional.
-        sessions: Dates of the NYSE sessions used as the sampling grid (at least 21).
+        sessions: Dates of the NYSE sessions used as the sampling grid (at least one block).
         baseline: Name of the reference portfolio in daily.
+        block: Number of consecutive sessions in each bootstrap block.
         n: Number of bootstrap draws.
         seed: Random seed.
 
@@ -308,8 +310,8 @@ def session_gap_table(
         change against the baseline (pp) and 95% bootstrap intervals (low / high columns).
     """
     days = pd.DatetimeIndex(sessions).sort_values().unique()
-    if len(days) < 21:
-        raise ValueError("At least 21 calendar sessions are required")
+    if len(days) < block:
+        raise ValueError("At least one block of calendar sessions is required")
     values = []
     rows = []
     annualise = 100 * TRADING_DAYS_PER_YEAR
@@ -334,11 +336,8 @@ def session_gap_table(
                 row[f"{col} (bp)"] = 1e4 * aligned[col].mean()
         rows.append(row)
     values = np.array(values)
-    rng = np.random.default_rng(seed)
     boot = np.empty((n, len(rows), values.shape[1]))
-    for draw in range(n):
-        starts = rng.integers(0, len(days) - 20, size=int(np.ceil(len(days) / 21)))
-        sampled_days = (starts[:, None] + np.arange(21)).ravel()[:len(days)]
+    for draw, sampled_days in enumerate(block_indices(len(days), block, n, seed)):
         sample = values[:, :, sampled_days]
         counts = np.isfinite(sample).sum(axis=2)
         boot[draw] = np.divide(

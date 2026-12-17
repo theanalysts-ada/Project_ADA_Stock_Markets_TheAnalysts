@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from src.analysis.witness import picks
+from src.analysis.witness import PERIODS, TOP_LARGE, picks
 
 # Constant of the Corwin-Schultz formula
 K = 3 - 2 * np.sqrt(2)
@@ -73,6 +73,23 @@ def add_spread(df: pd.DataFrame, window: int = 21) -> pd.DataFrame:
     return df
 
 
+def stock_spreads(prices: pd.DataFrame, start: str = "2002-10-01") -> pd.DataFrame:
+    """Spread of every stock and day, from a few months before the first decision night of Part VII.
+
+    The 21-session mean needs the months before 2003, so the window starts in October 2002.
+
+    Args:
+        prices: Flagged prices with asset_type and the adjusted high, low and close.
+        start: First date used.
+
+    Returns:
+        Output of add_spread for the stocks.
+    """
+    stocks = prices.loc[prices["asset_type"].eq("stock") & prices["date"].ge(start),
+                        ["ticker", "date", "high_adj", "low_adj", "close_adj"]]
+    return add_spread(stocks)
+
+
 def with_spread(panel: pd.DataFrame, scores: np.ndarray, spreads: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """Stock-nights of each strategy with the spread known at the close of the decision day.
 
@@ -129,3 +146,25 @@ def picked_spreads(panel: pd.DataFrame, scores: np.ndarray, spreads: pd.DataFram
                       "cost from widest 10 % (%)": 100 * s[s >= s.quantile(0.9)].sum() / s.sum(),
                       "no estimate (%)": 100 * s.isna().mean()}
     return pd.DataFrame(rows).T.round(1)
+
+
+def spread_by_period(panel: pd.DataFrame, scores: np.ndarray, spreads: pd.DataFrame, strategy: str = TOP_LARGE,
+                     periods: list[tuple[int, int]] = PERIODS) -> pd.Series:
+    """Mean estimated spread paid by one strategy in each period, in basis points.
+
+    Spreads fell over time, so each period's break-even cost is compared with the spread of the same period.
+
+    Args:
+        panel: Output of decision_panel.
+        scores: Output of boosted_witness.
+        spreads: Output of add_spread.
+        strategy: Name of the strategy in picks.
+        periods: (first year, last year) of each period, by year of the night.
+
+    Returns:
+        Mean spread (bp) of each period, indexed by "first–last".
+    """
+    d = with_spread(panel, scores, spreads)[strategy]
+    year = d["next_date"].dt.year
+    return pd.Series({f"{a}–{b}": 1e4 * d.loc[year.between(a, b), "spread"].mean() for a, b in periods},
+                     name="mean spread (bp)").round(1)
