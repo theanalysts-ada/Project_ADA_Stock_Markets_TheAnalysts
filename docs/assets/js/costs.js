@@ -11,6 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const before = {
         type: 'bar', orientation: 'h', name: 'Before costs', y, x: rows.map((row) => row.gross),
         marker: { color: NH.colors.night },
+        error_x: {
+          type: 'data', symmetric: false, color: NH.colors.ink, thickness: 1.2, width: 4,
+          array: rows.map((row) => row.gross_high - row.gross),
+          arrayminus: rows.map((row) => row.gross - row.gross_low),
+        },
         customdata: rows.map((row) => row.spread),
         hovertemplate: '%{y}: %{x:+.1f} bp per night before costs<br>mean spread paid %{customdata:.1f} bp<extra></extra>',
       };

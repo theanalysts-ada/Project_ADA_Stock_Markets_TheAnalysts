@@ -10,7 +10,8 @@ DARK = {"color": BUY_HOLD, "lw": 7, "alpha": 0.8}  # 25th-75th percentile
 DOT = {"color": DAY, "markeredgecolor": "black"}  # observed score
 
 
-def plot_pair_scores(results, column, test, scale, xlabel, title=None):
+def plot_pair_scores(results: list[dict], column: str, test: dict, scale: float, xlabel: str,
+                     title: str | None = None) -> plt.Figure:
     """Observed score of each pair against the range of its placebo scores, and the pooled score at the bottom.
 
     Args:
@@ -51,7 +52,7 @@ def plot_pair_scores(results, column, test, scale, xlabel, title=None):
     return fig
 
 
-def plot_pooled_null(test, title=None):
+def plot_pooled_null(test: dict, title: str | None = None) -> plt.Figure:
     """Histogram of the pooled placebo scores, with the observed pooled score and the smallest effect seen reliably.
 
     Args:

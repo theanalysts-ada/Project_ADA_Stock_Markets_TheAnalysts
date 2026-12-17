@@ -2,18 +2,27 @@ import numpy as np
 import pandas as pd
 
 from src.analysis.macro import macro_flags, place_events
-from src.analysis.news import corporate_news_flags
+from src.analysis.news import TIMED_START_YEAR, corporate_news_flags
 from src.analysis.news_study import news_inputs
 from src.analysis.crime import block_means
 from src.data.macro import news_release_calendar
+from src.features.returns import TRADING_DAYS_PER_YEAR
 from src.features.volume import abnormal_volume
 
-START = "2003-01-01"  # 8-K filing times are known from 2003
+START = f"{TIMED_START_YEAR}-01-01"  # 8-K filing times are known from 2003
 SUSPECTS = ["Risk", "News", "Macro", "Crowd", "Crowd, no 8-K"]
 
 
-def suspect_nights(study, calendar):
-    """Stocks of the study sample with 8-K data, from 2003, and a flag for the nights of each suspect."""
+def suspect_nights(study: pd.DataFrame, calendar: pd.DataFrame) -> pd.DataFrame:
+    """Stocks of the study sample with 8-K data, from 2003, and a flag for the nights of each suspect.
+
+    Args:
+        study: Daily price table of the study sample.
+        calendar: One row per date with night_type (Weekday for a normal weekday night).
+
+    Returns:
+        One row per stock and day: ticker, date, r_night, r_day and one True/False column per suspect.
+    """
     df = study.loc[study["asset_type"].eq("stock"), ["ticker", "date", "r_night", "r_day", "volume"]]
     df = abnormal_volume(df.assign(ticker=df["ticker"].astype(str)))
     # Crowd (Part V): the night right after an attention spike
@@ -37,22 +46,33 @@ def suspect_nights(study, calendar):
     return df[["ticker", "date", "r_night", "r_day"] + SUSPECTS].dropna(subset=["r_night", "r_day"])
 
 
-def lineup(df, block=21, n=1000, seed=0):
+def lineup(df: pd.DataFrame, block: int = 21, n: int = 1000, seed: int = 0) -> pd.DataFrame:
     """Part of the night return, the day return and the night - day gap of equal-weighted stocks earned by each suspect.
 
     Each day, the return of the portfolio is the mean return of its stocks, so it splits exactly into
     the part earned by the stocks of a suspect and the rest. A suspect is guilty if its nights earn
     a much larger share of the gap than their share of the nights. Suspects can overlap.
+
+    Args:
+        df: Output of suspect_nights.
+        block: Length of each bootstrap block (trading days).
+        n: Number of bootstrap samples.
+        seed: Random seed.
+
+    Returns:
+        One row for all stock-nights, each suspect and the nights with no suspect: share of the nights (%),
+        night, day and gap (% a year), 95 % CI of the gap (low, high), share of the night return and of the
+        gap (%), gap / nights and its 95 % CI (ratio low, ratio high).
     """
     df = df.assign(gap=df["r_night"] - df["r_day"], weight=1 / df.groupby("date")["date"].transform("size"))
     df["No suspect"] = ~df[["Risk", "News", "Macro", "Crowd"]].any(axis=1)
-    total = df.groupby("date")[["r_night", "gap"]].mean().mean() * 252 * 100
-    rows = {}
+    total = df.groupby("date")[["r_night", "gap"]].mean().mean() * TRADING_DAYS_PER_YEAR * 100
+    rows, draws_of = {}, {}
     for s in ["All stock-nights"] + SUSPECTS + ["No suspect"]:
         w = df["weight"] * (df[s] if s in df else 1)
         # Return earned by the stocks of the suspect each day, in % a year
-        part = 252 * 100 * (df[["r_night", "r_day", "gap"]].mul(w, axis=0)).groupby(df["date"]).sum()
-        draws = block_means(part["gap"].to_numpy(), block, n, seed)
+        part = TRADING_DAYS_PER_YEAR * 100 * (df[["r_night", "r_day", "gap"]].mul(w, axis=0)).groupby(df["date"]).sum()
+        draws = draws_of[s] = block_means(part["gap"].to_numpy(), block, n, seed)
         rows[s] = {"share of the nights (%)": 100 * w.groupby(df["date"]).sum().mean(),
                    "night (% a year)": part["r_night"].mean(), "day (% a year)": part["r_day"].mean(),
                    "gap (% a year)": part["gap"].mean(),
@@ -61,4 +81,9 @@ def lineup(df, block=21, n=1000, seed=0):
                    "share of the gap (%)": 100 * part["gap"].mean() / total["gap"]}
     table = pd.DataFrame(rows).T
     table["gap / nights"] = table["share of the gap (%)"] / table["share of the nights (%)"]
+    # Same blocks for every suspect: its share of the gap in each draw, over its share of the nights
+    ratios = {s: 100 * d / draws_of["All stock-nights"] / table.loc[s, "share of the nights (%)"]
+              for s, d in draws_of.items()}
+    table["ratio low"] = [np.percentile(ratios[s], 2.5) for s in table.index]
+    table["ratio high"] = [np.percentile(ratios[s], 97.5) for s in table.index]
     return table.round(2)

@@ -39,9 +39,23 @@ SILHOUETTE_SAMPLE = 5_000
 
 
 def item_documents(items: pd.Series) -> pd.Series:
-    """'12,7' -> '2.02': current item numbers, without exhibits, sorted and space-separated."""
+    """'12,7' -> '2.02': current item numbers, without exhibits, sorted and space-separated.
+
+    Args:
+        items: Raw SEC item lists, one string per filing (e.g. "2.02,9.01").
+
+    Returns:
+        One item document per filing, with the same index (empty string when no item is left).
+    """
     def clean(raw: str) -> str:
-        """Current item codes of one filing, without ignored items, sorted."""
+        """Current item codes of one filing, without ignored items, sorted.
+
+        Args:
+            raw: Comma-separated item list of one filing.
+
+        Returns:
+            The item codes, space-separated.
+        """
         codes = {OLD_ITEMS.get(code.strip(), code.strip()) for code in raw.split(",")}
         return " ".join(sorted(codes - IGNORED_ITEMS))
 
@@ -51,12 +65,21 @@ def item_documents(items: pd.Series) -> pd.Series:
 
 
 def cluster_items(
-    docs: pd.Series, k: int = N_TYPES, ks=range(4, 21, 2), seed: int = 0,
+    docs: pd.Series, k: int = N_TYPES, ks: range = range(4, 21, 2), seed: int = 0,
 ) -> tuple[pd.Series, pd.Series]:
     """k-means with k clusters on TF-IDF item vectors, and the silhouette score of each k in ks.
 
     Identical item combinations are clustered once, weighted by how often they occur.
-    Returns the cluster of each combination and the silhouette curve.
+
+    Args:
+        docs: Item documents from item_documents (no empty ones).
+        k: Number of clusters kept.
+        ks: Values of k for the silhouette curve (only those below the number of combinations).
+        seed: Random seed.
+
+    Returns:
+        The cluster of each item combination (indexed by combination), and the silhouette curve
+        (indexed by k).
     """
     combos = docs.value_counts()
     vectors = TfidfVectorizer(token_pattern=r"\S+").fit(docs).transform(combos.index)
@@ -72,7 +95,16 @@ def cluster_items(
 
 
 def cluster_profiles(docs: pd.Series, combo_labels: pd.Series) -> tuple[pd.DataFrame, pd.Series]:
-    """Share of filings (%) of each cluster that report each item, and a readable name per cluster."""
+    """Share of filings (%) of each cluster that report each item, and a readable name per cluster.
+
+    Args:
+        docs: Item documents from item_documents.
+        combo_labels: Cluster of each item combination, from cluster_items.
+
+    Returns:
+        One row per named cluster, sorted by size: number of filings and share of filings reporting
+        each item (%), rounded to 1 decimal; and the cluster name of each combination.
+    """
     combos = docs.value_counts()
     present = combos.index.to_series().str.get_dummies(sep=" ").mul(combos, axis=0)
     cluster = combo_labels.loc[combos.index]
@@ -98,6 +130,12 @@ def news_type_flags(typed: pd.DataFrame) -> pd.DataFrame:
     """One news type per issuer, session and half (night / day).
 
     When an issuer files several 8-Ks in the same half-session, the one with the most items is kept.
+
+    Args:
+        typed: Timed 8-Ks with cik, i, timing, doc and news_type.
+
+    Returns:
+        One row per (cik, i): night_type and day_type (missing when nothing was filed in that half).
     """
     typed = typed.assign(n_items=typed["doc"].str.count(" ") + 1)
     typed = typed.sort_values("n_items", ascending=False).drop_duplicates(["cik", "i", "timing"])
@@ -112,6 +150,13 @@ def news_type_regression(days: pd.DataFrame) -> pd.DataFrame:
     intraday return. Abnormal return = return - mean return of all stocks on the same date, so only
     the event rows enter the regression (no intercept, one dummy per type). Errors are clustered by
     date and stock; p-values are Holm-adjusted over all coefficients of the table.
+
+    Args:
+        days: Stock-days with date, ticker, r_night, r_day, night_type and day_type.
+
+    Returns:
+        One row per half, outcome and news type: coef (bp), 95% CI, p-value, events and p (Holm),
+        rounded to 3 decimals.
     """
     rows = []
     for half in ["night", "day"]:
@@ -140,6 +185,13 @@ def premium_shares(days: pd.DataFrame) -> pd.DataFrame:
     """Share of stock-days and of the summed overnight return and night - day gap, by overnight news type.
 
     A ratio above 1 means the news type contributes more to the overnight premium than its frequency.
+
+    Args:
+        days: Stock-days with r_night, r_day and night_type.
+
+    Returns:
+        One row per overnight news type (and "No overnight 8-K"): stock-days, the three shares (%)
+        and the overnight ratio, sorted by stock-days and rounded to 2 decimals.
     """
     groups = days["night_type"].fillna("No overnight 8-K")
     night = days["r_night"].astype(float)
@@ -154,10 +206,17 @@ def premium_shares(days: pd.DataFrame) -> pd.DataFrame:
     return table.sort_values("stock-days", ascending=False).round(2)
 
 
-def run_news_types(panel: pd.DataFrame, filings: pd.DataFrame, k: int = N_TYPES) -> dict:
+def run_news_types(panel: pd.DataFrame, filings: pd.DataFrame, k: int = N_TYPES) -> dict[str, pd.DataFrame | pd.Series]:
     """Cluster the timed original 8-Ks of the panel's issuers and relate each type to returns.
 
-    panel: build_news_panel output; filings: assign_sessions output with an items column.
+    Args:
+        panel: Stock-day panel from build_news_panel.
+        filings: Filings with sessions, from assign_sessions, with an items column.
+        k: Number of news types.
+
+    Returns:
+        silhouette (score per k), profile (cluster_profiles, with the share filed at night),
+        reactions (news_type_regression) and premium (premium_shares).
     """
     days = panel.loc[panel["timed"] & ~panel["unknown"], ["date", "ticker", "cik", "i", "r_night", "r_day"]]
     days = days.dropna(subset=["r_night", "r_day"])

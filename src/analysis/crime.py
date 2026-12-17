@@ -64,12 +64,28 @@ def strategy_headline(pair: pd.DataFrame) -> pd.DataFrame:
 
 
 def ticker_wealth(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
-    """strategy_paths for one ticker of a price table."""
+    """strategy_paths for one ticker of a price table.
+
+    Args:
+        df: Price table with ticker, date, r_night and r_day.
+        ticker: Ticker to keep.
+
+    Returns:
+        Table returned by strategy_paths for that ticker: date, night, day and buy_hold.
+    """
     return strategy_paths(df[df["ticker"] == ticker])
 
 
 def crime_headline(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
-    """strategy_headline for one ticker of a price table."""
+    """strategy_headline for one ticker of a price table.
+
+    Args:
+        df: Price table with ticker, date, r_night and r_day.
+        ticker: Ticker to keep.
+
+    Returns:
+        Table returned by strategy_headline for that ticker, one row per strategy.
+    """
     return strategy_headline(df[df["ticker"] == ticker])
 
 
@@ -122,12 +138,27 @@ def make_books(df: pd.DataFrame, portfolios: dict[str, pd.DataFrame] | None = No
 
 
 def portfolio_paths(portfolios: dict[str, pd.DataFrame], names: list[str] | None = None) -> dict[str, pd.DataFrame]:
-    """Cumulative wealth of $1 for a subset of study_portfolios."""
+    """Cumulative wealth of $1 for a subset of study_portfolios.
+
+    Args:
+        portfolios: Output of study_portfolios (name -> table with date, r_night and r_day).
+        names: Portfolios to keep; all portfolios if None.
+
+    Returns:
+        Portfolio name -> table returned by strategy_paths.
+    """
     return {name: strategy_paths(portfolios[name]) for name in (names or portfolios)}
 
 
 def portfolio_headlines(portfolios: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Stack strategy_headline for each portfolio."""
+    """Stack strategy_headline for each portfolio.
+
+    Args:
+        portfolios: Portfolio name -> table with date, r_night and r_day.
+
+    Returns:
+        Tables of strategy_headline stacked, indexed by (portfolio, strategy).
+    """
     return pd.concat({name: strategy_headline(pair) for name, pair in portfolios.items()}, names=["portfolio", "strategy"])
 
 
@@ -241,7 +272,17 @@ def night_indicator_regression(df: pd.DataFrame, log: bool = False) -> pd.DataFr
 
 # 21 sessions ~ one trading month; 1000 draws balance precision and runtime; seed=0 fixes the draws.
 def block_means(x: np.ndarray, block: int = 21, n: int = 1000, seed: int = 0) -> np.ndarray:
-    """Means of n block-bootstrap samples of x: blocks of consecutive days, drawn at random and glued together."""
+    """Means of n block-bootstrap samples of x: blocks of consecutive days, drawn at random and glued together.
+
+    Args:
+        x: Daily values, in date order.
+        block: Length of each block of consecutive days.
+        n: Number of bootstrap samples.
+        seed: Random seed.
+
+    Returns:
+        Array of n means, one per bootstrap sample of the same length as x.
+    """
     starts = np.random.default_rng(seed).integers(0, len(x) - block + 1, size=(n, -(-len(x) // block)))
     idx = (starts[:, :, None] + np.arange(block)).reshape(n, -1)[:, :len(x)]
     return x[idx].mean(axis=1)

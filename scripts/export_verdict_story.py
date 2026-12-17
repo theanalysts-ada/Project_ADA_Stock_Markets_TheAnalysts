@@ -14,13 +14,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.inspection import permutation_importance
 
 from scripts.export_costs_story import costs_studies, write_costs_story
 from src.analysis.trial import lineup, suspect_nights
 from src.analysis.crime import block_means, make_books, study_portfolios
 from src.analysis.verdict import VERDICT_BOOKS, break_even_costs, gap_before_after
-from src.analysis.witness import (CLUES, add_clues, boosted_witness, decision_inputs, decision_panel,
+from src.analysis.witness import (add_clues, boosted_witness, clue_importance, decision_inputs, decision_panel,
                                   night_and_day_after, night_auc, strategy_books, strategy_table, walk_forward)
 from src.config import STUDY_START_YEAR
 from src.data.load import load_prices
@@ -34,8 +33,8 @@ from src.features.returns import add_dollar_volume, add_price_night, add_returns
 BOOKS = {"SPY": "SPY", "Stocks, dollar-volume": "Stocks, weighted by traded value",
          "ETFs, dollar-volume": "ETFs, weighted by traded value", "Stocks, equal-weighted": "Stocks, equal-weighted"}
 CLUE_NAMES = {
-    "clv": "Where it closed in the day's range", "r_day": "Return of the day", "r_night": "Last night",
-    "night_l1": "The night before", "night_mean5": "Mean night, last week", "night_mean20": "Mean night, last month",
+    "clv": "Where it closed in the day's range", "r_day": "Return of the day", "r_night": "Overnight return into today",
+    "night_l1": "Overnight return into yesterday", "night_mean5": "Mean night, last week", "night_mean20": "Mean night, last month",
     "night_mean60": "Mean night, last 3 months", "night_mean120": "Mean night, last 6 months",
     "night_mean250": "Mean night, last year", "range_hl": "High–low range of the day",
     "log_dollar_volume": "Dollars traded", "log_abn_volume": "Abnormal volume", "vol20": "Volatility, last month",
@@ -93,10 +92,7 @@ def main(docs: Path) -> None:
     scores, auc_boost, model = boosted_witness(panel)
     nights = night_auc(panel, scores)
     low, high = np.percentile(block_means(nights.to_numpy()), [2.5, 97.5])
-    test = panel[panel["next_date"].dt.year.eq(2020) & panel["target"].ne(0)]
-    shuffled = permutation_importance(model, test[CLUES].to_numpy(np.float32), test["target_rel"].gt(0),
-                                      scoring="roc_auc", n_repeats=3, random_state=0)
-    importance = pd.Series(shuffled.importances_mean, index=CLUES).sort_values(ascending=False).head(8)
+    importance = clue_importance(model, panel, year=2020).sort_values(ascending=False).head(8)
 
     # VII.3c Choosing the nights
     books_3c = strategy_books(panel, scores)
@@ -114,7 +110,8 @@ def main(docs: Path) -> None:
         "lineup": [{"suspect": name, "nights": r(row["share of the nights (%)"]),
                     "night_return": r(row["share of the night return (%)"]), "gap": r(row["share of the gap (%)"]),
                     "earned": r(row["gap (% a year)"], 2), "low": r(row["low"], 2), "high": r(row["high"], 2),
-                    "ratio": r(row["gap / nights"], 2)}
+                    "ratio": r(row["gap / nights"], 2), "ratio_low": r(row["ratio low"], 2),
+                    "ratio_high": r(row["ratio high"], 2)}
                    for name, row in suspects.drop("All stock-nights").iterrows()],
         "stopped": [{"book": label, "before": r(stopped.loc[name, "before"]), "after": r(stopped.loc[name, "after"]),
                      "change": r(stopped.loc[name, "change"]), "low": r(stopped.loc[name, "change low"]),

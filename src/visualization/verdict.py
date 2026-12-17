@@ -1,11 +1,20 @@
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
 from src.visualization.plots import BUY_HOLD, DAY, ETF, NIGHT, STOCK
 
 
-def plot_wealth_after_costs(series, title):
-    """Figure V1: value of $1 held overnight after each cost, and buy-and-hold."""
+def plot_wealth_after_costs(series: dict[str, pd.DataFrame], title: str) -> plt.Figure:
+    """Figure V1: value of $1 held overnight after each cost, and buy-and-hold.
+
+    Args:
+        series: Dictionary {name: output of wealth_after_costs}, one panel per entry.
+        title: Title of the figure.
+
+    Returns:
+        The figure.
+    """
     fig, axes = plt.subplots(1, len(series), sharey=True, figsize=(5.2 * len(series), 4.6))
     for ax, (name, wealth) in zip(np.atleast_1d(axes), series.items()):
         costs = [c for c in wealth.columns if c.endswith(" bp")]
@@ -20,8 +29,17 @@ def plot_wealth_after_costs(series, title):
     return fig
 
 
-def plot_witness(auc, coefs, title):
-    """Figure V2: AUC of the model each test year, and the mean weight of each feature."""
+def plot_witness(auc: pd.Series, coefs: pd.DataFrame, title: str) -> plt.Figure:
+    """Figure V2: AUC of the model each test year, and the mean weight of each feature.
+
+    Args:
+        auc: AUC by test year, output of walk_forward.
+        coefs: Coefficients by test year and feature, output of walk_forward.
+        title: Title of the figure.
+
+    Returns:
+        The figure.
+    """
     fig, (left, right) = plt.subplots(1, 2, figsize=(12, 4.6), width_ratios=[1, 1.2])
     left.bar(auc.index, auc, color=NIGHT)
     left.axhline(0.5, color="black", lw=0.8)
@@ -35,8 +53,16 @@ def plot_witness(auc, coefs, title):
     return fig
 
 
-def plot_lineup(table, title):
-    """Figure V0: share of the stock-nights, of the night return and of the night - day gap of each suspect."""
+def plot_lineup(table: pd.DataFrame, title: str) -> plt.Figure:
+    """Figure V0: share of the stock-nights, of the night return and of the night - day gap of each suspect.
+
+    Args:
+        table: Output of lineup.
+        title: Title of the figure.
+
+    Returns:
+        The figure.
+    """
     t = table.drop("All stock-nights").iloc[::-1]
     y = np.arange(len(t))
     fig, ax = plt.subplots(figsize=(9, 4.6))
@@ -49,8 +75,18 @@ def plot_lineup(table, title):
     return fig
 
 
-def plot_sharper_witness(auc_old, auc_new, importance, title):
-    """Figure V3: AUC of the two models each test year, and the clues the new model relies on most."""
+def plot_sharper_witness(auc_old: pd.Series, auc_new: pd.Series, importance: pd.Series, title: str) -> plt.Figure:
+    """Figure V3: AUC of the two models each test year, and the clues the new model relies on most.
+
+    Args:
+        auc_old: AUC by test year of the logistic regression, output of walk_forward.
+        auc_new: AUC by test year of the gradient boosting, output of boosted_witness.
+        importance: Drop in AUC by clue, output of clue_importance.
+        title: Title of the figure.
+
+    Returns:
+        The figure.
+    """
     fig, (left, right) = plt.subplots(1, 2, figsize=(12, 4.6), layout="constrained")
     left.bar(auc_old.index - 0.2, auc_old, width=0.4, color=BUY_HOLD, label="Logistic regression")
     left.bar(auc_new.index + 0.2, auc_new, width=0.4, color=NIGHT, label="Gradient boosting")
@@ -65,8 +101,17 @@ def plot_sharper_witness(auc_old, auc_new, importance, title):
     return fig
 
 
-def plot_strategies(books, title, cost_bp=5):
-    """Figure V4: value of $1 for each strategy, without costs and after cost_bp per round trip."""
+def plot_strategies(books: dict[str, pd.Series], title: str, cost_bp: int = 5) -> plt.Figure:
+    """Figure V4: value of $1 for each strategy, without costs and after cost_bp per round trip.
+
+    Args:
+        books: Output of strategy_books (night return of each strategy, NaN = no stock held).
+        title: Title of the figure.
+        cost_bp: Cost per round trip (bp), paid only on nights with a stock held.
+
+    Returns:
+        The figure.
+    """
     fig, ax = plt.subplots()
     for (name, r), color in zip(books.items(), [BUY_HOLD, STOCK, ETF, NIGHT, DAY]):
         held, r = r.notna(), r.fillna(0)  # no stock held: cash, no cost

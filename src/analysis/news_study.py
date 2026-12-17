@@ -24,7 +24,15 @@ TIMED = f"{TIMED_START_YEAR}-01-01"
 
 
 def news_inputs(end: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Load verified issuers and include filings beyond the last price date."""
+    """Load verified issuers and include filings beyond the last price date.
+
+    Args:
+        end: Last price date of the study.
+
+    Returns:
+        The ticker-to-CIK table (verify_identity), the session table (session_windows)
+        and the filings with their sessions (assign_sessions).
+    """
     identity = verify_identity(
         pd.read_parquet(EDGAR_DIR / "mapping.parquet"), pd.read_parquet(EDGAR_DIR / "issuers.parquet"),
     )
@@ -33,13 +41,30 @@ def news_inputs(end: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataF
     return identity, windows, assign_sessions(filings, windows)
 
 
-def _quiet_only(books: dict) -> dict:
-    """Keep the books that do not exclude macro releases."""
+def _quiet_only(books: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Keep the books that do not exclude macro releases.
+
+    Args:
+        books: Daily portfolios by name, from corporate_gap_books.
+
+    Returns:
+        The same portfolios without "Exclude macro" and "Exclude both".
+    """
     return {name: book for name, book in books.items() if name not in {"Exclude macro", "Exclude both"}}
 
 
 def _night_share(panel: pd.DataFrame, col: str) -> pd.Series:
-    """Number and share of stock-days with an overnight 8-K, and their share of the summed returns of col."""
+    """Number and share of stock-days with an overnight 8-K, and their share of the summed returns of col.
+
+    Only stock-days with a known filing time are used.
+
+    Args:
+        panel: Stock-day panel from build_news_panel.
+        col: Overnight return column ("r_night" or "r_night_price").
+
+    Returns:
+        stock-days, share of stock-days (%) and share of summed overnight returns (%).
+    """
     observed = panel.loc[panel["timed"] & ~panel["unknown"]]
     returns = observed[col].astype(float)
     filing = observed["news_night"]
@@ -51,7 +76,19 @@ def _night_share(panel: pd.DataFrame, col: str) -> pd.Series:
 
 
 def run_news_study(study: pd.DataFrame, prices: pd.DataFrame) -> dict:
-    """Use the shared study sample and the full price table for the filter checks."""
+    """Run Part IV: corporate 8-Ks, macro releases and the overnight - intraday gap.
+
+    Use the shared study sample and the full price table for the filter checks.
+
+    Args:
+        study: Shared study sample with ticker, date, asset_type, r_night, r_night_price and r_day.
+        prices: Full price table with the same columns, used for the quality-filter checks.
+
+    Returns:
+        Results by name: coverage, timing, timing_profile, period, gaps, categories, regressions,
+        night_shares, news_types, date_only, selection, screens, macro_counts, macro_returns,
+        macro_contribution, fomc_drift and spy_gaps (tables, except period and news_types).
+    """
     end = study["date"].max()
     identity, windows, assigned = news_inputs(end)
     date_grid = windows.loc[windows["date"].between(FIRST, end), "date"]

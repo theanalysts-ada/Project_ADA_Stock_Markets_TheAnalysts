@@ -94,7 +94,7 @@
       if (!a || !b) return;
       const [x1, y1] = pin(a, box);
       const [x2, y2] = pin(b, box);
-      const sag = Math.max(y1, y2) + 30 + Math.abs(x2 - x1) * 0.08;
+      const sag = Math.max(y1, y2) + 12 + Math.abs(x2 - x1) * 0.04;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', 'M' + x1 + ',' + y1 + ' Q' + (x1 + x2) / 2 + ',' + sag + ' ' + x2 + ',' + y2);
       path.setAttribute('pathLength', '1');

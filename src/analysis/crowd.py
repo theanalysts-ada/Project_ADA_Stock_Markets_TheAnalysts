@@ -8,7 +8,7 @@ from src.config import STUDY_START_YEAR
 # Return units: x100 for %, x10000 for bp; rounding only controls displayed precision.
 
 
-def market_adjust(df, market="SPY"):
+def market_adjust(df: pd.DataFrame, market: str = "SPY") -> pd.DataFrame:
     """Add market-adjusted returns: the return of each stock minus the return of the market on the same date.
 
     Spikes cluster on days when the whole market moves, so the raw returns around a spike mix
@@ -27,7 +27,7 @@ def market_adjust(df, market="SPY"):
     return df
 
 
-def add_news_flags(df):
+def add_news_flags(df: pd.DataFrame) -> pd.DataFrame:
     """Split the attention spikes into spikes with an 8-K and quiet spikes, with the 8-K data of Part IV.
 
     Only the stocks verified in Part IV have 8-K data; their other spikes are in neither group.
@@ -57,7 +57,7 @@ def add_news_flags(df):
     return df
 
 
-def clustered_ci95(values, dates):
+def clustered_ci95(values: pd.Series, dates: pd.Series) -> float:
     """Half-width of the 95% confidence interval of a mean, clustered by date.
 
     Spikes of the same date are not independent (a market-wide day moves all of them together),
@@ -82,8 +82,9 @@ def clustered_ci95(values, dates):
 
 
 # Five sessions on either side show roughly one trading week before and after a spike.
-def event_study(df, window=5, start_year=STUDY_START_YEAR, drop_flags=None, event_col="spike",
-                night_col="r_night", day_col="r_day"):
+def event_study(df: pd.DataFrame, window: int = 5, start_year: int = STUDY_START_YEAR,
+                drop_flags: list[str] | None = None, event_col: str = "spike", night_col: str = "r_night",
+                day_col: str = "r_day") -> pd.DataFrame:
     """Average night and day returns in the days around each event.
 
     Args:
@@ -92,7 +93,8 @@ def event_study(df, window=5, start_year=STUDY_START_YEAR, drop_flags=None, even
         start_year: Data before this year is ignored.
         drop_flags: List of flag columns; returns on flagged rows are ignored.
         event_col: Column that is True on event days (e.g. spike, spike_quiet).
-        night_col, day_col: Returns used (e.g. r_night_mkt and r_day_mkt for market-adjusted returns).
+        night_col: Night return used (e.g. r_night_mkt for market-adjusted returns).
+        day_col: Day return used (e.g. r_day_mkt for market-adjusted returns).
 
     Returns:
         A table with, for each day and each return type: mean, median, 95% CI clustered by date
@@ -132,7 +134,7 @@ def event_study(df, window=5, start_year=STUDY_START_YEAR, drop_flags=None, even
     return pd.DataFrame(results)
 
 
-def hangover_table(results):
+def hangover_table(results: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Key numbers of several event studies: day +1 compared with the days before the spike.
 
     Args:

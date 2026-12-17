@@ -15,7 +15,14 @@ FRED_QUERIES = {"jobs report": "release/dates?release_id=50", "CPI": "series/vin
 
 
 def download_text(url: str) -> str:
-    """Download a web page as text."""
+    """Download a web page as text.
+
+    Args:
+        url: Address of the page.
+
+    Returns:
+        The page content, decoded as UTF-8.
+    """
     request = Request(url, headers={"User-Agent": "EPFL ADA student project"})
     # 60 seconds bounds the wait for each remote page or API response.
     with urlopen(request, timeout=60) as response:
@@ -27,6 +34,14 @@ def bls_release_dates(start: str, end: str, out_dir: Path = MACRO_DIR) -> pd.Dat
 
     We keep the first date of each month, as FRED also lists later corrections.
     The dates are saved in the repository; a FRED_API_KEY is only needed to download them again.
+
+    Args:
+        start: First date, "YYYY-MM-DD".
+        end: Last date, "YYYY-MM-DD".
+        out_dir: Folder of the saved bls_releases.csv.
+
+    Returns:
+        One row per event and month: event, date and release (New York time).
     """
     path = out_dir / "bls_releases.csv"
     if not path.exists():
@@ -53,7 +68,16 @@ def bls_release_dates(start: str, end: str, out_dir: Path = MACRO_DIR) -> pd.Dat
 
 
 def news_release_calendar(start: str, end: str, out_dir: Path = MACRO_DIR) -> pd.DataFrame:
-    """Part IV publication calendar. Eastern agency times are converted by the NYSE mapper."""
+    """Part IV publication calendar. Eastern agency times are converted by the NYSE mapper.
+
+    Args:
+        start: First date, "YYYY-MM-DD".
+        end: Last date, "YYYY-MM-DD".
+        out_dir: Folder with bls_releases.csv and p3_releases.csv.
+
+    Returns:
+        One row per release between start and end: event, date, release (New York time) and scheduled.
+    """
     cached = pd.read_csv(out_dir / "p3_releases.csv", parse_dates=["released_et"])
     cached["date"] = cached["released_et"].dt.normalize()
     cached["release"] = cached["released_et"].dt.tz_localize("America/New_York")

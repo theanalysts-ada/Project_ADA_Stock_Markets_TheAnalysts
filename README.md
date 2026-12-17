@@ -45,7 +45,7 @@ Cleaning: from 1998, we keep a row only if the stock was liquid the day before (
 - **News:** 73.9 % of 8-K filings (80.2 % for earnings) are made outside trading hours. Removing the stock-days within two sessions of a filing lowers the annualised gap from 8.42 % to 6.86 %, but the interval of this quiet gap runs from −0.01 % to 14.94 %.
 - **Crowd:** after a volume spike, the next overnight return rises from about 0.07 % to 0.15 %, 0.08 points above the usual night (the mean of days −5 to −2). The effect is strongest for spikes without news (+0.16 points at night, −0.10 the next day) and disappears when there is an 8-K. The crowd is our main suspect, but not proven.
 - **Confused tickers:** the mix-up does not show in the daily volume of the small stock (p = 0.50), so the experiment is an illustration, not a proof. Overnight, the six pairs gain +0.13 points (p = 0.20), driven by two nights of FORD. The test could only detect an effect of about 0.5 points, so it neither shows nor rules out that demand without information lifts prices overnight.
-- **Verdict:** the gap has faded for SPY and the largest stocks, not for the average stock. The witness predicts good nights only a little (AUC 0.573). Once each stock pays its own spread, no strategy makes money: the best loses 2.6 bp a night. **The effect is real but costs about as much as it earns.**
+- **Verdict:** the gap has faded for SPY and the largest stocks, not for the average stock. The witness predicts good nights only a little (AUC 0.573). Once each stock pays its own spread, none of the strategies we tested makes money: the best loses 2.6 bp a night. **The effect is real but costs about as much as it earns.**
 
 ## Repository structure
 

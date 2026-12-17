@@ -6,7 +6,14 @@ from src.visualization.plots import BUY_HOLD, DAY, NIGHT
 
 # Figure sizes, fonts, offsets and rounding below are display choices only.
 def plot_filing_times(profile: pd.DataFrame) -> plt.Figure:
-    """Figure N1: time of the day at which 8-Ks are filed (New York time)."""
+    """Figure N1: time of the day at which 8-Ks are filed (New York time).
+
+    Args:
+        profile: Share of filings per half-hour slot, from filing_time_profile.
+
+    Returns:
+        The figure.
+    """
     fig, ax = plt.subplots()
     # 9.5 and 16 encode the reference US session, 09:30 to 16:00 New York time.
     ax.axvspan(9.5, 16, color=DAY, alpha=0.12, label="Trading session (9:30–16:00)")
@@ -21,7 +28,14 @@ def plot_filing_times(profile: pd.DataFrame) -> plt.Figure:
 
 
 def plot_news_exclusions(gaps: pd.DataFrame) -> plt.Figure:
-    """Annualized gaps and their 21-session block-bootstrap intervals."""
+    """Annualized gaps and their 21-session block-bootstrap intervals.
+
+    Args:
+        gaps: Gap tables from session_gap_table, for "With dividends" and "Price only" (first index level).
+
+    Returns:
+        The figure.
+    """
     fig, ax = plt.subplots(figsize=(8.2, 4.5), layout="constrained")
     baseline = gaps.loc["With dividends"]
     y = list(range(len(baseline)))[::-1]
@@ -36,8 +50,15 @@ def plot_news_exclusions(gaps: pd.DataFrame) -> plt.Figure:
     return fig
 
 
-def plot_news_types(news_types: dict) -> plt.Figure:
-    """Figure N5: reaction size of each news type, and its weight in the overnight return."""
+def plot_news_types(news_types: dict[str, pd.DataFrame | pd.Series]) -> plt.Figure:
+    """Figure N5: reaction size of each news type, and its weight in the overnight return.
+
+    Args:
+        news_types: Output of run_news_types.
+
+    Returns:
+        The figure.
+    """
     reactions = news_types["reactions"].xs("absolute", level="outcome")["coef (bp)"].unstack("half")
     premium = news_types["premium"].drop(index="No overnight 8-K", errors="ignore")
     order = news_types["profile"].index[::-1]

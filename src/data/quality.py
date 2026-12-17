@@ -22,6 +22,12 @@ def _prev_dollar_volume_rank(df: pd.DataFrame) -> pd.Series:
     """Percentile rank (0-1] of the previous day's dollar volume of each row, among the tickers of the same date.
 
     Every value compared is known at the previous close, so the rank uses no later information.
+
+    Args:
+        df: Table with ticker, date and dollar_volume, sorted by ticker and date.
+
+    Returns:
+        Rank aligned with df; missing on the first row of each ticker.
     """
     prev = df.groupby("ticker", observed=True)["dollar_volume"].shift(1)
     return prev.groupby(df["date"]).rank(pct=True)
@@ -130,5 +136,14 @@ def apply_quality_filter(df: pd.DataFrame, start_year: int, drop_flags: list[str
 
 
 def keep_mask(df: pd.DataFrame, start_year: int, drop_flags: list[str]) -> pd.Series:
-    """True for observations from start_year onwards that raise none of drop_flags."""
+    """True for observations from start_year onwards that raise none of drop_flags.
+
+    Args:
+        df: Table from flag_suspicious.
+        start_year: First year of the study period.
+        drop_flags: Flags whose observations are removed.
+
+    Returns:
+        Boolean mask aligned with df.
+    """
     return (df["date"].dt.year >= start_year) & ~df[drop_flags].any(axis=1)

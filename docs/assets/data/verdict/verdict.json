@@ -8,7 +8,9 @@
    "earned": 4.89,
    "low": 0.92,
    "high": 9.57,
-   "ratio": 2.68
+   "ratio": 2.68,
+   "ratio_low": 0.44,
+   "ratio_high": 10.57
   },
   {
    "suspect": "News",
@@ -18,7 +20,9 @@
    "earned": 3.06,
    "low": 1.3,
    "high": 5.0,
-   "ratio": 1.78
+   "ratio": 1.78,
+   "ratio_low": 1.28,
+   "ratio_high": 4.47
   },
   {
    "suspect": "Macro",
@@ -28,7 +32,9 @@
    "earned": 0.71,
    "low": -2.18,
    "high": 3.47,
-   "ratio": 0.68
+   "ratio": 0.68,
+   "ratio_low": -4.57,
+   "ratio_high": 4.2
   },
   {
    "suspect": "Crowd",
@@ -38,7 +44,9 @@
    "earned": 1.37,
    "low": 1.08,
    "high": 1.72,
-   "ratio": 7.24
+   "ratio": 7.24,
+   "ratio_low": 3.79,
+   "ratio_high": 32.78
   },
   {
    "suspect": "Crowd, no 8-K",
@@ -48,7 +56,9 @@
    "earned": 0.82,
    "low": 0.61,
    "high": 1.09,
-   "ratio": 7.58
+   "ratio": 7.58,
+   "ratio_low": 3.83,
+   "ratio_high": 34.67
   },
   {
    "suspect": "No suspect",
@@ -58,7 +68,9 @@
    "earned": 0.85,
    "low": -3.5,
    "high": 6.0,
-   "ratio": 0.19
+   "ratio": 0.19,
+   "ratio_low": -2.4,
+   "ratio_high": 0.96
   }
  ],
  "stopped": [
@@ -178,7 +190,7 @@
    "drop": 0.0045
   },
   {
-   "clue": "Last night",
+   "clue": "Overnight return into today",
    "drop": 0.004
   },
   {
@@ -194,7 +206,7 @@
    "drop": 0.0033
   },
   {
-   "clue": "The night before",
+   "clue": "Overnight return into yesterday",
    "drop": 0.0032
   }
  ],

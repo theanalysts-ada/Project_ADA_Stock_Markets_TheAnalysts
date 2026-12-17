@@ -15,7 +15,15 @@ QUIET_WINDOW = 2
 
 
 def session_windows(start_date: str, end_date: str) -> pd.DataFrame:
-    """NYSE sessions with previous_close, market_open, market_close (UTC) and i (session number)."""
+    """NYSE sessions with previous_close, market_open, market_close (UTC) and i (session number).
+
+    Args:
+        start_date: First calendar date, "YYYY-MM-DD".
+        end_date: Last calendar date, "YYYY-MM-DD".
+
+    Returns:
+        One row per session: date, previous_close, market_open, market_close and i.
+    """
     # 15 extra calendar days supply a following session to recover the last close.
     end = pd.Timestamp(end_date) + pd.Timedelta(days=15)
     cal = build_night_calendar(start_date, end.strftime("%Y-%m-%d"))
@@ -30,6 +38,13 @@ def assign_sessions(filings: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFram
     """Put each filing in the night (previous close -> open) or the day (open -> close) of a session.
 
     Filings without a time go to the first session on or after their date, with timing "unknown".
+
+    Args:
+        filings: Filings with accepted (UTC), filing_date and time_known, e.g. from load_filings.
+        windows: Session table from session_windows.
+
+    Returns:
+        The filings that fall inside the session grid, with i, date and timing ("night", "day" or "unknown").
     """
     filings = filings.copy()
     known = filings["time_known"].to_numpy()
@@ -57,7 +72,17 @@ def assign_sessions(filings: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFram
 
 
 def filing_time_profile(assigned: pd.DataFrame) -> pd.DataFrame:
-    """Share of 8-Ks accepted in each 30-minute slot of the New York clock."""
+    """Share of 8-Ks accepted in each 30-minute slot of the New York clock.
+
+    Only 8-Ks with a known time, from 2003, are used.
+
+    Args:
+        assigned: Filings with sessions, from assign_sessions.
+
+    Returns:
+        One row per half-hour slot (index hour, 0 to 23.5), columns earnings and other 8-K,
+        in % of the filings of each column.
+    """
     keep = (assigned["form"] == "8-K") & assigned["time_known"] & (assigned["date"].dt.year >= TIMED_START_YEAR)
     eight_k = assigned[keep]
     time = eight_k["accepted_ny"]
@@ -70,7 +95,17 @@ def filing_time_profile(assigned: pd.DataFrame) -> pd.DataFrame:
 
 
 def timing_summary(assigned: pd.DataFrame) -> pd.DataFrame:
-    """Share of 8-Ks filed in the night, in the trading day, or at an unknown time."""
+    """Share of 8-Ks filed in the night, in the trading day, or at an unknown time.
+
+    Only 8-Ks from 2003 are used.
+
+    Args:
+        assigned: Filings with sessions, from assign_sessions.
+
+    Returns:
+        One row per group (all 8-Ks, earnings, other 8-Ks): night, day and unknown shares (%)
+        and the number n of filings, rounded to 1 decimal.
+    """
     eight_k = assigned[(assigned["form"] == "8-K") & (assigned["date"].dt.year >= TIMED_START_YEAR)]
     groups = {
         "all 8-Ks": eight_k,
@@ -97,6 +132,18 @@ def build_news_panel(
 
     A stock-day is quiet when the company filed nothing within quiet_window sessions.
     Night / day flags need the filing time, so they are reliable only when timed is True.
+
+    Args:
+        stocks: Stock-days with ticker, date and returns.
+        identity: Ticker-to-CIK table from verify_identity.
+        assigned: Filings with sessions, from assign_sessions.
+        windows: Session table from session_windows.
+        start_year: First year kept.
+        quiet_window: Number of sessions on each side without any filing for a quiet stock-day.
+
+    Returns:
+        The stock-days with cik, i, the 8-K flags (news_night, news_day, earnings_night, earnings_day,
+        unknown), filing_distance, quiet and timed.
     """
     verified = identity.loc[identity["status"] == "verified", ["ticker", "cik", "first_filing"]]
     panel = stocks.merge(verified, on="ticker")
@@ -127,7 +174,14 @@ def build_news_panel(
 
 
 def daily_mean(df: pd.DataFrame) -> pd.DataFrame:
-    """Equal-weighted overnight and intraday returns per date, with the number of stocks n."""
+    """Equal-weighted overnight and intraday returns per date, with the number of stocks n.
+
+    Args:
+        df: Stock-days with date, r_night and r_day.
+
+    Returns:
+        One row per date: r_night and r_day (mean over stocks) and n.
+    """
     by_date = df.groupby("date")
     daily = pd.DataFrame({"r_night": by_date["r_night"].mean(), "r_day": by_date["r_day"].mean(), "n": by_date.size()})
     return daily.reset_index()
@@ -137,6 +191,14 @@ def news_regression(panel: pd.DataFrame, night_col: str = "r_night") -> pd.DataF
     """Overnight 8-K associations with signed and absolute returns, in bp, from 2003.
 
     The fixed effects are removed by subtracting the mean of each date; errors are clustered by date and stock.
+
+    Args:
+        panel: Stock-day panel from build_news_panel.
+        night_col: Overnight return column ("r_night" or "r_night_price").
+
+    Returns:
+        One row per outcome (r_night, |r_night|) and regressor (earnings 8-K, other 8-K): coef (bp),
+        95% CI, p-value and number of observations, rounded to 3 decimals.
     """
     days = panel[panel["timed"] & ~panel["unknown"]].dropna(subset=[night_col])
     r = 10000 * days[night_col].astype(float)
@@ -165,7 +227,16 @@ def news_regression(panel: pd.DataFrame, night_col: str = "r_night") -> pd.DataF
 
 
 def filing_session_distance(panel: pd.DataFrame, assigned: pd.DataFrame) -> np.ndarray:
-    """Distance to the nearest observed filing, including amendments and untimed filings."""
+    """Distance to the nearest observed filing, including amendments and untimed filings.
+
+    Args:
+        panel: Stock-days with cik and i (session number).
+        assigned: Filings with cik and i, e.g. from assign_sessions.
+
+    Returns:
+        For each panel row, the number of sessions to the nearest filing of the same company
+        (inf when the company has no filing).
+    """
     distances = np.full(len(panel), np.inf, dtype="float32")
     sessions = {
         cik: np.unique(group["i"]) for cik, group in assigned.groupby("cik", sort=False)
@@ -190,6 +261,16 @@ def corporate_news_flags(
 
     The acceptance-time flags apply from 2003 when the issuer-session has no
     untimed original filing. Before then, use observed_filing or quiet_2.
+
+    Args:
+        keys: Table with ticker and date.
+        identity: Ticker-to-CIK table from verify_identity.
+        assigned: Filings with sessions, from assign_sessions.
+        windows: Session table from session_windows.
+
+    Returns:
+        One row per (ticker, date) of keys: observed_filing, quiet_2, news_night, news_day and earnings
+        (nullable booleans, missing when the stock-day is not covered or the time is not known).
     """
     keys = keys[["ticker", "date"]].drop_duplicates()
     marked = build_news_panel(keys, identity, assigned, windows)
@@ -213,6 +294,18 @@ def session_gap_table(
     Dates excluded by a filter stay on the sampling grid and contribute no
     observation to that portfolio's conditional mean. Both portfolios use the
     same block draws for differences. Columns prefixed abs are optional.
+
+    Args:
+        daily: Daily portfolios by name, each with date, r_night, r_day and n (e.g. from daily_mean);
+            abs_night and abs_day are optional.
+        sessions: Dates of the NYSE sessions used as the sampling grid (at least 21).
+        baseline: Name of the reference portfolio in daily.
+        n: Number of bootstrap draws.
+        seed: Random seed.
+
+    Returns:
+        One row per portfolio: stock-days, dates, coverage (%), night and day means (bp), annualised gap (%),
+        change against the baseline (pp) and 95% bootstrap intervals (low / high columns).
     """
     days = pd.DatetimeIndex(sessions).sort_values().unique()
     if len(days) < 21:
@@ -266,8 +359,20 @@ def session_gap_table(
     return pd.DataFrame(rows).set_index("sample")
 
 
-def corporate_gap_books(panel: pd.DataFrame, macro_dates=(), night_col: str = "r_night") -> dict:
-    """Use the same stock-days for total returns and price-only returns."""
+def corporate_gap_books(
+    panel: pd.DataFrame, macro_dates: pd.Series | tuple = (), night_col: str = "r_night",
+) -> dict[str, pd.DataFrame]:
+    """Use the same stock-days for total returns and price-only returns.
+
+    Args:
+        panel: Stock-day panel from build_news_panel.
+        macro_dates: Dates with a macro release, removed in "Exclude macro" and "Exclude both".
+        night_col: Overnight return column ("r_night" or "r_night_price").
+
+    Returns:
+        Daily portfolios (from daily_mean) by sample: All covered, Quiet ±1, Quiet ±2, Quiet ±5,
+        Exclude macro and Exclude both.
+    """
     cols = ["date", "r_night", "r_night_price", "r_day"]
     valid = np.isfinite(panel[cols[1:]]).all(axis=1)
     distance = panel["filing_distance"]
@@ -289,6 +394,14 @@ def corporate_event_books(panel: pd.DataFrame, night_col: str = "r_night") -> tu
 
     A same-session amendment alone is in residual. Quiet uses the primary ±2
     session window. Contributions use stock-day sums, gaps use daily portfolios.
+
+    Args:
+        panel: Stock-day panel from build_news_panel.
+        night_col: Overnight return column ("r_night" or "r_night_price").
+
+    Returns:
+        Daily portfolios by category (from daily_mean, with abs_night and abs_day), and the share (%)
+        of each category in the summed night returns.
     """
     eligible = panel["timed"] & ~panel["unknown"]
     eligible &= np.isfinite(panel[["r_night", "r_night_price", "r_day"]]).all(axis=1)

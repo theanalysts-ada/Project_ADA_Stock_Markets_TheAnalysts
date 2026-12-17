@@ -7,7 +7,7 @@ from src.analysis.witness import picks
 K = 3 - 2 * np.sqrt(2)
 
 
-def corwin_schultz(df):
+def corwin_schultz(df: pd.DataFrame) -> pd.DataFrame:
     """Daily bid-ask spread estimated from the high and low prices of two consecutive days.
 
     Corwin, S. A. and Schultz, P. (2012), A simple way to estimate bid-ask spreads from daily
@@ -53,7 +53,7 @@ def corwin_schultz(df):
     return df
 
 
-def add_spread(df, window=21):
+def add_spread(df: pd.DataFrame, window: int = 21) -> pd.DataFrame:
     """Cost of a round trip for each stock and day: the mean of the daily estimates of the last `window` days.
 
     One daily estimate is very noisy, so we average about a month of them. The mean uses only the day
@@ -73,7 +73,22 @@ def add_spread(df, window=21):
     return df
 
 
-def net_books(panel, scores, spreads):
+def with_spread(panel: pd.DataFrame, scores: np.ndarray, spreads: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Stock-nights of each strategy with the spread known at the close of the decision day.
+
+    Args:
+        panel: Output of decision_panel.
+        scores: Output of boosted_witness.
+        spreads: Output of add_spread (ticker, date, spread).
+
+    Returns:
+        Dictionary {strategy: stock-nights it holds, with a spread column}, as picks.
+    """
+    cost = spreads[["ticker", "date", "spread"]].assign(ticker=lambda d: d["ticker"].astype(str))
+    return {name: d.merge(cost, on=["ticker", "date"], how="left") for name, d in picks(panel, scores).items()}
+
+
+def net_books(panel: pd.DataFrame, scores: np.ndarray, spreads: pd.DataFrame) -> dict[str, pd.Series]:
     """Night return of each strategy after paying the estimated spread of every stock it holds.
 
     Buying at the close and selling at the open is one round trip: the investor pays the spread once.
@@ -86,21 +101,13 @@ def net_books(panel, scores, spreads):
     Returns:
         Dictionary {strategy: net night return of each night, equal-weighted}, as strategy_books.
     """
-    cost = spreads[["ticker", "date", "spread"]].copy()
-    cost["ticker"] = cost["ticker"].astype(str)
-
-    chosen = picks(panel, scores)
+    chosen = with_spread(panel, scores, spreads)
     nights = chosen["All stocks"]["next_date"].drop_duplicates().sort_values()
-    books = {}
-    for name, d in chosen.items():
-        # The cost is the spread known at the close of the decision day
-        d = d.merge(cost, on=["ticker", "date"], how="left")
-        d["net"] = (1 + d["target"]) * (1 - d["spread"]) - 1
-        books[name] = d.groupby("next_date")["net"].mean().reindex(nights)
-    return books
+    net = {name: d.assign(net=(1 + d["target"]) * (1 - d["spread"]) - 1) for name, d in chosen.items()}
+    return {name: d.groupby("next_date")["net"].mean().reindex(nights) for name, d in net.items()}
 
 
-def picked_spreads(panel, scores, spreads):
+def picked_spreads(panel: pd.DataFrame, scores: np.ndarray, spreads: pd.DataFrame) -> pd.DataFrame:
     """Estimated spread of the stocks held by each strategy, in basis points (1 bp = 0.01 %).
 
     The median is the spread of a typical stock-night. The mean is what the strategy pays on average:
@@ -112,13 +119,13 @@ def picked_spreads(panel, scores, spreads):
         spreads: Output of add_spread.
 
     Returns:
-        One row per strategy: median and mean spread (bp) and share of stock-nights without an estimate (%).
+        One row per strategy: median and mean spread (bp), share of the cost paid on the 10 % widest
+        spreads (%) and share of stock-nights without an estimate (%).
     """
-    cost = spreads[["ticker", "date", "spread"]].copy()
-    cost["ticker"] = cost["ticker"].astype(str)
     rows = {}
-    for name, d in picks(panel, scores).items():
-        s = d.merge(cost, on=["ticker", "date"], how="left")["spread"]
+    for name, d in with_spread(panel, scores, spreads).items():
+        s = d["spread"]
         rows[name] = {"median spread (bp)": 1e4 * s.median(), "mean spread (bp)": 1e4 * s.mean(),
+                      "cost from widest 10 % (%)": 100 * s[s >= s.quantile(0.9)].sum() / s.sum(),
                       "no estimate (%)": 100 * s.isna().mean()}
     return pd.DataFrame(rows).T.round(1)
