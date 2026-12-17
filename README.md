@@ -2,7 +2,7 @@
 
 **Data story:** [read the investigation](https://theanalysts-ada.github.io/Project_ADA_Stock_Markets_TheAnalysts/)
 
-**3D version:** [explore the case in 3D](https://theanalysts-ada.github.io/TheAnalysts3D/), an interactive version of the same story (the article above is the reference).
+**3D version:** [explore the case in 3D](https://theanalysts-ada.github.io/TheAnalysts3D/), an interactive version of the same story (the article above is the reference). Its code is in [theanalysts-ada/TheAnalysts3D](https://github.com/theanalysts-ada/TheAnalysts3D).
 
 **Results notebook:** [`results.ipynb`](results.ipynb)
 
