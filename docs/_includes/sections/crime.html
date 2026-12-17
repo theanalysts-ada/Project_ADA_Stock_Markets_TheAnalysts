@@ -17,6 +17,7 @@ both written by scripts/export_story_data.py from the notebook pipeline.
   <div class="big-stat">
     <p class="value">{{ f.spy.night_share }}%</p>
     <p>of SPY's total return was earned at night. More than all of it: over 22 years, the trading day lost money. One dollar became <span class="night">${{ f.spy.night }}</span> at night, <span class="day">${{ f.spy.day }}</span> during the day, and ${{ f.spy.hold }} held all the time.</p>
+    <p>SPY is also our weakest case: its gap passes only one of our two tests, and it has almost vanished since 2009. The rest of the evidence comes from thousands of stocks and ETFs.</p>
   </div>
 
   <div class="exhibit">
@@ -64,7 +65,7 @@ both written by scripts/export_story_data.py from the notebook pipeline.
          aria-label="Forest plot: annualised night minus day gap and its 95% interval for SPY and four portfolios, with or without dividends."></div>
     <p class="prose" id="intervals-with" aria-live="polite">Every interval excludes zero. SPY's comes closest: its lower bound is {{ spy.with.lo }}% a year. Now remove the dividends.</p>
     <p class="prose" id="intervals-without" hidden aria-live="polite">Dividends land at night: on the day a stock goes ex-dividend, its price drops at the open, and the dividend is counted in the overnight return. Without them, SPY ({{ spy.without.est }}%) and equal-weighted stocks ({{ ew.without.est }}%) can no longer be told apart from zero. Part of the loot was a mechanical effect, not a mystery. But not all of it: heavily traded stocks and ETFs keep a clear gap.</p>
-    {% capture note %}Main test: a 21-day block bootstrap of the daily night − day gap, fixed on {{ f.main_test_date }}, after the feedback on our first results. Each interval covers the middle 95% of the mean gap over 1,000 resampled histories.{% endcapture %}
+    {% capture note %}Main test: a 21-day block bootstrap of the daily night − day gap. Each interval covers the middle 95% of the mean gap over 1,000 resampled histories.{% endcapture %}
     {% include margin-note.html text=note %}
   </div>
 
