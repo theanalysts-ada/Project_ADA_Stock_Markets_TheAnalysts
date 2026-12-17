@@ -9,7 +9,7 @@ scripts/export_experiment_story.py. See docs/CONTRIBUTING.md.
 <p class="prose">We follow six pairs reported by the press and by research on ticker confusion: F / FORD, HPQ / HP, NWL / GGG, FCFS / FCF, AMSWA / AMS and TCPC / TCP. For each pair, the events are the spikes of the well-known stock, without the days when the small one files an 8-K of its own. We compare them with placebos: the same calculation on the spikes of other US stocks of the size of the well-known one.</p>
 
 <p class="prose"><span class="tag">Alibi check ·</span> First, is the mix-up visible at all? If investors confuse the tickers, the small stock should trade more on the spike days of the well-known one. It trades about {{ xp.volume_pct }} % more, but it does the same on placebo days ({{ xp.volume_placebo_pct }} %, p = {{ xp.volume_p }}), so nothing here is specific to the mix-up. The experiment is therefore an illustration, not a proof. We still look at the night after: each dot below is a pair, and the bars show where its placebos fall.</p>
-{% capture pairs_caption %}Extra overnight return of the small stock after the spikes of the well-known one, in percentage points, {{ xp.events }} events. Light bars: 90 % of the placebos; dark bars: the middle half.{% endcapture %}
+{% capture pairs_caption %}Extra overnight return of the small stock after the spikes of the well-known one, in percentage points, {{ xp.events }} events. Light bars: 90% of the placebos; dark bars: the middle half.{% endcapture %}
 {% include exhibit.html id="chart-experiment-pairs" label="Exhibit I2 · 06:30 · The mix-up"
    title="No pair stands out from its placebos"
    aria="Extra overnight return of the small stock after the spikes of the well-known stock, for six pairs and for the six together, compared with the range of their placebos."
@@ -21,7 +21,7 @@ scripts/export_experiment_story.py. See docs/CONTRIBUTING.md.
 {% include exhibit.html id="chart-experiment-null" label="Exhibit I3 · 06:40 · Just chance?"
    title="Our result is well within what chance gives"
    aria="Histogram of the pooled overnight score the six pairs give by chance, with our result and the smallest effect the test sees reliably."
-   height=360 caption="Pooled score of the six pairs, in percentage points. The bars are 10,000 draws of placebo scores, one per pair; the hatched bars are the top 5 %, where a result is significant." %}
+   height=360 caption="Pooled score of the six pairs, in percentage points. The bars are 10,000 draws of placebo scores, one per pair; the hatched bars are the top 5%, where a result is significant." %}
 
 {% include stamp.html state="open" text="Not proven" %}
 <p class="prose">No proof either way: the mix-up does not show in the volume, and the night after gives no convincing result. The test is noisy, though: this does not show that the crowd cannot move a price overnight, only that a small effect would go unseen. The crowd stays the prime suspect, with an association and no proof.</p>

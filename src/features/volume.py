@@ -17,7 +17,7 @@ def abnormal_volume(df, window=20, threshold=3.0):
     volume = df["volume"].astype(float)
 
     def mean_of_previous_days(v):
-        # shift(1): each day looks at the day before, so today is not in its own average
+        """Mean of the previous days; shift(1) keeps today out of its own average."""
         return v.shift(1).rolling(window).mean()
 
     # Average of the previous days, computed separately for each ticker

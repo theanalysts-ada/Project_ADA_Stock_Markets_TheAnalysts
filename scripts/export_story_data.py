@@ -97,7 +97,6 @@ def main(docs: Path) -> None:
                         ("Stocks, equal-weighted", "Stocks, equal-weighted"),
                         ("ETFs, equal-weighted", "ETFs, equal-weighted")):
         cases.append({"name": label, "night": float(values.loc[name, "overnight"]), "day": float(values.loc[name, "intraday"])})
-    write_json(charts / "portfolios_final.json", cases)
 
     gaps = night_day_gap_by_ticker(study)
     # As in figure G2: shares of all tickers, values outside the range counted but not drawn.

@@ -1,3 +1,4 @@
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -129,6 +130,9 @@ def plot_wealth_grid(series: dict[str, pd.DataFrame], title: str) -> plt.Figure:
         ax.plot(wealth["date"], wealth["day"], color=DAY, label="Intraday")
         ax.plot(wealth["date"], wealth["buy_hold"], color=BUY_HOLD, label="Buy and hold")
         ax.set(yscale="log", title=name, xlabel="Date")
+        locator = mdates.AutoDateLocator(maxticks=5)
+        ax.xaxis.set_major_locator(locator)
+        ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator))
     axes[0].set_ylabel("Value of $1 (log scale)")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.02))
@@ -307,4 +311,35 @@ def plot_weekday_means(weekdays: pd.DataFrame) -> plt.Figure:
            title=f"Mean returns on {REFERENCE_NIGHT_HOURS}-hour nights with 95 % block-bootstrap intervals")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=len(names))
     fig.tight_layout()
+    return fig
+
+
+def plot_event_study(res, stat="mean", title=None):
+    """Plot the night and day returns around spikes.
+
+    Args:
+        res: Output of event_study.
+        stat: "mean" (with 95% confidence intervals clustered by date) or "median".
+        title: Plot title.
+
+    Returns:
+        The figure.
+    """
+    night = res[res["return"] == "r_night"]
+    day = res[res["return"] == "r_day"]
+
+    fig, ax = plt.subplots(figsize=(8, 4))
+    if stat == "mean":
+        ax.errorbar(night["day"], night["mean"] * 100, yerr=night["ci95"] * 100, marker="o", capsize=3, label="Night")
+        ax.errorbar(day["day"], day["mean"] * 100, yerr=day["ci95"] * 100, marker="o", capsize=3, label="Day")
+    else:
+        ax.plot(night["day"], night["median"] * 100, marker="o", label="Night")
+        ax.plot(day["day"], day["median"] * 100, marker="o", label="Day")
+
+    ax.axhline(0, color="grey")
+    ax.axvline(0, color="grey", linestyle="--")
+    ax.set_xlabel("Days relative to the volume spike")
+    ax.set_ylabel(stat + " return (%)")
+    ax.set_title(title)
+    ax.legend()
     return fig

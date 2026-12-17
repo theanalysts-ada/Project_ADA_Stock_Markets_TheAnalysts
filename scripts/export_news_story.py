@@ -1,6 +1,6 @@
 """Rebuild the News chapter JSON from the project price and release caches.
 
-Run `python -m scripts.export_news_story /path/to/site-checkout/docs`.
+Run `python -m scripts.export_news_story docs` from the root of the repository.
 """
 
 import argparse
