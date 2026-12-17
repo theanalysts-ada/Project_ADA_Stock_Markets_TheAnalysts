@@ -37,7 +37,6 @@ from src.data.sample import exclusion_waterfall, study_sample
 from src.features.returns import TRADING_DAYS_PER_YEAR, add_dollar_volume, add_price_night, add_returns
 
 # Date on which the main test was fixed (Part II decision).
-MAIN_TEST_DATE = "25 Nov 2026"
 # Books shown in Exhibit D, in display order: notebook name -> site label.
 INTERVAL_BOOKS = {
     "SPY": "SPY",
@@ -150,7 +149,6 @@ def main(docs: Path) -> None:
     dividend_share = {key: round(100 * (1 - by_name[label]["without"]["est"] / by_name[label]["with"]["est"]))
                       for key, label in (("spy", "SPY"), ("stocks_ew", "Stocks, equal-weighted"))}
     facts = {
-        "main_test_date": MAIN_TEST_DATE,
         "first_date": str(spy.loc["overnight", "first date"]),
         "last_date": str(spy.loc["overnight", "last date"]),
         "spy": {"night": f"{spy.loc['overnight', 'value of $1']:.2f}", "day": f"{spy.loc['intraday', 'value of $1']:.2f}",
