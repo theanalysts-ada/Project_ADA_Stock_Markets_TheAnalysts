@@ -1,4 +1,4 @@
-# The Night Shift: who is stealing the day's returns?
+# Who Makes Money While Wall Street Sleeps?
 
 **Data story:** [read the investigation](https://theanalysts-ada.github.io/Project_ADA_Stock_Markets_TheAnalysts/)
 
@@ -23,7 +23,6 @@ Since the late 1990s, almost all of the US stock market's gains have come while 
 
 - **Main dataset:** Kaggle *Stock Market Dataset* (daily Open, High, Low, Close, Adjusted Close and Volume for NASDAQ-listed stocks and ETFs). We use adjusted prices to remove splits and dividends from returns.
 - **SEC EDGAR 8-K filings:** filing dates per company, matched to tickers, used to separate spikes with and without news.
-- **Google Trends:** tested on ten large companies, but it only gives daily data on short windows, so it stays out of the main analysis.
 - **Macroeconomic releases:** dates and times of jobs, CPI, PPI, retail sales and GDP reports and of FOMC decisions (BLS, Census, BEA, Federal Reserve), stored in `external/macro/`.
 - **Market index (SPY):** used to remove market-wide moves from each stock's returns.
 
@@ -41,10 +40,10 @@ Cleaning: from 1998, we keep a row only if the stock was liquid the day before (
 
 ## Main results
 
-- **Crime:** from 1998 to 2020, $1 in SPY became $4.74 overnight only and $0.80 during the day only. The night beats the day in all four portfolios, by 7.7 % to 23.2 % a year, most for the most traded stocks and for ETFs. For SPY alone, the result depends on the test.
+- **Crime:** from 1998 to 2020, $1 in SPY became $4.74 overnight only and $0.80 during the day only. The night beats the day in all four portfolios, by 7.7 % to 23.2 % a year, most for the most traded stocks and for ETFs. For SPY alone, the result depends on the test. For equal-weighted stocks, it depends on the liquidity filter: with only data errors removed, the gap falls to 1.3 % a year.
 - **Risk:** a weekend lasts almost four times as long as a weeknight (65.5 vs 17.5 hours). For equal-weighted stocks, volatility rises from 54 to 69 basis points (bp), yet the average return barely changes (3.87 vs 4.00 bp). None of the four portfolios shows a clear reward for each extra hour. A premium for holding overnight regardless of duration remains possible.
 - **News:** 73.9 % of 8-K filings (80.2 % for earnings) are made outside trading hours. Removing the stock-days within two sessions of a filing lowers the annualised gap from 8.42 % to 6.86 %, but the interval of this quiet gap runs from −0.01 % to 14.94 %.
-- **Crowd:** after a volume spike, the next overnight return rises from about 0.07 % to 0.15 %, 0.08 points above the usual night. The effect is strongest for spikes without news (+0.16 points at night, −0.10 the next day) and disappears when there is an 8-K. The crowd is our main suspect, but not proven.
+- **Crowd:** after a volume spike, the next overnight return rises from about 0.07 % to 0.15 %, 0.08 points above the usual night (the mean of days −5 to −2). The effect is strongest for spikes without news (+0.16 points at night, −0.10 the next day) and disappears when there is an 8-K. The crowd is our main suspect, but not proven.
 - **Confused tickers:** the mix-up does not show in the daily volume of the small stock (p = 0.50), so the experiment is an illustration, not a proof. Overnight, the six pairs gain +0.13 points (p = 0.20), driven by two nights of FORD. The test could only detect an effect of about 0.5 points, so it neither shows nor rules out that demand without information lifts prices overnight.
 - **Verdict:** the gap has faded for SPY and the largest stocks, not for the average stock. The witness predicts good nights only a little (AUC 0.573). Once each stock pays its own spread, no strategy makes money: the best loses 2.6 bp a night. **The effect is real but costs about as much as it earns.**
 
@@ -63,7 +62,7 @@ Cleaning: from 1998, we keep a row only if the stock was liquid the day before (
 └── requirements.txt
 ```
 
-To reproduce: `pip install -r requirements.txt`, then run `results.ipynb` from top to bottom. Its first cells download the Kaggle dataset (about 520 MB) into `data/`.
+To reproduce: `pip install -r requirements.txt`, then run `results.ipynb` from top to bottom (about 25 minutes; 16 GB of RAM is enough). Its first cells download the Kaggle dataset (about 520 MB) into `data/`. Two inputs are precomputed and stored in the repository: the placebo draws of Part VI (`external/confusion/`, built by `scripts/run_confusion.py`) and the comparison of 13 witness models in Part VII (from `scripts/witness_search.py`, about 3 hours).
 
 ## Contributions
 
