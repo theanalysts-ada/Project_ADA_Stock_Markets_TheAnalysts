@@ -94,6 +94,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const x = rows.map((row) => row['gap (%)']);
         const format = (value) => value.toLocaleString('en-US');
         selection.textContent = `${current.sample} · ${mode} · ${current['gap (%)'].toFixed(1)}% per year (95% interval ${current['CI low'].toFixed(1)}% to ${current['CI high'].toFixed(1)}%). ${format(current['stock-days'])} stock-days over ${format(current.dates)} trading dates · ${current['coverage (%)'].toFixed(1)}% of baseline observations.`;
+        if (current !== baseline) {
+          const change = current['change (pp)'];
+          const lower = current['change CI low'];
+          const upper = current['change CI high'];
+          const signed = (value) => (value > 0 ? '+' : '') + value.toFixed(2);
+          selection.textContent += ` Paired change vs baseline: ${signed(change)} percentage points (95% interval ${signed(lower)} to ${signed(upper)}).`;
+        }
         const allRows = Object.values(data.gaps).flat();
         const low = Math.min(0, ...allRows.map((row) => row['CI low']));
         const high = Math.max(0, ...allRows.map((row) => row['CI high']));

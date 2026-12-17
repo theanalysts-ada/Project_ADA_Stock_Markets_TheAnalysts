@@ -33,8 +33,14 @@ def news_type_rows(news_types: dict) -> pd.DataFrame:
 
 def write_news_story(result: dict, docs: Path) -> None:
     timing = result["timing"].rename_axis("group").reset_index().to_dict("records")
-    gap_cols = ["gap (%)", "CI low", "CI high", "stock-days", "dates", "change (pp)", "coverage (%)"]
-    gaps = result["gaps"].loc[:, gap_cols].round(2).reset_index()
+    gap_cols = [
+        "gap (%)", "CI low", "CI high", "stock-days", "dates", "change (pp)",
+        "coverage (%)", "change CI low", "change CI high",
+    ]
+    gaps = result["gaps"].loc[:, gap_cols].copy()
+    float_cols = [col for col in gap_cols if col not in {"stock-days", "dates"}]
+    gaps[float_cols] = gaps[float_cols].astype("float64").round(2)
+    gaps = gaps.reset_index()
     gaps = gaps.groupby("overnight return", sort=False)
     corporate = result["gaps"].loc["With dividends"]
     regression = result["regressions"].loc["With dividends"]

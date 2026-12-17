@@ -26,125 +26,149 @@
     "With dividends": [
       {
         "sample": "All covered",
-        "gap (%)": 8.420000076293945,
+        "gap (%)": 8.42,
         "CI low": 1.03,
         "CI high": 16.64,
         "stock-days": 9053042,
         "dates": 4342,
         "change (pp)": 0.0,
-        "coverage (%)": 100.0
+        "coverage (%)": 100.0,
+        "change CI low": 0.0,
+        "change CI high": 0.0
       },
       {
         "sample": "Quiet ±1",
-        "gap (%)": 7.199999809265137,
+        "gap (%)": 7.2,
         "CI low": 0.1,
         "CI high": 15.24,
         "stock-days": 7864692,
         "dates": 4342,
-        "change (pp)": -1.2200000286102295,
-        "coverage (%)": 86.87
+        "change (pp)": -1.22,
+        "coverage (%)": 86.87,
+        "change CI low": -1.58,
+        "change CI high": -0.85
       },
       {
         "sample": "Quiet ±2",
-        "gap (%)": 6.860000133514404,
+        "gap (%)": 6.86,
         "CI low": -0.01,
         "CI high": 14.94,
         "stock-days": 7186643,
         "dates": 4342,
-        "change (pp)": -1.5499999523162842,
-        "coverage (%)": 79.38
+        "change (pp)": -1.55,
+        "coverage (%)": 79.38,
+        "change CI low": -1.98,
+        "change CI high": -1.05
       },
       {
         "sample": "Quiet ±5",
-        "gap (%)": 6.449999809265137,
+        "gap (%)": 6.45,
         "CI low": -0.31,
         "CI high": 14.56,
         "stock-days": 5538217,
         "dates": 4342,
-        "change (pp)": -1.9600000381469727,
-        "coverage (%)": 61.18
+        "change (pp)": -1.96,
+        "coverage (%)": 61.18,
+        "change CI low": -2.69,
+        "change CI high": -1.1
       },
       {
         "sample": "Exclude macro",
-        "gap (%)": 13.279999732971191,
+        "gap (%)": 13.28,
         "CI low": 3.92,
         "CI high": 23.43,
         "stock-days": 6819641,
         "dates": 3269,
-        "change (pp)": 4.860000133514404,
-        "coverage (%)": 75.33
+        "change (pp)": 4.86,
+        "coverage (%)": 75.33,
+        "change CI low": -1.34,
+        "change CI high": 9.91
       },
       {
         "sample": "Exclude both",
-        "gap (%)": 11.550000190734863,
+        "gap (%)": 11.55,
         "CI low": 2.63,
         "CI high": 21.52,
         "stock-days": 5418962,
         "dates": 3269,
-        "change (pp)": 3.130000114440918,
-        "coverage (%)": 59.86
+        "change (pp)": 3.13,
+        "coverage (%)": 59.86,
+        "change CI low": -2.78,
+        "change CI high": 7.95
       }
     ],
     "Price only": [
       {
         "sample": "All covered",
-        "gap (%)": 5.920000076293945,
+        "gap (%)": 5.92,
         "CI low": -1.47,
         "CI high": 14.15,
         "stock-days": 9053042,
         "dates": 4342,
         "change (pp)": 0.0,
-        "coverage (%)": 100.0
+        "coverage (%)": 100.0,
+        "change CI low": 0.0,
+        "change CI high": 0.0
       },
       {
         "sample": "Quiet ±1",
-        "gap (%)": 4.639999866485596,
+        "gap (%)": 4.64,
         "CI low": -2.42,
         "CI high": 12.72,
         "stock-days": 7864692,
         "dates": 4342,
-        "change (pp)": -1.2799999713897705,
-        "coverage (%)": 86.87
+        "change (pp)": -1.28,
+        "coverage (%)": 86.87,
+        "change CI low": -1.63,
+        "change CI high": -0.9
       },
       {
         "sample": "Quiet ±2",
-        "gap (%)": 4.289999961853027,
+        "gap (%)": 4.29,
         "CI low": -2.59,
         "CI high": 12.35,
         "stock-days": 7186643,
         "dates": 4342,
-        "change (pp)": -1.6299999952316284,
-        "coverage (%)": 79.38
+        "change (pp)": -1.63,
+        "coverage (%)": 79.38,
+        "change CI low": -2.06,
+        "change CI high": -1.13
       },
       {
         "sample": "Quiet ±5",
-        "gap (%)": 3.880000114440918,
+        "gap (%)": 3.88,
         "CI low": -2.85,
         "CI high": 12.0,
         "stock-days": 5538217,
         "dates": 4342,
-        "change (pp)": -2.0399999618530273,
-        "coverage (%)": 61.18
+        "change (pp)": -2.04,
+        "coverage (%)": 61.18,
+        "change CI low": -2.78,
+        "change CI high": -1.17
       },
       {
         "sample": "Exclude macro",
-        "gap (%)": 10.930000305175781,
+        "gap (%)": 10.93,
         "CI low": 1.52,
         "CI high": 21.02,
         "stock-days": 6819641,
         "dates": 3269,
-        "change (pp)": 5.010000228881836,
-        "coverage (%)": 75.33
+        "change (pp)": 5.01,
+        "coverage (%)": 75.33,
+        "change CI low": -1.19,
+        "change CI high": 10.03
       },
       {
         "sample": "Exclude both",
-        "gap (%)": 9.140000343322754,
+        "gap (%)": 9.14,
         "CI low": 0.16,
         "CI high": 19.06,
         "stock-days": 5418962,
         "dates": 3269,
-        "change (pp)": 3.2200000286102295,
-        "coverage (%)": 59.86
+        "change (pp)": 3.22,
+        "coverage (%)": 59.86,
+        "change CI low": -2.68,
+        "change CI high": 8.05
       }
     ]
   },
@@ -153,121 +177,121 @@
       "type": "Earnings",
       "filings": 128193,
       "night_share": 79.5,
-      "abs_night": 248.09,
-      "abs_night_low": 238.98,
-      "abs_night_high": 257.19,
-      "abs_day": 119.65,
-      "abs_day_low": 110.19,
-      "abs_day_high": 129.11,
-      "overnight_ratio": 0.95
+      "abs_night": 248.12,
+      "abs_night_low": 239.01,
+      "abs_night_high": 257.23,
+      "abs_day": 119.94,
+      "abs_day_low": 110.42,
+      "abs_day_high": 129.46,
+      "overnight_ratio": 0.89
     },
     {
       "type": "Other events",
       "filings": 100152,
       "night_share": 67.8,
-      "abs_night": 69.95,
-      "abs_night_low": 64.21,
-      "abs_night_high": 75.68,
-      "abs_day": 32.75,
-      "abs_day_low": 26.76,
-      "abs_day_high": 38.74,
-      "overnight_ratio": 1.69
+      "abs_night": 69.76,
+      "abs_night_low": 64.03,
+      "abs_night_high": 75.5,
+      "abs_day": 32.42,
+      "abs_day_low": 26.46,
+      "abs_day_high": 38.38,
+      "overnight_ratio": 1.7
     },
     {
       "type": "Investor disclosure",
       "filings": 73163,
       "night_share": 70.4,
-      "abs_night": 46.05,
-      "abs_night_low": 40.65,
-      "abs_night_high": 51.45,
-      "abs_day": 33.21,
-      "abs_day_low": 25.64,
-      "abs_day_high": 40.78,
-      "overnight_ratio": 0.51
+      "abs_night": 46.09,
+      "abs_night_low": 40.7,
+      "abs_night_high": 51.47,
+      "abs_day": 33.1,
+      "abs_day_low": 25.54,
+      "abs_day_high": 40.65,
+      "overnight_ratio": 0.58
     },
     {
       "type": "Executive change",
       "filings": 72448,
       "night_share": 75.2,
-      "abs_night": 26.3,
-      "abs_night_low": 23.65,
-      "abs_night_high": 28.94,
-      "abs_day": 7.87,
-      "abs_day_low": 3.18,
-      "abs_day_high": 12.56,
-      "overnight_ratio": -0.72
+      "abs_night": 25.97,
+      "abs_night_low": 23.34,
+      "abs_night_high": 28.6,
+      "abs_day": 8.17,
+      "abs_day_low": 3.47,
+      "abs_day_high": 12.87,
+      "overnight_ratio": -0.74
     },
     {
       "type": "Material agreement",
       "filings": 41737,
       "night_share": 72.6,
-      "abs_night": 55.55,
-      "abs_night_low": 50.38,
-      "abs_night_high": 60.73,
-      "abs_day": 40.67,
-      "abs_day_low": 33.13,
-      "abs_day_high": 48.22,
-      "overnight_ratio": 4.86
+      "abs_night": 55.73,
+      "abs_night_low": 50.59,
+      "abs_night_high": 60.88,
+      "abs_day": 40.16,
+      "abs_day_low": 32.68,
+      "abs_day_high": 47.63,
+      "overnight_ratio": 5.01
     },
     {
       "type": "Mixed (Material agreement)",
       "filings": 33360,
       "night_share": 75.7,
-      "abs_night": 91.57,
-      "abs_night_low": 84.34,
-      "abs_night_high": 98.81,
-      "abs_day": 53.64,
-      "abs_day_low": 43.86,
-      "abs_day_high": 63.43,
-      "overnight_ratio": -0.54
+      "abs_night": 91.46,
+      "abs_night_low": 84.25,
+      "abs_night_high": 98.68,
+      "abs_day": 54.64,
+      "abs_day_low": 44.78,
+      "abs_day_high": 64.51,
+      "overnight_ratio": -0.63
     },
     {
       "type": "Shareholder vote",
       "filings": 25915,
       "night_share": 69.5,
-      "abs_night": 11.74,
-      "abs_night_low": 8.76,
-      "abs_night_high": 14.73,
-      "abs_day": 0.57,
-      "abs_day_low": -4.61,
-      "abs_day_high": 5.75,
-      "overnight_ratio": 0.61
+      "abs_night": 11.83,
+      "abs_night_low": 8.83,
+      "abs_night_high": 14.82,
+      "abs_day": 0.6,
+      "abs_day_low": -4.54,
+      "abs_day_high": 5.74,
+      "overnight_ratio": 0.58
     },
     {
       "type": "New debt + Material agreement",
       "filings": 23201,
       "night_share": 76.0,
-      "abs_night": 21.55,
-      "abs_night_low": 17.99,
-      "abs_night_high": 25.1,
-      "abs_day": -8.47,
-      "abs_day_low": -14.53,
-      "abs_day_high": -2.42,
-      "overnight_ratio": 1.8
+      "abs_night": 21.46,
+      "abs_night_low": 17.91,
+      "abs_night_high": 25.01,
+      "abs_day": -8.37,
+      "abs_day_low": -14.44,
+      "abs_day_high": -2.29,
+      "overnight_ratio": 1.79
     },
     {
       "type": "Earnings + Investor disclosure",
       "filings": 22798,
       "night_share": 84.5,
-      "abs_night": 212.99,
-      "abs_night_low": 198.22,
-      "abs_night_high": 227.76,
+      "abs_night": 213.1,
+      "abs_night_low": 198.34,
+      "abs_night_high": 227.87,
       "abs_day": 121.82,
       "abs_day_low": 100.86,
       "abs_day_high": 142.78,
-      "overnight_ratio": 0.12
+      "overnight_ratio": 0.11
     },
     {
       "type": "Bylaws change",
       "filings": 15040,
       "night_share": 70.9,
-      "abs_night": 35.9,
-      "abs_night_low": 29.73,
-      "abs_night_high": 42.07,
-      "abs_day": 14.12,
-      "abs_day_low": 4.92,
-      "abs_day_high": 23.33,
-      "overnight_ratio": 1.27
+      "abs_night": 35.68,
+      "abs_night_low": 29.51,
+      "abs_night_high": 41.86,
+      "abs_day": 14.32,
+      "abs_day_low": 5.14,
+      "abs_day_high": 23.5,
+      "overnight_ratio": 1.34
     }
   ],
   "clock": [
