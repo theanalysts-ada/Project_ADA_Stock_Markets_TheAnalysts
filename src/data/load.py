@@ -16,6 +16,9 @@ def download_data(data_dir: Path = DATA_DIR) -> None:
 
     Args:
         data_dir: Folder that receives stocks/, etfs/ and symbols_valid_meta.csv.
+
+    Returns:
+        None. The files are written to data_dir.
     """
     if (data_dir / META_FILE).exists():
         return
@@ -31,6 +34,9 @@ def build_prices(data_dir: Path = DATA_DIR, force: bool = False) -> None:
     Args:
         data_dir: Folder containing the raw CSVs, where the Parquet files are written.
         force: Rebuild even if prices.parquet already exists.
+
+    Returns:
+        None. The files are written to data_dir.
     """
     if (data_dir / PRICES_FILE).exists() and not force:
         return
@@ -42,7 +48,9 @@ def build_prices(data_dir: Path = DATA_DIR, force: bool = False) -> None:
     dropped.to_parquet(data_dir / DROPPED_FILE, index=False)
 
 
-def load_prices(tickers: list[str] | None = None, columns: list[str] | None = None, data_dir: Path = DATA_DIR) -> pd.DataFrame:
+def load_prices(
+    tickers: list[str] | None = None, columns: list[str] | None = None, data_dir: Path = DATA_DIR,
+) -> pd.DataFrame:
     """Load the processed price table shared by the whole team.
 
     Args:

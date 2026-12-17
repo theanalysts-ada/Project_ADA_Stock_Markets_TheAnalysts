@@ -96,7 +96,14 @@ def etf_kinds(meta: pd.DataFrame) -> pd.Series:
 
 
 def _any_of(keywords: tuple[str, ...]) -> str:
-    """Regular expression that matches any of the keywords as plain text."""
+    """Regular expression that matches any of the keywords as plain text.
+
+    Args:
+        keywords: Words or phrases to match.
+
+    Returns:
+        Pattern string joining the escaped keywords with "|".
+    """
     return "|".join(re.escape(k) for k in keywords)
 
 

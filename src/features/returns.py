@@ -83,7 +83,15 @@ def add_price_night(df: pd.DataFrame) -> pd.DataFrame:
 
 # 20 sessions approximate a trading month and smooth one-day volume spikes.
 def lagged_mean_dollar_volume(df: pd.DataFrame, window: int = 20) -> pd.Series:
-    """Mean dollar volume of the previous `window` trading days of each ticker (excludes today)."""
+    """Mean dollar volume of the previous `window` trading days of each ticker (excludes today).
+
+    Args:
+        df: Table with ticker and dollar_volume, sorted by ticker and date.
+        window: Number of previous trading days in the mean.
+
+    Returns:
+        Mean dollar volume ($) aligned with df; missing until a ticker has window previous rows.
+    """
     prev = df.groupby("ticker", observed=True)["dollar_volume"].shift(1)
     return prev.groupby(df["ticker"], observed=True).transform(lambda s: s.rolling(window, min_periods=window).mean())
 

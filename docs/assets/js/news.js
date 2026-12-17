@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rows = current === baseline ? [baseline] : [baseline, current];
         const x = rows.map((row) => row['gap (%)']);
         const format = (value) => value.toLocaleString('en-US');
-        selection.textContent = `${current.sample} · ${mode} · ${current['gap (%)'].toFixed(2)}% per year (95% interval ${current['CI low'].toFixed(2)}% to ${current['CI high'].toFixed(2)}%). ${format(current['stock-days'])} stock-days over ${format(current.dates)} trading dates · ${current['coverage (%)'].toFixed(1)}% of baseline observations.`;
+        selection.textContent = `${current.sample} · ${mode} · ${current['gap (%)'].toFixed(1)}% per year (95% interval ${current['CI low'].toFixed(1)}% to ${current['CI high'].toFixed(1)}%). ${format(current['stock-days'])} stock-days over ${format(current.dates)} trading dates · ${current['coverage (%)'].toFixed(1)}% of baseline observations.`;
         const allRows = Object.values(data.gaps).flat();
         const low = Math.min(0, ...allRows.map((row) => row['CI low']));
         const high = Math.max(0, ...allRows.map((row) => row['CI high']));
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
             arrayminus: rows.map((row, i) => Math.max(0, x[i] - row['CI low'])),
           },
           customdata: rows.map((row) => [row['stock-days'], row.dates, row['change (pp)']]),
-          hovertemplate: '%{x:.2f}% annualised<br>%{customdata[0]:,} stock-days over %{customdata[1]:,} dates<br>%{customdata[2]:+.2f} pp versus baseline<extra></extra>',
+          hovertemplate: '%{x:.1f}% annualised<br>%{customdata[0]:,} stock-days over %{customdata[1]:,} dates<br>%{customdata[2]:+.1f} pp versus baseline<extra></extra>',
         }], NH.layout({
           height: 260, xaxis: { range: [low - 1, high + 1], ticksuffix: '%', title: { text: 'Annualized night − day gap' } },
           yaxis: {

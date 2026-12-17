@@ -38,7 +38,8 @@ POWER_FACTOR = 1.645 + 0.842
 SCORE_COLUMNS = ["n_events", "n_night", "score", "volume_score"]
 
 
-def receiver_table(receiver, inputs, start_year=STUDY_START_YEAR):
+def receiver_table(receiver: str, inputs: tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame],
+                   start_year: int = STUDY_START_YEAR) -> pd.DataFrame:
     """Sessions of B: market-adjusted overnight return, abnormal volume and nearby 8-K filings of B.
 
     Args:
@@ -69,8 +70,16 @@ def receiver_table(receiver, inputs, start_year=STUDY_START_YEAR):
     return rows
 
 
-def kept_events(rows, event_dates):
-    """Events kept on the sessions of B: no 8-K of B nearby, and at least MIN_GAP sessions after the previous one."""
+def kept_events(rows: pd.DataFrame, event_dates: pd.DatetimeIndex) -> np.ndarray:
+    """Events kept on the sessions of B: no 8-K of B nearby, and at least MIN_GAP sessions after the previous one.
+
+    Args:
+        rows: Output of receiver_table.
+        event_dates: Dates of the events (spikes of A or of a placebo stock).
+
+    Returns:
+        Boolean array, one value per row of rows: True on the sessions kept as events.
+    """
     mask = rows["date"].isin(event_dates).to_numpy() & ~rows["own_filing_near"].to_numpy()
     keep = np.zeros(len(mask), dtype=bool)
     last = -MIN_GAP
@@ -81,14 +90,25 @@ def kept_events(rows, event_dates):
     return keep
 
 
-def night_after(rows):
-    """Overnight return of B into the next session for an event on each session, and its usual value."""
+def night_after(rows: pd.DataFrame) -> tuple[np.ndarray, float]:
+    """Overnight return of B into the next session for an event on each session, and its usual value.
+
+    Args:
+        rows: Output of receiver_table.
+
+    Returns:
+        The next-night market-adjusted return for each row, and the mean of r_night_mkt over all sessions.
+    """
     night = rows["r_night_mkt"].astype(float)
     return night.shift(-1).to_numpy(dtype=float), float(np.nanmean(night))
 
 
-def event_scores(rows, event_dates):
+def event_scores(rows: pd.DataFrame, event_dates: pd.DatetimeIndex) -> dict:
     """Score and volume score of B for a set of event dates (decimal form: 0.01 = one point).
+
+    Args:
+        rows: Output of receiver_table.
+        event_dates: Dates of the events (spikes of A or of a placebo stock).
 
     Returns:
         A dict: n_events, n_night (events with a valid overnight return on day +1), score (mean overnight return of
@@ -110,15 +130,30 @@ def event_scores(rows, event_dates):
     }
 
 
-def event_table(rows, event_dates):
-    """The events kept by event_scores, one row each: date, overnight return on day +1 and its usual value."""
+def event_table(rows: pd.DataFrame, event_dates: pd.DatetimeIndex) -> pd.DataFrame:
+    """The events kept by event_scores, one row each: date, overnight return on day +1 and its usual value.
+
+    Args:
+        rows: Output of receiver_table.
+        event_dates: Dates of the events (spikes of A).
+
+    Returns:
+        One row per kept event: date, outcome (overnight return on day +1) and usual.
+    """
     events = kept_events(rows, event_dates)
     values, usual = night_after(rows)
     return pd.DataFrame({"date": rows["date"][events].to_numpy(), "outcome": values[events], "usual": usual})
 
 
-def stock_sizes(start_year=STUDY_START_YEAR):
-    """Median dollar volume (dollar), number of days (days) and type (is_stock) of every ticker since start_year."""
+def stock_sizes(start_year: int = STUDY_START_YEAR) -> pd.DataFrame:
+    """Median dollar volume (dollar), number of days (days) and type (is_stock) of every ticker since start_year.
+
+    Args:
+        start_year: Days before this year are ignored.
+
+    Returns:
+        One row per ticker (index: ticker as text), columns dollar, days and is_stock.
+    """
     volume = load_prices(columns=["ticker", "date", "close", "volume", "asset_type"])
     volume = volume[volume["date"].dt.year >= start_year].copy()
     volume["dollar"] = volume["close"].astype(float) * volume["volume"].astype(float)
@@ -132,10 +167,21 @@ def stock_sizes(start_year=STUDY_START_YEAR):
     return table
 
 
-def pick_placebos(sizes, buzz, receiver, n_placebos=100, min_days=2000):
+def pick_placebos(sizes: pd.DataFrame, buzz: str, receiver: str, n_placebos: int = 100,
+                  min_days: int = 2000) -> list[str]:
     """The n stocks closest in size to A (log of the median dollar volume), without foreign companies, A and B.
 
     There is no dollar-volume floor: some A are small stocks, and a floor would give placebos far larger than A.
+
+    Args:
+        sizes: Output of stock_sizes.
+        buzz: Ticker of A.
+        receiver: Ticker of B.
+        n_placebos: Number of placebo stocks.
+        min_days: Minimum number of days of data for a placebo stock.
+
+    Returns:
+        Tickers of the placebo stocks, closest in size first.
     """
     eligible = sizes[(sizes["days"] >= min_days) & sizes["is_stock"] & (sizes["dollar"] > 0)]["dollar"]
     eligible = eligible[~eligible.index.isin(set(foreign_stocks()) | {buzz, receiver})]
@@ -143,8 +189,16 @@ def pick_placebos(sizes, buzz, receiver, n_placebos=100, min_days=2000):
     return size_gap.nsmallest(n_placebos).index.tolist()
 
 
-def spike_dates(tickers, threshold=3.0):
-    """{ticker: dates when its volume is above `threshold` times its mean of the previous 20 sessions}."""
+def spike_dates(tickers: list[str], threshold: float = 3.0) -> dict[str, pd.DatetimeIndex]:
+    """{ticker: dates when its volume is above `threshold` times its mean of the previous 20 sessions}.
+
+    Args:
+        tickers: Tickers to scan.
+        threshold: Above this ratio, the day is a spike (as in abnormal_volume).
+
+    Returns:
+        Dictionary {ticker: spike dates}; tickers without a spike are absent.
+    """
     volume = load_prices(tickers=list(tickers), columns=["ticker", "date", "volume"])
     volume["ticker"] = volume["ticker"].astype(str)
     spikes = abnormal_volume(volume, threshold=threshold)
@@ -152,7 +206,8 @@ def spike_dates(tickers, threshold=3.0):
     return {ticker: pd.DatetimeIndex(group["date"]) for ticker, group in spikes.groupby("ticker")}
 
 
-def pair_test(buzz, receiver, sizes, inputs, n_placebos=100):
+def pair_test(buzz: str, receiver: str, sizes: pd.DataFrame, inputs: tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame],
+              n_placebos: int = 100) -> dict:
     """Scores of B after the spikes of A and after the spikes of each placebo stock.
 
     Args:
@@ -180,14 +235,23 @@ def pair_test(buzz, receiver, sizes, inputs, n_placebos=100):
     }
 
 
-def empirical_p(observed, null):
-    """One-sided p-value: (1 + number of null values >= observed) / (1 + number of null values)."""
+def empirical_p(observed: float, null: np.ndarray) -> float:
+    """One-sided p-value: (1 + number of null values >= observed) / (1 + number of null values).
+
+    Args:
+        observed: Observed score.
+        null: Placebo scores; NaN values are ignored.
+
+    Returns:
+        The p-value.
+    """
     null = np.asarray(null, dtype=float)
     null = null[~np.isnan(null)]
     return float((1 + (null >= observed).sum()) / (1 + len(null)))
 
 
-def pooled_test(results, column="score", n_draws=10000, seed=0, keep_draws=False):
+def pooled_test(results: list[dict], column: str = "score", n_draws: int = 10000, seed: int = 0,
+                keep_draws: bool = False) -> dict:
     """Pooled score of the pairs (equal weights) and its p-value against pooled placebo scores.
 
     Each draw picks one placebo score per pair at random, independently across pairs, and averages them.
@@ -227,8 +291,15 @@ def pooled_test(results, column="score", n_draws=10000, seed=0, keep_draws=False
     return out
 
 
-def results_to_table(results):
-    """Long table of the real and placebo scores of every pair (one row per pair and stock), to save as a CSV file."""
+def results_to_table(results: list[dict]) -> pd.DataFrame:
+    """Long table of the real and placebo scores of every pair (one row per pair and stock), to save as a CSV file.
+
+    Args:
+        results: List of outputs of pair_test.
+
+    Returns:
+        One row per pair and stock: A, B, kind (real or placebo), id (ticker of the event stock) and the scores.
+    """
     rows = []
     for r in results:
         base = {"A": r["buzz"], "B": r["receiver"]}
@@ -237,8 +308,15 @@ def results_to_table(results):
     return pd.DataFrame(rows)
 
 
-def load_results(table):
-    """Inverse of results_to_table: the list of results that pooled_test takes, in the order of PAIRS."""
+def load_results(table: pd.DataFrame) -> list[dict]:
+    """Inverse of results_to_table: the list of results that pooled_test takes, in the order of PAIRS.
+
+    Args:
+        table: Output of results_to_table (e.g. read back from the CSV file).
+
+    Returns:
+        One dict per pair: buzz, receiver, real (dict of scores) and placebos (one row per placebo stock).
+    """
     results = []
     for buzz, receiver in PAIRS:
         part = table[(table["A"] == buzz) & (table["B"] == receiver)]

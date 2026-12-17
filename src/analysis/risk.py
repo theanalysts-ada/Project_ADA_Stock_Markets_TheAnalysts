@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -24,7 +26,15 @@ NIGHT_BY_REOPENING_DAY = {1: "Mon–Tue", 2: "Tue–Wed", 3: "Wed–Thu", 4: "Th
 
 
 def risk_samples(df: pd.DataFrame, calendar: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    """Join each daily portfolio to the calendar, retaining sessions without returns."""
+    """Join each daily portfolio to the calendar, retaining sessions without returns.
+
+    Args:
+        df: Filtered daily prices with returns (input of study_portfolios).
+        calendar: Night calendar with date, night_type and night_hours (output of build_night_calendar).
+
+    Returns:
+        Dictionary {portfolio name: calendar rows merged with that portfolio's daily returns}.
+    """
     if calendar["night_hours"].isna().any():
         raise ValueError("Night calendar contains missing closure durations")
     samples = {}
@@ -41,7 +51,14 @@ def risk_samples(df: pd.DataFrame, calendar: pd.DataFrame) -> dict[str, pd.DataF
 
 
 def _daily_sample(df: pd.DataFrame) -> pd.DataFrame:
-    """Order market nights and reject duplicate dates or infinite returns."""
+    """Order market nights and reject duplicate dates or infinite returns.
+
+    Args:
+        df: One portfolio's daily table with date and r_night.
+
+    Returns:
+        The table sorted by date, with r_night as float.
+    """
     if df["date"].duplicated().any():
         raise ValueError("Risk analysis requires one observation per date; aggregate tickers first")
     data = df.sort_values("date").reset_index(drop=True)
@@ -52,14 +69,31 @@ def _daily_sample(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _routine_nights(data: pd.DataFrame) -> pd.DataFrame:
-    """Exclude exceptional returns while retaining the session grid for bootstrap blocks."""
+    """Exclude exceptional returns while retaining the session grid for bootstrap blocks.
+
+    Args:
+        data: Daily table with night_type and r_night.
+
+    Returns:
+        A copy of data where r_night is NaN on exceptional closures.
+    """
     routine = data.copy()
     routine.loc[routine["night_type"] == "Exceptional closure", "r_night"] = np.nan
     return routine
 
 
-def _block_samples(data: pd.DataFrame, block: int, n: int, seed: int):
-    """Resample complete session rows in contiguous blocks, retaining missing returns."""
+def _block_samples(data: pd.DataFrame, block: int, n: int, seed: int) -> Iterator[pd.DataFrame]:
+    """Resample complete session rows in contiguous blocks, retaining missing returns.
+
+    Args:
+        data: Table with one row per session.
+        block: Number of consecutive sessions in each block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        A generator of n resampled tables, each with the same number of rows as data.
+    """
     # Blocks must fit the sample; an interval needs more than one bootstrap draw.
     if not 1 <= block <= len(data) or n < 2:
         raise ValueError("block must be between 1 and the sample size; n must be at least 2")
@@ -72,7 +106,17 @@ def _block_samples(data: pd.DataFrame, block: int, n: int, seed: int):
 
 
 def _bootstrap_nights(data: pd.DataFrame, block: int, n: int, seed: int) -> pd.DataFrame:
-    """Average returns by night type in each block-bootstrap sample."""
+    """Average returns by night type in each block-bootstrap sample.
+
+    Args:
+        data: Daily table with night_type and r_night.
+        block: Number of consecutive sessions in each block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        One row per bootstrap sample, one column per observed night type (mean return, decimal form).
+    """
     observed = data.loc[data["r_night"].notna(), "night_type"].dropna().unique()
     names = [name for name in NIGHT_TYPES if name in observed]
     if not names:
@@ -81,8 +125,21 @@ def _bootstrap_nights(data: pd.DataFrame, block: int, n: int, seed: int) -> pd.D
     return _bootstrap_group_means(data["r_night"], data["night_type"], names, block, n, seed)
 
 
-def _bootstrap_group_means(returns, groups, names, block, n, seed) -> pd.DataFrame:
-    """Average returns by group while resampling the full session grid."""
+def _bootstrap_group_means(returns: pd.Series, groups: pd.Series, names: list[str] | pd.Index, block: int, n: int,
+                           seed: int) -> pd.DataFrame:
+    """Average returns by group while resampling the full session grid.
+
+    Args:
+        returns: Overnight return of each session (decimal form).
+        groups: Group label of each session, aligned with returns.
+        names: Groups to keep, in column order.
+        block: Number of consecutive sessions in each block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        One row per bootstrap sample, one column per group in names (mean return, decimal form).
+    """
     sessions = pd.DataFrame({"group": groups, "r_night": returns})
     draws = []
     for sample in _block_samples(sessions, block, n, seed):
@@ -91,12 +148,24 @@ def _bootstrap_group_means(returns, groups, names, block, n, seed) -> pd.DataFra
     return pd.DataFrame(draws).reset_index(drop=True)
 
 
-def risk_type_analysis(samples, reference="Weekday", block=BLOCK_SESSIONS, n=BOOTSTRAP_DRAWS, seed=0):
+def risk_type_analysis(samples: dict[str, pd.DataFrame], reference: str = "Weekday", block: int = BLOCK_SESSIONS,
+                       n: int = BOOTSTRAP_DRAWS, seed: int = 0) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return routine-closure means and contrasts with 95% block-bootstrap intervals.
 
     Results are in basis points per night. Excluded and missing returns remain in the session
     sequence when sampling blocks. Intervals omit draws missing a category and
     are pointwise, without adjustment for multiple comparisons.
+
+    Args:
+        samples: Output of risk_samples.
+        reference: Night type that the other types are compared with.
+        block: Number of consecutive sessions in each bootstrap block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        Two tables: one row per portfolio and night type (n nights, mean hours, mean in bp and its 95% CI),
+        and one row per portfolio and contrast with the reference (gap in bp and its 95% CI).
     """
     summaries, contrasts = [], []
     for name, data in samples.items():
@@ -139,8 +208,15 @@ def risk_type_analysis(samples, reference="Weekday", block=BLOCK_SESSIONS, n=BOO
 
 # Closure duration and robustness checks
 
-def _duration_fit(data: pd.DataFrame):
-    """Fit return = mu + beta * (hours - 17.5), in basis points."""
+def _duration_fit(data: pd.DataFrame) -> sm.regression.linear_model.RegressionResultsWrapper:
+    """Fit return = mu + beta * (hours - 17.5), in basis points.
+
+    Args:
+        data: Daily table with r_night and night_hours.
+
+    Returns:
+        The fitted OLS model (coefficients const and night_hours).
+    """
     observed = data.dropna(subset=["r_night", "night_hours"])
     # Two fitted coefficients require varying hours and at least one residual degree of freedom.
     if len(observed) < 3 or observed["night_hours"].nunique() < 2:
@@ -150,16 +226,38 @@ def _duration_fit(data: pd.DataFrame):
     return sm.OLS(BP_PER_UNIT * observed["r_night"], design).fit()
 
 
-def _bootstrap_duration(df: pd.DataFrame, block: int, n: int, seed: int):
-    """Fit the observed sample and resample duration-return pairs in session blocks."""
+def _bootstrap_duration(df: pd.DataFrame, block: int, n: int, seed: int) -> tuple[
+        sm.regression.linear_model.RegressionResultsWrapper, pd.DataFrame]:
+    """Fit the observed sample and resample duration-return pairs in session blocks.
+
+    Args:
+        df: Daily table with date, night_hours and r_night.
+        block: Number of consecutive sessions in each block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        The fit on the observed sample, and one row of coefficients (const, night_hours) per bootstrap sample.
+    """
     data = _daily_sample(df)[["night_hours", "r_night"]]
     fit = _duration_fit(data)
     draws = [_duration_fit(sample).params for sample in _block_samples(data, block, n, seed)]
     return fit, pd.DataFrame(draws).reset_index(drop=True)
 
 
-def _regression_result(fit, draws: pd.DataFrame, block: int) -> dict:
-    """Report coefficients and bootstrap intervals; mu - 17.5 * beta tests proportionality."""
+def _regression_result(fit: sm.regression.linear_model.RegressionResultsWrapper, draws: pd.DataFrame,
+                       block: int) -> dict:
+    """Report coefficients and bootstrap intervals; mu - 17.5 * beta tests proportionality.
+
+    Args:
+        fit: Fit on the observed sample (output of _duration_fit).
+        draws: Bootstrap coefficients (second output of _bootstrap_duration).
+        block: Number of consecutive sessions in each block.
+
+    Returns:
+        A dict: mu (bp/night), beta (bp/hour) and the proportionality gap (bp), each with its 95% CI,
+        number of nights, block size, number of resamples and R-squared.
+    """
     low, high = draws.quantile(CI_LOW), draws.quantile(CI_HIGH)
     gap = draws["const"] - REFERENCE_NIGHT_HOURS * draws["night_hours"]
     return {
@@ -175,14 +273,35 @@ def _regression_result(fit, draws: pd.DataFrame, block: int) -> dict:
     }
 
 
-def duration_regression(df: pd.DataFrame, block=BLOCK_SESSIONS, n=BOOTSTRAP_DRAWS, seed=0) -> dict:
-    """Return duration estimates and percentile block-bootstrap intervals."""
+def duration_regression(df: pd.DataFrame, block: int = BLOCK_SESSIONS, n: int = BOOTSTRAP_DRAWS,
+                        seed: int = 0) -> dict:
+    """Return duration estimates and percentile block-bootstrap intervals.
+
+    Args:
+        df: Daily table with date, night_hours and r_night.
+        block: Number of consecutive sessions in each block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        A dict of coefficients and intervals (output of _regression_result).
+    """
     fit, draws = _bootstrap_duration(df, block, n, seed)
     return _regression_result(fit, draws, block)
 
 
-def _prediction_curve(fit, draws: pd.DataFrame, data: pd.DataFrame) -> pd.DataFrame:
-    """Predict routine-closure means with pointwise bootstrap intervals."""
+def _prediction_curve(fit: sm.regression.linear_model.RegressionResultsWrapper, draws: pd.DataFrame,
+                      data: pd.DataFrame) -> pd.DataFrame:
+    """Predict routine-closure means with pointwise bootstrap intervals.
+
+    Args:
+        fit: Fit on the observed sample (output of _duration_fit).
+        draws: Bootstrap coefficients (second output of _bootstrap_duration).
+        data: Daily table with night_type, night_hours and r_night.
+
+    Returns:
+        200 rows over the observed range of hours: night_hours, mean (bp) and its 95% CI.
+    """
     routine = data.loc[(data["night_type"] != "Exceptional closure") & data["r_night"].notna()]
     if routine.empty:
         raise ValueError("Need observed routine closures to plot duration predictions")
@@ -202,11 +321,21 @@ def _prediction_curve(fit, draws: pd.DataFrame, data: pd.DataFrame) -> pd.DataFr
     return pd.DataFrame(rows)
 
 
-def duration_analysis(samples: dict[str, pd.DataFrame], n=BOOTSTRAP_DRAWS, seed=0):
+def duration_analysis(samples: dict[str, pd.DataFrame], n: int = BOOTSTRAP_DRAWS,
+                      seed: int = 0) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Fit the duration model and robustness checks over the full study period.
 
     The main model uses routine closures, simple returns and 21-session blocks.
     Its bootstrap draws also supply the prediction bands.
+
+    Args:
+        samples: Output of risk_samples.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        Two tables: one row per portfolio and specification (output of _regression_result),
+        and the prediction curve of the main model for each portfolio.
     """
     results, predictions = [], []
     for name, data in samples.items():
@@ -230,8 +359,23 @@ def duration_analysis(samples: dict[str, pd.DataFrame], n=BOOTSTRAP_DRAWS, seed=
     return pd.DataFrame(results), pd.concat(predictions, ignore_index=True)
 
 
-def risk_filter_comparison(prices, calendar, start_year, meta, n=BOOTSTRAP_DRAWS, seed=0) -> pd.DataFrame:
-    """Fit routine closures under alternative quality filters."""
+def risk_filter_comparison(prices: pd.DataFrame, calendar: pd.DataFrame, start_year: int, meta: pd.DataFrame,
+                           n: int = BOOTSTRAP_DRAWS, seed: int = 0) -> pd.DataFrame:
+    """Fit routine closures under alternative quality filters.
+
+    The liquidity filter is skipped.
+
+    Args:
+        prices: Daily prices with returns, dollar volume and the quality flags.
+        calendar: Night calendar (output of build_night_calendar).
+        start_year: Data before this year is ignored.
+        meta: Ticker metadata, used to drop the special ETFs.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        One row per filter and portfolio: the output of duration_regression, with portfolio and filter.
+    """
     columns = ["date", "ticker", "asset_type", "r_night", "r_day", "dollar_volume"]
     for drop_flags in FILTERS.values():
         for flag in drop_flags:
@@ -255,8 +399,15 @@ def risk_filter_comparison(prices, calendar, start_year, meta, n=BOOTSTRAP_DRAWS
 
 # Risk by holding period and calendar effects
 
-def _risk_periods(data):
-    """Keep the session grid intact and match night and day on the same dates."""
+def _risk_periods(data: pd.DataFrame) -> pd.DataFrame:
+    """Keep the session grid intact and match night and day on the same dates.
+
+    Args:
+        data: Daily table with date, night_type, r_night and r_day.
+
+    Returns:
+        One row per session, columns Overnight, Intraday, Weekday and Weekend (returns in bp, NaN when not used).
+    """
     data = _routine_nights(_daily_sample(data))
     paired = data["r_night"].notna() & data["r_day"].notna()
     return pd.DataFrame({
@@ -267,8 +418,15 @@ def _risk_periods(data):
     }, dtype=float) * BP_PER_UNIT
 
 
-def _risk_measures(values):
-    """Compute sample volatility and the mean of the bottom 5% by rank."""
+def _risk_measures(values: np.ndarray) -> np.ndarray:
+    """Compute sample volatility and the mean of the bottom 5% by rank.
+
+    Args:
+        values: Returns of one period; non-finite values are ignored.
+
+    Returns:
+        Array [volatility, mean of the worst 5%], NaN if fewer than two values.
+    """
     observed = values[np.isfinite(values)]
     if len(observed) < 2:
         return np.array([np.nan, np.nan])
@@ -278,7 +436,14 @@ def _risk_measures(values):
 
 
 def risk_profiles(samples: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Compare matched night/day returns and weekday/weekend risk per holding period."""
+    """Compare matched night/day returns and weekday/weekend risk per holding period.
+
+    Args:
+        samples: Output of risk_samples.
+
+    Returns:
+        One row per portfolio and period: comparison, n periods, mean, volatility and worst 5% mean (bp).
+    """
     rows = []
     for name, data in samples.items():
         for period, returns in _risk_periods(data).items():
@@ -292,15 +457,33 @@ def risk_profiles(samples: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _risk_differences(periods):
-    """Recompute the tail cutoffs separately for each period in each draw."""
+def _risk_differences(periods: pd.DataFrame) -> np.ndarray:
+    """Recompute the tail cutoffs separately for each period in each draw.
+
+    Args:
+        periods: Output of _risk_periods, or a bootstrap sample of it.
+
+    Returns:
+        2 x 2 array: rows Overnight − Intraday and Weekend − Weekday, columns volatility and worst 5% mean (bp).
+    """
     measures = {key: _risk_measures(values.to_numpy()) for key, values in periods.items()}
     return np.array([measures["Overnight"] - measures["Intraday"],
                      measures["Weekend"] - measures["Weekday"]])
 
 
-def risk_gaps(samples, block=BLOCK_SESSIONS, n=BOOTSTRAP_DRAWS, seed=0):
-    """Use the same resampled sessions for both sides of each risk difference."""
+def risk_gaps(samples: dict[str, pd.DataFrame], block: int = BLOCK_SESSIONS, n: int = BOOTSTRAP_DRAWS,
+              seed: int = 0) -> pd.DataFrame:
+    """Use the same resampled sessions for both sides of each risk difference.
+
+    Args:
+        samples: Output of risk_samples.
+        block: Number of consecutive sessions in each bootstrap block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        One row per portfolio and difference: volatility and worst 5% mean gaps (bp), each with its 95% CI.
+    """
     rows = []
     for name, data in samples.items():
         periods = _risk_periods(data)
@@ -317,10 +500,22 @@ def risk_gaps(samples, block=BLOCK_SESSIONS, n=BOOTSTRAP_DRAWS, seed=0):
     return pd.DataFrame(rows)
 
 
-def _calendar_contrasts(data, groups, reference, block, n, seed) -> pd.DataFrame:
+def _calendar_contrasts(data: pd.DataFrame, groups: pd.Series, reference: str, block: int, n: int,
+                        seed: int) -> pd.DataFrame:
     """Report intervals for each mean and for its paired gap to the reference.
 
     The reference has a zero gap and no gap interval.
+
+    Args:
+        data: Daily table with r_night.
+        groups: Group label of each session, NaN for sessions not compared.
+        reference: Group that the others are compared with.
+        block: Number of consecutive sessions in each bootstrap block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        One row per group: n nights, mean (bp) with its 95% CI, and gap to the reference (bp) with its 95% CI.
     """
     observed = data["r_night"].notna() & groups.notna()
     grouped = data.loc[observed, "r_night"].groupby(groups[observed], observed=True)
@@ -341,7 +536,15 @@ def _calendar_contrasts(data, groups, reference, block, n, seed) -> pd.DataFrame
 
 
 def _holiday_groups(night_types: pd.Series, regular: pd.Series) -> pd.Series:
-    """Label regular nights on either side of a scheduled holiday closure."""
+    """Label regular nights on either side of a scheduled holiday closure.
+
+    Args:
+        night_types: Night type of each session.
+        regular: True for regular weekday nights of standard length.
+
+    Returns:
+        "Near a holiday" or "Other regular nights" for regular nights, NaN otherwise.
+    """
     holiday = night_types.isin(["Midweek holiday", "Long weekend"])
     # Shift on the full calendar so excluded nights still occupy their session.
     adjacent = holiday.shift(-1, fill_value=False) | holiday.shift(1, fill_value=False)
@@ -349,8 +552,16 @@ def _holiday_groups(night_types: pd.Series, regular: pd.Series) -> pd.Series:
     return labels.where(regular)
 
 
-def _matched_holiday_gap(sessions):
-    """Weight within-weekday differences by the weekday mix of holiday-adjacent nights."""
+def _matched_holiday_gap(sessions: pd.DataFrame) -> float:
+    """Weight within-weekday differences by the weekday mix of holiday-adjacent nights.
+
+    Args:
+        sessions: Table with return (bp), weekday and near (True near a holiday).
+
+    Returns:
+        Mean gap (bp) between holiday-adjacent nights and ordinary nights of the same weekday,
+        NaN if a weekday has no ordinary night.
+    """
     observed = sessions.dropna()
     near = observed["near"]
     ordinary = observed.loc[~near].groupby("weekday")["return"].mean()
@@ -361,8 +572,20 @@ def _matched_holiday_gap(sessions):
     return (adjacent["return"] - matched).mean()
 
 
-def _holiday_adjustment(data, groups, block, n, seed):
-    """Match after resampling so both weekday means and weights vary across draws."""
+def _holiday_adjustment(data: pd.DataFrame, groups: pd.Series, block: int, n: int,
+                        seed: int) -> tuple[float, float, float]:
+    """Match after resampling so both weekday means and weights vary across draws.
+
+    Args:
+        data: Daily table with date and r_night.
+        groups: Output of _holiday_groups.
+        block: Number of consecutive sessions in each bootstrap block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        The weekday-matched gap (bp) and the low and high bounds of its 95% CI.
+    """
     sessions = pd.DataFrame({
         "return": data["r_night"].where(groups.notna()) * BP_PER_UNIT,
         "weekday": data["date"].dt.dayofweek,
@@ -374,9 +597,20 @@ def _holiday_adjustment(data, groups, block, n, seed):
     return gap, low, high
 
 
-def calendar_comparison(samples: dict[str, pd.DataFrame], block=BLOCK_SESSIONS,
-                        n=BOOTSTRAP_DRAWS, seed=0) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Compare regular nights by weekday and by proximity to a holiday."""
+def calendar_comparison(samples: dict[str, pd.DataFrame], block: int = BLOCK_SESSIONS,
+                        n: int = BOOTSTRAP_DRAWS, seed: int = 0) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Compare regular nights by weekday and by proximity to a holiday.
+
+    Args:
+        samples: Output of risk_samples.
+        block: Number of consecutive sessions in each bootstrap block.
+        n: Number of bootstrap samples.
+        seed: Seed of the random generator.
+
+    Returns:
+        Two tables (output of _calendar_contrasts per portfolio): weekday nights compared with Mon–Tue,
+        and nights near a holiday compared with other regular nights, with the weekday-adjusted gap.
+    """
     weekdays, holidays = [], []
     for name, data in samples.items():
         data = _daily_sample(data)
@@ -400,7 +634,15 @@ def calendar_comparison(samples: dict[str, pd.DataFrame], block=BLOCK_SESSIONS,
 
 
 def run_risk_study(study: pd.DataFrame, calendar: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    """Compute the duration, risk and calendar results from the same portfolios."""
+    """Compute the duration, risk and calendar results from the same portfolios.
+
+    Args:
+        study: Filtered daily prices with returns (input of risk_samples).
+        calendar: Night calendar (output of build_night_calendar).
+
+    Returns:
+        Dictionary of tables: summaries, contrasts, results, predictions, profiles, risk_gaps, weekdays, holidays.
+    """
     samples = risk_samples(study, calendar)
     summaries, contrasts = risk_type_analysis(samples)
     results, predictions = duration_analysis(samples)

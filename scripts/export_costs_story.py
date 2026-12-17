@@ -59,6 +59,8 @@ def write_costs_story(gross, net, spreads, docs):
         rows.append({
             "strategy": label,
             "gross": round(float(gross.loc[name, "mean night (bp)"]), 1),
+            "gross_low": round(float(gross.loc[name, "low"]), 1),
+            "gross_high": round(float(gross.loc[name, "high"]), 1),
             "spread": round(float(spreads.loc[name, "mean spread (bp)"]), 1),
             "net": round(float(net.loc[name, "mean night (bp)"]), 1),
             "net_low": round(float(net.loc[name, "low"]), 1),
@@ -80,6 +82,7 @@ def write_costs_story(gross, net, spreads, docs):
         "model_large_spread": one(spreads.loc["Model, top 10 % of the most traded fifth", "median spread (bp)"]),
         "model_large_cost": one(spreads.loc["Model, top 10 % of the most traded fifth", "mean spread (bp)"]),
         "model_large_net": one(net.loc["Model, top 10 % of the most traded fifth", "mean night (bp)"]),
+        "model_large_widest": f'{spreads.loc["Model, top 10 % of the most traded fifth", "cost from widest 10 % (%)"]:.0f}',
         "best_net": one(net["mean night (bp)"].max()),
         "worst_net": one(net["mean night (bp)"].min()),
     }

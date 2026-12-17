@@ -6,7 +6,7 @@ import pandas_market_calendars as mcal
 NIGHT_TYPES = ["Weekday", "Weekend", "Long weekend", "Midweek holiday", "Exceptional closure"]
 
 
-def build_night_calendar(start_date, end_date) -> pd.DataFrame:
+def build_night_calendar(start_date: str | pd.Timestamp, end_date: str | pd.Timestamp) -> pd.DataFrame:
     """Measure each NYSE close-to-open interval, including holidays and early closes.
 
     Session dates are New York calendar dates without a timezone. Opening and closing

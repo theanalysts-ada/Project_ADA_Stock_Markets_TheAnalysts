@@ -9,6 +9,7 @@
   "model_large_spread": "6.3",
   "model_large_cost": "19.4",
   "model_large_net": "-2.6",
+  "model_large_widest": "46",
   "best_net": "-2.6",
   "worst_net": "-27.1"
 }

@@ -42,8 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const s = rows[picked];
         const what = measure === 'gap' ? 'of the night − day gap' : 'of the night return';
         sheet.innerHTML = `<strong>${shown[s.suspect] || s.suspect}</strong> · ${s.nights.toFixed(1)}% of the stock-nights, `
-          + `${s[measure].toFixed(1)}% ${what}: ×${ratio(s).toFixed(1)} its fair share.`
-          + (measure === 'gap' ? ` Gap earned: ${s.earned.toFixed(2)} points a year [${s.low.toFixed(2)}; ${s.high.toFixed(2)}].` : '');
+          + `${s[measure].toFixed(1)}% ${what}: ×${ratio(s).toFixed(1)} its fair share`
+          + (measure === 'gap' ? ` [${s.ratio_low.toFixed(1)}; ${s.ratio_high.toFixed(1)}].` : '.')
+          + (measure === 'gap' ? ` Gap earned: ${s.earned.toFixed(1)} points a year [${s.low.toFixed(1)}; ${s.high.toFixed(1)}].` : '');
         cols.forEach((c, i) => c.setAttribute('aria-pressed', i === picked));
       };
       const draw = () => {
@@ -64,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Exhibit L: the gap before and after 2009
   NH.whenVisible(document.getElementById('chart-before-after'), (el) => {
     data().then(({ stopped }) => {
-      const x = stopped.map((b) => b.book);
+      const x = stopped.map((b) => `${b.book}<br>${fmt(b.change)} [${b.low.toFixed(1)}; ${b.high.toFixed(1)}]`);
       const bar = (key, name, color) => ({
         type: 'bar', name, x, y: stopped.map((b) => b[key]), marker: { color },
         customdata: stopped.map((b) => [b.change, b.low, b.high]),
@@ -88,8 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const lines = [
         ['SPY, held only at night', wealth.SPY, true],
         ['SPY, bought and held (one trade)', { night: wealth.SPY.buy_hold, nights: 0 }, false],
-        ['Average stock, held only at night', wealth.Stocks, true],
-        ['Average stock, bought and held', { night: wealth.Stocks.buy_hold, nights: 0 }, false],
+        ['Equal-weighted stocks, held only at night', wealth.Stocks, true],
+        ['Equal-weighted stocks, held all the time (no cost counted)', { night: wealth.Stocks.buy_hold, nights: 0 }, false],
       ];
       const draw = () => {
         const c = cost.value / 1e4;

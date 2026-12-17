@@ -15,7 +15,11 @@ ETF = "#9b5de5"
 
 
 def set_style() -> None:
-    """Apply the common figure style of the project (call once at the top of the notebook)."""
+    """Apply the common figure style of the project (call once at the top of the notebook).
+
+    Returns:
+        None. The style is set in plt.rcParams.
+    """
     plt.rcParams.update({
         "figure.figsize": (9, 4.5),
         "font.size": 12,
@@ -217,7 +221,14 @@ def plot_filter_comparison(table: pd.DataFrame, title: str) -> plt.Figure:
 
 
 def _portfolio_grid(names: pd.Index) -> tuple[plt.Figure, np.ndarray]:
-    """Two panels per row with shared axes, one per portfolio; unused panels are hidden."""
+    """Two panels per row with shared axes, one per portfolio; unused panels are hidden.
+
+    Args:
+        names: Portfolio names, one panel each.
+
+    Returns:
+        (fig, axes): the figure and the 2-D array of its axes.
+    """
     # At most two portfolios per row keeps the four main panels readable.
     ncols = min(2, len(names))
     nrows = int(np.ceil(len(names) / ncols))
@@ -228,7 +239,16 @@ def _portfolio_grid(names: pd.Index) -> tuple[plt.Figure, np.ndarray]:
 
 
 def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame, results: pd.DataFrame) -> plt.Figure:
-    """Plot fitted means, bootstrap bands and both coefficients with their 95 % intervals."""
+    """Plot fitted means, bootstrap bands and both coefficients with their 95 % intervals.
+
+    Args:
+        predictions: Fitted means by closure duration, with portfolio (second output of duration_analysis).
+        summaries: Mean return of each closure type, with portfolio (first output of risk_type_analysis).
+        results: Duration regressions, with portfolio and specification (first output of duration_analysis).
+
+    Returns:
+        The figure, one panel per portfolio.
+    """
     # Create one panel per portfolio.
     names = predictions["portfolio"].unique()
     fig, axes = _portfolio_grid(names)
@@ -284,7 +304,14 @@ def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame
 
 
 def plot_weekday_means(weekdays: pd.DataFrame) -> plt.Figure:
-    """Plot mean returns and pointwise intervals for each 17.5-hour night."""
+    """Plot mean returns and pointwise intervals for each 17.5-hour night.
+
+    Args:
+        weekdays: Weekday table of calendar_comparison, with portfolio, group, mean (bp) and its 95 % interval.
+
+    Returns:
+        The figure.
+    """
     groups = weekdays["group"].unique()
     names = weekdays["portfolio"].unique()
     x = np.arange(len(groups))
@@ -314,7 +341,7 @@ def plot_weekday_means(weekdays: pd.DataFrame) -> plt.Figure:
     return fig
 
 
-def plot_event_study(res, stat="mean", title=None):
+def plot_event_study(res: pd.DataFrame, stat: str = "mean", title: str | None = None) -> plt.Figure:
     """Plot the night and day returns around spikes.
 
     Args:

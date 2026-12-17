@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         shapes: [{ type: 'line', x0: 2.5, x1: 2.5, yref: 'paper', y0: 0, y1: 1, line: { color: NH.colors.neutral, dash: 'dot', width: 1 } }],
         annotations: [
           { x: 1, yref: 'paper', y: 1.02, text: 'size of the spike', showarrow: false, yanchor: 'bottom', font: { color: NH.colors.muted, size: 12 } },
-          { x: 3.5, yref: 'paper', y: 1.02, text: 'news or not (×3)', showarrow: false, yanchor: 'bottom', font: { color: NH.colors.muted, size: 12 } },
+          { x: 3.5, yref: 'paper', y: 1.02, text: '×3 spikes: with or without an 8-K', showarrow: false, yanchor: 'bottom', font: { color: NH.colors.muted, size: 12 } },
         ],
         legend: { orientation: 'h', x: 0, y: -0.18 },
       }), NH.config);
