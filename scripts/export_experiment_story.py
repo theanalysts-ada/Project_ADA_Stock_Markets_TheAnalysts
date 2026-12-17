@@ -43,7 +43,8 @@ def histogram(test):
 
 
 def write_experiment_story(docs):
-    """Write the chart data (assets/data/experiment/exhibits.json) and the numbers of the text (_data/experiment.json)."""
+    """Write the chart data (assets/data/experiment/exhibits.json) and the numbers of the text
+    (_data/experiment.json)."""
     primary = load_results(pd.read_csv(RESULT_DIR / "scores.csv"))
     night = pooled_test(primary, "score", keep_draws=True)
     volume = pooled_test(primary, "volume_score")

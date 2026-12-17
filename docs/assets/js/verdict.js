@@ -205,22 +205,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch((error) => NH.fail(el, error));
   });
 
-  // Exhibit O: the witness's break-even cost by period, against the spread these stocks pay (Exhibit P)
+  // Exhibit O: the witness's break-even cost in each period, against the spread these stocks paid in the same period
   NH.whenVisible(document.getElementById('chart-edge'), (el) => {
-    Promise.all([data(), NH.getJSON('verdict/costs.json')]).then(([{ periods }, { strategies }]) => {
-      const spread = strategies.find((s) => s.strategy === "Model's top 10 %, large stocks").spread;
+    Promise.all([data(), NH.getJSON('verdict/costs.json')]).then(([{ periods }, costs]) => {
+      const spread = Object.fromEntries(costs.periods.map((p) => [p.period, p.spread]));
+      const x = periods.map((p) => p.period);
       return Plotly.newPlot(el, [{
-        type: 'bar', x: periods.map((p) => p.period), y: periods.map((p) => p.be), name: 'Break-even cost',
-        marker: { color: periods.map((p) => (p.be > spread ? NH.colors.night : NH.colors.neutral)) },
+        type: 'bar', x, y: periods.map((p) => p.be), name: 'Break-even cost',
+        marker: { color: periods.map((p) => (p.low > spread[p.period] ? NH.colors.night : NH.colors.neutral)) },  // blue only if the whole interval clears the spread
         error_y: { type: 'data', symmetric: false, array: periods.map((p) => p.high - p.be), arrayminus: periods.map((p) => p.be - p.low),
           color: NH.colors.ink, thickness: 1.2, width: 6 },
         customdata: periods.map((p) => [p.low, p.high]),
         hovertemplate: '%{x}: break-even %{y:.1f} bp [%{customdata[0]:.1f}; %{customdata[1]:.1f}]<extra></extra>',
+      }, {
+        type: 'scatter', mode: 'markers', x, y: x.map((p) => spread[p]), name: 'Mean spread paid',
+        marker: { symbol: 'line-ew-open', size: 70, line: { color: NH.colors.stamp, width: 3 } },
+        hovertemplate: '%{x}: mean spread paid %{y:.1f} bp<extra></extra>',
       }], NH.layout({
-        height: 300, showlegend: false,
+        height: 300, legend: { orientation: 'h', x: 0, y: 1.12 },
         yaxis: { title: { text: 'Cost per round trip (bp)' }, rangemode: 'tozero' },
-        shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: spread, y1: spread, line: { color: NH.colors.stamp, dash: 'dash', width: 2 } }],
-        annotations: [{ xref: 'paper', x: 1, y: spread, text: `spread paid: ${spread.toFixed(1)} bp`, showarrow: false, xanchor: 'right', yanchor: 'bottom', font: { color: NH.colors.stamp, size: 12 } }],
       }), NH.config);
     }).catch((error) => NH.fail(el, error));
   });

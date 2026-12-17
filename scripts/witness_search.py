@@ -54,7 +54,8 @@ def summary(panel, scores, target):
     """AUC, years above 0.5, mean AUC per night and break-even cost of the top 10 % of the most traded fifth."""
     ok = ~np.isnan(scores) & panel["target"].ne(0).to_numpy()
     y, year = panel[target].gt(0).to_numpy(), panel["next_date"].dt.year.to_numpy()
-    by_year = pd.Series({yr: roc_auc_score(y[ok & (year == yr)], scores[ok & (year == yr)]) for yr in range(2006, 2021)})
+    by_year = pd.Series({yr: roc_auc_score(y[ok & (year == yr)], scores[ok & (year == yr)])
+                         for yr in range(2006, 2021)})
     table = strategy_table(strategy_books(panel, scores), costs_bp=())
     top = table.loc["Model, top 10 % of the most traded fifth"]
     return {"AUC": roc_auc_score(y[ok], scores[ok]), "years > 0.5": int((by_year > 0.5).sum()),

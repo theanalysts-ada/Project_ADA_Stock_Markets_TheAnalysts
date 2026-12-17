@@ -7,42 +7,13 @@ import argparse
 import json
 from pathlib import Path
 
-from src.analysis.crowd import add_news_flags, event_study, hangover_table, market_adjust
+from src.analysis.crowd import crowd_panel, crowd_studies, hangover_table
 from src.config import STUDY_START_YEAR
 from src.data.load import build_prices, download_data, load_prices
 from src.data.metadata import load_metadata
 from src.data.quality import flag_suspicious
-from src.data.sample import sample_steps
 from src.features.returns import add_dollar_volume, add_price_night, add_returns
-from src.features.volume import abnormal_volume
 
-FLAGS = ["out_of_sample", "open_equals_prev_close", "open_equals_close"]
-
-def crowd_studies(prices, meta):
-    """The event studies of Part V, with the same steps as the notebook.
-
-    Args:
-        prices: Flagged prices (add_returns, add_price_night, add_dollar_volume, flag_suspicious).
-        meta: Metadata from load_metadata.
-
-    Returns:
-        Dictionary {name: output of event_study}.
-    """
-    prices["out_of_sample"] = ~list(sample_steps(prices, meta).values())[-1]
-    prices = abnormal_volume(prices, threshold=3)
-    prices = market_adjust(prices)
-    prices = add_news_flags(prices)
-
-    studies = {
-        "all spikes": event_study(prices, drop_flags=FLAGS),
-        "market-adjusted": event_study(prices, drop_flags=FLAGS, night_col="r_night_mkt", day_col="r_day_mkt"),
-        "with an 8-K": event_study(prices, drop_flags=FLAGS, event_col="spike_news"),
-        "quiet (no 8-K)": event_study(prices, drop_flags=FLAGS, event_col="spike_quiet"),
-        "without dividends": event_study(prices, drop_flags=FLAGS, night_col="r_night_price"),
-    }
-    for t in [2, 5]:
-        studies[f"threshold {t}"] = event_study(abnormal_volume(prices, threshold=t), drop_flags=FLAGS)
-    return studies
 
 def curve(res):
     """Mean night and day returns (%) and their 95 % CI, from day -5 to day +5.
@@ -124,7 +95,6 @@ def write_crowd_story(studies, end, docs):
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
 
 
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("docs", type=Path)
@@ -132,5 +102,5 @@ if __name__ == "__main__":
     download_data()
     build_prices()
     prices = flag_suspicious(add_dollar_volume(add_price_night(add_returns(load_prices()))))
-    studies = crowd_studies(prices, load_metadata())
+    studies = crowd_studies(crowd_panel(prices, load_metadata()))
     write_crowd_story(studies, prices["date"].max(), args.docs)

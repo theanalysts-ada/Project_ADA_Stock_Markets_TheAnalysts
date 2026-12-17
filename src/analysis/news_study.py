@@ -8,7 +8,8 @@ from src.analysis.macro import (
 )
 from src.analysis.news import (
     TIMED_START_YEAR, assign_sessions, build_news_panel, corporate_event_books, corporate_gap_books,
-    daily_mean, filing_session_distance, filing_time_profile, news_regression, session_gap_table, session_windows, timing_summary,
+    daily_mean, filing_session_distance, filing_time_profile, news_regression, session_gap_table, session_windows,
+    timing_summary,
 )
 from src.analysis.news_types import run_news_types
 from src.config import STUDY_START_YEAR

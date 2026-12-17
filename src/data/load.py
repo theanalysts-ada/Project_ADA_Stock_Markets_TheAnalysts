@@ -76,10 +76,14 @@ def read_one_csv(path: Path, asset_type: str) -> pd.DataFrame:
         Table with lower-case columns plus ticker and asset_type.
     """
     # float32 limits memory use; nullable Int64 preserves missing share counts.
-    df = pd.read_csv(path, parse_dates=["Date"], dtype={"Volume": "Int64", "Open": "float32", "High": "float32", "Low": "float32", "Close": "float32", "Adj Close": "float32"})
+    df = pd.read_csv(path, parse_dates=["Date"], dtype={
+        "Volume": "Int64", "Open": "float32", "High": "float32", "Low": "float32", "Close": "float32",
+        "Adj Close": "float32",
+    })
     df["asset_type"] = asset_type
     df["ticker"] = path.stem
-    df.rename(columns={"Date": "date", "Adj Close": "adj_close", "Volume": "volume","Open": "open", "High": "high", "Low": "low", "Close": "close"}, inplace=True)
+    df.rename(columns={"Date": "date", "Adj Close": "adj_close", "Volume": "volume", "Open": "open",
+                       "High": "high", "Low": "low", "Close": "close"}, inplace=True)
     return df
 
 

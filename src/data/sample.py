@@ -59,8 +59,21 @@ def sample_steps(prices: pd.DataFrame, meta: pd.DataFrame) -> dict[str, pd.Serie
     }
 
 
+def in_study_sample(prices: pd.DataFrame, meta: pd.DataFrame) -> pd.Series:
+    """Rows of the main sample shared by every part: the mask of the last step of sample_steps.
+
+    Args:
+        prices: Table from flag_suspicious.
+        meta: Table returned by load_metadata.
+
+    Returns:
+        Boolean mask aligned with prices.
+    """
+    return list(sample_steps(prices, meta).values())[-1]
+
+
 def study_sample(prices: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
-    """Main sample shared by every part: the rows kept by the last step of sample_steps.
+    """Main sample shared by every part.
 
     Args:
         prices: Table from flag_suspicious.
@@ -69,7 +82,7 @@ def study_sample(prices: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
     Returns:
         One row per remaining ticker-date.
     """
-    return prices[list(sample_steps(prices, meta).values())[-1]]
+    return prices[in_study_sample(prices, meta)]
 
 
 def exclusion_waterfall(prices: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:

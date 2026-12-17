@@ -19,8 +19,9 @@ from scripts.export_costs_story import costs_studies, write_costs_story
 from src.analysis.trial import lineup, suspect_nights
 from src.analysis.crime import block_means, make_books, study_portfolios
 from src.analysis.verdict import VERDICT_BOOKS, break_even_costs, gap_before_after
-from src.analysis.witness import (add_clues, boosted_witness, clue_importance, decision_inputs, decision_panel,
-                                  night_and_day_after, night_auc, strategy_books, strategy_table, walk_forward)
+from src.analysis.witness import (PERIODS, TOP_LARGE, add_clues, boosted_witness, clue_importance, decision_inputs,
+                                  decision_panel, night_and_day_after, night_auc, strategy_books, strategy_table,
+                                  walk_forward)
 from src.config import STUDY_START_YEAR
 from src.data.load import load_prices
 from src.data.metadata import load_metadata, tag_special_etfs
@@ -34,14 +35,15 @@ BOOKS = {"SPY": "SPY", "Stocks, dollar-volume": "Stocks, weighted by traded valu
          "ETFs, dollar-volume": "ETFs, weighted by traded value", "Stocks, equal-weighted": "Stocks, equal-weighted"}
 CLUE_NAMES = {
     "clv": "Where it closed in the day's range", "r_day": "Return of the day", "r_night": "Overnight return into today",
-    "night_l1": "Overnight return into yesterday", "night_mean5": "Mean night, last week", "night_mean20": "Mean night, last month",
+    "night_l1": "Overnight return into yesterday", "night_mean5": "Mean night, last week",
+    "night_mean20": "Mean night, last month",
     "night_mean60": "Mean night, last 3 months", "night_mean120": "Mean night, last 6 months",
     "night_mean250": "Mean night, last year", "range_hl": "High–low range of the day",
     "log_dollar_volume": "Dollars traded", "log_abn_volume": "Abnormal volume", "vol20": "Volatility, last month",
-    "r_day_rel": "Day compared with other stocks", "ret5": "Return of the last week", "day_mean20": "Mean day, last month",
+    "r_day_rel": "Day compared with other stocks", "ret5": "Return of the last week",
+    "day_mean20": "Mean day, last month",
     "log_price": "Price", "clv_mean5": "Closing position, last week", "clv_l1": "Closing position, day before",
 }
-TOP_LARGE = "Model, top 10 % of the most traded fifth"
 
 
 def r(x, digits=1):
@@ -63,7 +65,8 @@ def game_pairs(panel, scores, names, n=200, seed=0):
     d = d.sample(frac=1, random_state=seed)  # random order inside each pair
     stock = lambda s: {"ticker": s["ticker"], "name": names.get(s["ticker"], s["ticker"]),
                        "close": r(100 * s["clv"], 0), "day": r(100 * s["r_day"], 2),
-                       "nights": r(1e4 * s["night_mean20"], 1), "night": r(100 * s["target"], 2), "score": r(s["score"], 4)}
+                       "nights": r(1e4 * s["night_mean20"], 1), "night": r(100 * s["target"], 2),
+                       "score": r(s["score"], 4)}
     return [{"date": g["date"].iloc[0].strftime("%Y-%m-%d"), "stocks": [stock(s) for _, s in g.iterrows()]}
             for _, g in d.groupby("next_date") if len(g) == 2]
 
@@ -99,12 +102,11 @@ def main(docs: Path) -> None:
     table = strategy_table(books_3c)
     after = night_and_day_after(panel, scores)
     top = books_3c[TOP_LARGE]
-    periods = strategy_table({f"{a}–{b}": top.loc[str(a):str(b)] for a, b in [(2006, 2010), (2011, 2015), (2016, 2020)]},
-                             costs_bp=())
+    periods = strategy_table({f"{a}–{b}": top.loc[str(a):str(b)] for a, b in PERIODS}, costs_bp=())
 
     # VII.3d The price tag (chapter of the costs)
-    gross, net, spreads = costs_studies(prices, panel, scores)
-    write_costs_story(gross, net, spreads, docs)
+    gross, net, spreads, by_period = costs_studies(prices, panel, scores)
+    write_costs_story(gross, net, spreads, by_period, docs)
 
     charts = {
         "lineup": [{"suspect": name, "nights": r(row["share of the nights (%)"]),
@@ -162,7 +164,8 @@ def main(docs: Path) -> None:
         "large_after": f"{after.loc[TOP_LARGE, 'next session (bp)']:.1f}",
         "all_be": f"{table.loc['All stocks', 'break-even (bp)']:.1f}",
     }
-    for path, payload in {docs / "assets/data/verdict/verdict.json": charts, docs / "_data/verdict.json": numbers}.items():
+    files = {docs / "assets/data/verdict/verdict.json": charts, docs / "_data/verdict.json": numbers}
+    for path, payload in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=1, ensure_ascii=False, allow_nan=False) + "\n")
         print(path, f"{path.stat().st_size / 1024:.0f} kB")

@@ -23,6 +23,9 @@ FEATURES = ["r_night", "r_day", "log_abn_volume", "spike", "covered", "news_rece
 CLUES = FEATURES + ["clv", "clv_l1", "clv_l2", "clv_mean5", "night_l1", "night_mean5", "night_mean20",
                     "night_mean60", "night_mean120", "night_mean250", "day_mean20", "vol20", "ret5", "range_hl",
                     "log_price", "r_day_rel", "dow", "turn_month"]
+# The witness's large stocks (VII.3c) and the three periods of its margin
+TOP_LARGE = "Model, top 10 % of the most traded fifth"
+PERIODS = [(2006, 2010), (2011, 2015), (2016, 2020)]
 BOOST = dict(max_iter=300, learning_rate=0.05, max_leaf_nodes=63, min_samples_leaf=2000, l2_regularization=1.0,
              random_state=0)  # settings of the gradient boosting (model J of scripts/witness_search.py)
 

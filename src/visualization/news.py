@@ -67,8 +67,10 @@ def plot_news_types(news_types: dict[str, pd.DataFrame | pd.Series]) -> plt.Figu
 
     fig, (left, right) = plt.subplots(1, 2, sharey=True, figsize=(11, 0.45 * len(order) + 1.5))
     # Offsets of 0.2 and bar height 0.4 fit the night and day bars inside one row.
-    left.barh([v + 0.2 for v in y], reactions["night"], height=0.4, color=NIGHT, label="Filed at night → overnight return")
-    left.barh([v - 0.2 for v in y], reactions["day"], height=0.4, color=DAY, label="Filed in the day → intraday return")
+    left.barh([v + 0.2 for v in y], reactions["night"], height=0.4, color=NIGHT,
+              label="Filed at night → overnight return")
+    left.barh([v - 0.2 for v in y], reactions["day"], height=0.4, color=DAY,
+              label="Filed in the day → intraday return")
     left.set(yticks=list(y), yticklabels=order, title="How big is the price move?",
              xlabel="Extra absolute return vs same-date stocks (bp)")
     left.legend(loc="best", fontsize=9)

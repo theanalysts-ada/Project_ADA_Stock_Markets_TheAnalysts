@@ -159,7 +159,8 @@ def portfolio_headlines(portfolios: dict[str, pd.DataFrame]) -> pd.DataFrame:
     Returns:
         Tables of strategy_headline stacked, indexed by (portfolio, strategy).
     """
-    return pd.concat({name: strategy_headline(pair) for name, pair in portfolios.items()}, names=["portfolio", "strategy"])
+    return pd.concat({name: strategy_headline(pair) for name, pair in portfolios.items()},
+                     names=["portfolio", "strategy"])
 
 
 def night_day_gap_by_ticker(df: pd.DataFrame, min_obs: int = MIN_OBS) -> pd.DataFrame:
@@ -271,8 +272,26 @@ def night_indicator_regression(df: pd.DataFrame, log: bool = False) -> pd.DataFr
 
 
 # 21 sessions ~ one trading month; 1000 draws balance precision and runtime; seed=0 fixes the draws.
+def block_indices(length: int, block: int = 21, n: int = 1000, seed: int = 0) -> np.ndarray:
+    """Positions of n block-bootstrap samples: blocks of consecutive days, drawn at random and glued together.
+
+    Every bootstrap of the project uses these positions, so the same seed gives the same blocks.
+
+    Args:
+        length: Number of days in the series.
+        block: Length of each block of consecutive days.
+        n: Number of bootstrap samples.
+        seed: Random seed.
+
+    Returns:
+        Array of shape (n, length): the positions of the days in each sample.
+    """
+    starts = np.random.default_rng(seed).integers(0, length - block + 1, size=(n, -(-length // block)))
+    return (starts[:, :, None] + np.arange(block)).reshape(n, -1)[:, :length]
+
+
 def block_means(x: np.ndarray, block: int = 21, n: int = 1000, seed: int = 0) -> np.ndarray:
-    """Means of n block-bootstrap samples of x: blocks of consecutive days, drawn at random and glued together.
+    """Means of n block-bootstrap samples of x.
 
     Args:
         x: Daily values, in date order.
@@ -283,9 +302,7 @@ def block_means(x: np.ndarray, block: int = 21, n: int = 1000, seed: int = 0) ->
     Returns:
         Array of n means, one per bootstrap sample of the same length as x.
     """
-    starts = np.random.default_rng(seed).integers(0, len(x) - block + 1, size=(n, -(-len(x) // block)))
-    idx = (starts[:, :, None] + np.arange(block)).reshape(n, -1)[:, :len(x)]
-    return x[idx].mean(axis=1)
+    return x[block_indices(len(x), block, n, seed)].mean(axis=1)
 
 
 def block_bootstrap_ci(diff: pd.Series, block: int = 21, n: int = 1000, seed: int = 0) -> pd.DataFrame:

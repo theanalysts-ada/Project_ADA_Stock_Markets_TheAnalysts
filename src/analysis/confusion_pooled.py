@@ -304,7 +304,8 @@ def results_to_table(results: list[dict]) -> pd.DataFrame:
     for r in results:
         base = {"A": r["buzz"], "B": r["receiver"]}
         rows.append({**base, "kind": "real", "id": r["buzz"], **r["real"]})
-        rows += [{**base, "kind": "placebo", "id": p["placebo"], **p[SCORE_COLUMNS]} for _, p in r["placebos"].iterrows()]
+        rows += [{**base, "kind": "placebo", "id": p["placebo"], **p[SCORE_COLUMNS]}
+                 for _, p in r["placebos"].iterrows()]
     return pd.DataFrame(rows)
 
 
@@ -328,3 +329,37 @@ def load_results(table: pd.DataFrame) -> list[dict]:
             "placebos": placebos[["placebo"] + SCORE_COLUMNS].reset_index(drop=True),
         })
     return results
+
+
+def pairs_with_names(pairs: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
+    """The six pairs with the company names, their sizes, their events and the 8-K coverage of B.
+
+    Args:
+        pairs: pair_table.csv, written by scripts/run_confusion.py.
+        meta: Metadata from load_metadata.
+
+    Returns:
+        One row per pair.
+    """
+    names = (meta.drop_duplicates("ticker").set_index("ticker")["security_name"]
+             .str.split(r" - | Common Stock| Common Units|,", regex=True).str[0])
+    return pd.DataFrame({
+        "A": pairs["A"], "B": pairs["B"], "A company": pairs["A"].map(names), "B company": pairs["B"].map(names),
+        "A $/day (M)": pairs["A $/day (M)"], "B $/day (M)": pairs["B $/day (M)"],
+        "spike days": pairs["events"], "with a valid night": pairs["events day+1"],
+        "B 8-K nearby (%)": pairs["B 8-K nearby (%)"], "8-K coverage (%)": pairs["8-K coverage (%)"],
+    })
+
+
+def receiver_nights(events: pd.DataFrame, receiver: str = "FORD") -> pd.Series:
+    """Excess overnight return of B after each spike of A, for one pair, largest first.
+
+    Args:
+        events: events.csv, written by scripts/run_confusion.py.
+        receiver: Ticker of B.
+
+    Returns:
+        Excess return of each event (points): the night after the spike minus its usual night.
+    """
+    rows = events[events["B"].eq(receiver)].dropna(subset=["outcome"])
+    return (100 * (rows["outcome"] - rows["usual"])).sort_values(ascending=False)

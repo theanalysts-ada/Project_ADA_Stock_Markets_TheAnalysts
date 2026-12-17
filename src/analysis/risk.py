@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-from src.analysis.crime import study_portfolios
+from src.analysis.crime import block_indices, study_portfolios
 from src.data.metadata import exclude_special_etfs
 from src.data.quality import FILTERS, apply_quality_filter
 from src.data.sample import foreign_stocks
@@ -97,12 +97,8 @@ def _block_samples(data: pd.DataFrame, block: int, n: int, seed: int) -> Iterato
     # Blocks must fit the sample; an interval needs more than one bootstrap draw.
     if not 1 <= block <= len(data) or n < 2:
         raise ValueError("block must be between 1 and the sample size; n must be at least 2")
-    rng = np.random.default_rng(seed)
-    n_blocks = int(np.ceil(len(data) / block))
-    for _ in range(n):
-        starts = rng.integers(0, len(data) - block + 1, size=n_blocks)
-        positions = np.concatenate([np.arange(start, start + block) for start in starts])
-        yield data.iloc[positions[:len(data)]]
+    for positions in block_indices(len(data), block, n, seed):
+        yield data.iloc[positions]
 
 
 def _bootstrap_nights(data: pd.DataFrame, block: int, n: int, seed: int) -> pd.DataFrame:

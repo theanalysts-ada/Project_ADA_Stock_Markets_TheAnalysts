@@ -264,13 +264,16 @@ def plot_duration_predictions(predictions: pd.DataFrame, summaries: pd.DataFrame
         color = STOCK if name.startswith("Stocks") else ETF
 
         # Draw the fitted mean and its pointwise 95% bootstrap band.
-        ax.fill_between(table["night_hours"], table["CI 95% low"], table["CI 95% high"], color=color, alpha=0.18, label="95 % CI for fitted mean")
+        ax.fill_between(table["night_hours"], table["CI 95% low"], table["CI 95% high"], color=color, alpha=0.18,
+                        label="95 % CI for fitted mean")
         ax.plot(table["night_hours"], table["mean (bp)"], color=color, label="Fitted mean")
 
         # Add the observed mean for each routine closure type and label it.
-        ax.scatter(means["mean hours"], means["mean (bp)"], color=color, edgecolor="white", zorder=3, label="Observed category mean")
+        ax.scatter(means["mean hours"], means["mean (bp)"], color=color, edgecolor="white", zorder=3,
+                   label="Observed category mean")
         for _, row in means.iterrows():
-            ax.annotate(row["night_type"], (row["mean hours"], row["mean (bp)"]), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=9)
+            ax.annotate(row["night_type"], (row["mean hours"], row["mean (bp)"]), xytext=(0, 8),
+                        textcoords="offset points", ha="center", fontsize=9)
 
         # Add the zero-return reference and set the panel title and duration axis.
         ax.axhline(0, color=BUY_HOLD, ls="--", lw=1)
