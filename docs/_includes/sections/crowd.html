@@ -19,7 +19,7 @@ forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
   {% include exhibit.html id="chart-crowd-spikes" label="Exhibit H · 06:00 · The morning after"
      title="After a spike, the next night earns more than usual"
      aria="Mean overnight and intraday returns from five sessions before to five sessions after an attention spike, with 95 percent intervals."
-     height=360 caption="Mean returns around attention spikes, stocks of the shared sample. Day 0 is the spike; the night of day +1 runs from the spike's close to the next open. Bars are 95 % intervals clustered by date." %}
+     height=360 caption="Mean returns around attention spikes, stocks of the shared sample. Day 0 is the spike; the night of day +1 runs from the spike's close to the next open. Bars are 95% intervals clustered by date." %}
   <p class="prose" id="crowd-selection" aria-live="polite"></p>
   <p class="prose">Before a spike, a night earns {{ crowd.night_before }}% on average. The night right after it earns {{ crowd.night_plus1 }}%, {{ crowd.night_excess }} percentage points more. Part of this is the whole market moving: once SPY's return of the same night is subtracted, {{ crowd.market_excess }} points remain. The day after does fall, but on average the drop stays within its error bars.</p>
 
@@ -27,7 +27,7 @@ forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
   {% include exhibit.html id="chart-crowd-excess" label="Exhibit I · 06:00 · Who has an alibi?"
      title="The hangover comes with quiet spikes, not with news"
      aria="Extra overnight and intraday return on the session after a spike, by size of the spike and by whether the company filed an 8-K."
-     height=340 caption="Return of day +1 minus the usual level (days −5 to −2), in percentage points. Bars are the 95 % intervals of day +1, clustered by date." %}
+     height=340 caption="Return of day +1 minus the usual level (days −5 to −2), in percentage points. Bars are the 95% intervals of day +1, clustered by date." %}
 
   {% include stamp.html state="verdict" text="A hangover after quiet spikes" %}
   <p class="prose">The crowd leaves fingerprints, not a confession. "Quiet" means no 8-K, not no information: press articles and social media are not in our data, and volume does not tell us who traded. Removing dividends barely changes the night jump ({{ crowd.nodiv_excess }} points). The effect is small, about a tenth of a percentage point per night, and the verdict will show where it can be collected.</p>

@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
             arrayminus: rows.map((row, i) => Math.max(0, x[i] - row['CI low'])),
           },
           customdata: rows.map((row) => [row['stock-days'], row.dates, row['change (pp)']]),
-          hovertemplate: '%{x:.2f}% annualized<br>%{customdata[0]:,} stock-days over %{customdata[1]:,} dates<br>%{customdata[2]:+.2f} pp versus baseline<extra></extra>',
+          hovertemplate: '%{x:.2f}% annualised<br>%{customdata[0]:,} stock-days over %{customdata[1]:,} dates<br>%{customdata[2]:+.2f} pp versus baseline<extra></extra>',
         }], NH.layout({
           height: 260, xaxis: { range: [low - 1, high + 1], ticksuffix: '%', title: { text: 'Annualized night − day gap' } },
           yaxis: {

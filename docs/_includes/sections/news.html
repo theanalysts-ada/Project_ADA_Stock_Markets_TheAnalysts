@@ -18,7 +18,7 @@
      height=480 caption=news_timing_caption %}
   <p class="prose">The timing gives news a motive. The direction of the returns is a different matter. An overnight earnings filing was associated with a {{ news.earnings_absolute }} basis-point increase in the size of the overnight price move, versus a signed-return estimate of {{ news.earnings_signed }} basis points. A large move can go either way. One hundred basis points equal one percentage point.</p>
 
-  <p class="prose"><span class="tag">Alibi check ·</span> The covered-stock gap was {{ news.all_gap }}% annualized. It was {{ news.quiet_gap }}% on stock-days with no observed filing within two trading sessions, and {{ news.combined_gap }}% after also dropping sessions with a tracked economic release. Toggle dividends or change the exclusion to see how the estimate and sample size move together.</p>
+  <p class="prose"><span class="tag">Alibi check ·</span> The covered-stock gap was {{ news.all_gap }}% annualised. It was {{ news.quiet_gap }}% on stock-days with no observed filing within two trading sessions, and {{ news.combined_gap }}% after also dropping sessions with a tracked economic release. Toggle dividends or change the exclusion to see how the estimate and sample size move together.</p>
   <div class="btn-row" role="group" aria-label="News exclusion settings">
     <label for="news-exclusion">Exclude</label>
     <select id="news-exclusion" class="btn">
@@ -33,7 +33,7 @@
   </div>
   {% include exhibit.html id="chart-news-gaps" label="Exhibit G · 03:00 · The exclusion test"
      title="The estimated gap persists after the exclusions"
-     aria="Comparison of the baseline and selected annualized overnight minus intraday gaps, with 95 percent intervals."
+     aria="Comparison of the baseline and selected annualised overnight minus intraday gaps, with 95 percent intervals."
      height=260 caption="Each interval uses blocks of 21 trading sessions. The estimates describe changing portfolios of stock-days." %}
   <p class="prose" id="news-selection" aria-live="polite"></p>
 

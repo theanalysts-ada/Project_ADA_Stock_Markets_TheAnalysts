@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
         line: { color, width, shape: 'linear' }, hoverinfo: 'skip',
       });
       return Plotly.newPlot(el, [
-        bars('p5', 'p95', 'Placebos (90 %)', 14, 'rgba(201, 196, 186, 0.45)'),
+        bars('p5', 'p95', 'Placebos (90%)', 14, 'rgba(201, 196, 186, 0.45)'),
         bars('p25', 'p75', 'Placebos (middle half)', 14, 'rgba(201, 196, 186, 0.85)'),
         {
           type: 'scatter', mode: 'markers', name: 'Observed score',
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const line = (x, color, dash, width) => ({ type: 'line', x0: x, x1: x, y0: 0, y1: top, line: { color, dash, width } });
       return Plotly.newPlot(el, [
         bars((x) => !inZone(x), 'What chance alone gives', NH.colors.neutral, ''),
-        bars(inZone, 'Significant zone (top 5 % of chance)', NH.colors.stamp, '/'),
+        bars(inZone, 'Significant zone (top 5% of chance)', NH.colors.stamp, '/'),
         key('Our result', NH.colors.day, 'solid'),
         key('Smallest effect seen reliably', NH.colors.ink, 'dash'),
       ], NH.layout({

@@ -24,15 +24,16 @@ Since the late 1990s, almost all of the US stock market's gains have come while 
 - **Main dataset:** Kaggle *Stock Market Dataset* (daily Open, High, Low, Close, Adjusted Close and Volume for NASDAQ-listed stocks and ETFs). We use adjusted prices to remove splits and dividends from returns.
 - **SEC EDGAR 8-K filings:** filing dates per company, matched to tickers, used to separate spikes with and without news.
 - **Google Trends:** tested on ten large companies, but it only gives daily data on short windows, so it stays out of the main analysis.
+- **Macroeconomic releases:** dates and times of jobs, CPI, PPI, retail sales and GDP reports and of FOMC decisions (BLS, Census, BEA, Federal Reserve), stored in `external/macro/`.
 - **Market index (SPY):** used to remove market-wide moves from each stock's returns.
 
-Cleaning: we remove illiquid stocks (liquidity filter), rows where the open equals the previous close or the close (stale prices), and keep a shared sample for all parts.
+Cleaning: from 1998, we keep a row only if the stock was liquid the day before (price of at least $5, dollar volume not in the bottom 20 %), the row has no data error, and its night is a real US night (no foreign or leveraged products). All parts use this shared sample.
 
 ## Methods
 
 - **Overnight and intraday returns:** r_night = Open(t) / Close(t−1) − 1 and r_day = Close(t) / Open(t) − 1, using dividend-adjusted opens. Uncertainty is measured with a 21-day block bootstrap.
-- **Risk:** we use the New York Stock Exchange calendar to measure the hours from each close to the next open and regress overnight returns on closure duration. We compare volatility and average losses in the worst 5% of periods, then check whether the weekday or proximity to a holiday matters for nights of the same length.
-- **News:** We match timed SEC 8-K filings to stock sessions and test whether the gap survives on **quiet stock-days**, with no filing within two sessions. A stock-level regression with **date fixed effects** compares overnight returns and their size around filings.
+- **Risk:** we use the New York Stock Exchange calendar to measure the hours from each close to the next open and regress overnight returns on closure duration. We compare volatility and average losses in the worst 5 % of periods, then check whether the weekday or proximity to a holiday matters for nights of the same length.
+- **News:** we match timed SEC 8-K filings to stock sessions and test whether the gap survives on quiet stock-days, with no filing within two sessions. A stock-level regression with date fixed effects compares overnight returns and their size around filings.
 - **Crowd (event study):** abnormal volume = today's volume / average volume of the previous 20 days; a spike is a ratio above 3 (2 and 5 as robustness checks). We follow returns from 5 days before to 5 days after each spike. Confidence intervals are clustered by date because many spikes happen on the same day. We repeat the study with market-adjusted returns, with and without an 8-K, and without dividends.
 - **Confused tickers:** six documented pairs (for example F/FORD and HPQ/HP). The events are the volume spikes of the well-known stock, without the days when the small stock files its own 8-K. We compare the abnormal volume and the overnight return of the small stock after these spikes with placebos (the spikes of the 100 US stocks closest in size to the well-known one), pair by pair and for the six pairs together (10,000 random draws).
 - **The witness:** a model predicts from today's information (returns, volume, spikes, news, size) whether a stock's next night will beat the mean stock, trained on past years and tested on each next year (2006–2020). We keep a gradient boosting model.
@@ -41,8 +42,8 @@ Cleaning: we remove illiquid stocks (liquidity filter), rows where the open equa
 ## Main results
 
 - **Crime:** from 1998 to 2020, $1 in SPY became $4.74 overnight only and $0.80 during the day only. The night beats the day in all four portfolios, by 7.7 % to 23.2 % a year, most for the most traded stocks and for ETFs. For SPY alone, the result depends on the test.
-- **Risk:** a weekend lasts almost four times as long as a weeknight (65.5 vs 17.5 hours). For equal-weighted stocks, volatility rises from 54 to 69 basis points, yet the average return barely changes (3.87 vs 4.00 basis points). None of the four portfolios shows a clear reward for each extra hour. A premium for holding overnight regardless of duration remains possible.
-- **News:** Outside-hours filings account for **73.9%** overall and **80.2%** for earnings. The annualized gap falls from **8.42%** to **6.86%** with the primary ±2 window; the quiet-gap interval runs from **−0.01% to 14.94%**.
+- **Risk:** a weekend lasts almost four times as long as a weeknight (65.5 vs 17.5 hours). For equal-weighted stocks, volatility rises from 54 to 69 basis points (bp), yet the average return barely changes (3.87 vs 4.00 bp). None of the four portfolios shows a clear reward for each extra hour. A premium for holding overnight regardless of duration remains possible.
+- **News:** 73.9 % of 8-K filings (80.2 % for earnings) are made outside trading hours. Removing the stock-days within two sessions of a filing lowers the annualised gap from 8.42 % to 6.86 %, but the interval of this quiet gap runs from −0.01 % to 14.94 %.
 - **Crowd:** after a volume spike, the next overnight return rises from about 0.07 % to 0.15 %, 0.08 points above the usual night. The effect is strongest for spikes without news (+0.16 points at night, −0.10 the next day) and disappears when there is an 8-K. The crowd is our main suspect, but not proven.
 - **Confused tickers:** the mix-up does not show in the daily volume of the small stock (p = 0.50), so the experiment is an illustration, not a proof. Overnight, the six pairs gain +0.13 points (p = 0.20), driven by two nights of FORD. The test could only detect an effect of about 0.5 points, so it neither shows nor rules out that demand without information lifts prices overnight.
 - **Verdict:** the gap has faded for SPY and the largest stocks, not for the average stock. The witness predicts good nights only a little (AUC 0.573). Once each stock pays its own spread, no strategy makes money: the best loses 2.6 bp a night. **The effect is real but costs about as much as it earns.**
@@ -56,7 +57,8 @@ Cleaning: we remove illiquid stocks (liquidity filter), rows where the open equa
 │   ├── features/          # returns, abnormal volume
 │   ├── analysis/          # crime, risk, news, crowd, confusion, witness (ML), costs
 │   └── visualization/     # plotting helpers
-├── scripts/               # export the data used by the website
+├── scripts/               # build the external data and export the data used by the website
+├── external/              # SEC 8-K filings, macro release calendars, confused-ticker results
 ├── docs/                  # Jekyll website (data story)
 └── requirements.txt
 ```
@@ -67,6 +69,10 @@ To reproduce: `pip install -r requirements.txt`, then run `results.ipynb` from t
 
 - **Sara:** the data and the crime (Parts I and II: cleaning and study sample, overnight and intraday returns, portfolios and bootstrap tests), the verdict (Part VII: has the crime stopped, the witness model, the strategies and their break-even costs), the story layout of the website, and the 3D version of the story.
 - **Omar:** the risk suspect (Part III of the notebook, closure duration, volatility, tail losses and calendar effects), the Risk chapter and its interactive charts on the website, and the initial 3D investigation room.
-- **Ismail:** News (Part IV): SEC 8-K collection and ticker-session matching, filing-category analysis and regressions, and interactive News visuals.
+- **Ismail:** the news suspect (Part IV: SEC 8-K collection and ticker-session matching, filing-category analysis and regressions), and the interactive News visuals of the website.
 - **Rania:** the crowd suspect (abnormal volume, event study, Google Trends), trading-cost estimation (Corwin–Schultz spreads, net strategy returns), crowd and price-tag chapters of the website, code simplification and cleanup.
 - **Majd:** the confused-ticker experiment (search for ticker pairs in P2, placebo and pooled tests, Part VI of the notebook and its section of the website), code cleanup, and consistency of the project.
+
+## Use of AI
+
+We used AI assistants to write the front-end code of the website and of the 3D version (HTML, CSS, JavaScript, languages we did not know well), and to check syntax and debug while coding. The ideas, the design choices, the methods, the analysis code in `src/` and the results notebook are our own work.
