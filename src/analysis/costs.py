@@ -80,7 +80,7 @@ def net_books(panel, scores, spreads):
 
     Args:
         panel: Output of decision_panel (Part VII).
-        scores: Output of walk_forward.
+        scores: Output of boosted_witness.
         spreads: Output of add_spread (ticker, date, spread).
 
     Returns:
@@ -108,7 +108,7 @@ def picked_spreads(panel, scores, spreads):
 
     Args:
         panel: Output of decision_panel.
-        scores: Output of walk_forward.
+        scores: Output of boosted_witness.
         spreads: Output of add_spread.
 
     Returns:

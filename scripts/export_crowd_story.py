@@ -1,6 +1,6 @@
 """Rebuild the Crowd chapter JSON from the project price cache.
 
-Run `python -m scripts.export_crowd_story /path/to/site-checkout/docs`.
+Run `python -m scripts.export_crowd_story docs` from the root of the repository.
 """
 
 import argparse

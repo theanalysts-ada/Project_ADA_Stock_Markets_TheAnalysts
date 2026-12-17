@@ -20,6 +20,7 @@ PAIR_DIR = OUT_DIR / "pairs"
 
 
 def run_pair(index):
+    """Run the test of one pair (0 to 5) and save the result in PAIR_DIR."""
     buzz, receiver = PAIRS[index]
     result = pair_test(buzz, receiver, stock_sizes(), news_inputs(pd.Timestamp("2020-04-01")))
     PAIR_DIR.mkdir(parents=True, exist_ok=True)
@@ -39,6 +40,7 @@ def pair_row(r):
 
 
 def combine():
+    """Gather the six pair results into scores.csv, pair_table.csv and events.csv."""
     results = []
     for buzz, receiver in PAIRS:
         with open(PAIR_DIR / f"{buzz}_{receiver}.pkl", "rb") as handle:

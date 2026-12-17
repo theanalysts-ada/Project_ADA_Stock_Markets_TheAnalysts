@@ -1,6 +1,6 @@
 """Rebuild the "price tag" chapter JSON (estimated trading costs of the strategies of Part VII).
 
-Run `python -m scripts.export_costs_story /path/to/site-checkout/docs`.
+Run `python -m scripts.export_costs_story docs` from the root of the repository.
 """
 
 import argparse

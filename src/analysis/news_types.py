@@ -41,6 +41,7 @@ SILHOUETTE_SAMPLE = 5_000
 def item_documents(items: pd.Series) -> pd.Series:
     """'12,7' -> '2.02': current item numbers, without exhibits, sorted and space-separated."""
     def clean(raw: str) -> str:
+        """Current item codes of one filing, without ignored items, sorted."""
         codes = {OLD_ITEMS.get(code.strip(), code.strip()) for code in raw.split(",")}
         return " ".join(sorted(codes - IGNORED_ITEMS))
 
