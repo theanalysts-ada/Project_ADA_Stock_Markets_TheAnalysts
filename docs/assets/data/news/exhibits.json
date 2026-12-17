@@ -4,21 +4,21 @@
       "group": "all 8-Ks",
       "night": 73.9,
       "day": 26.1,
-      "unknown": 0.0,
+      "unknown": 0,
       "n": 540512
     },
     {
       "group": "earnings (item 2.02)",
       "night": 80.2,
       "day": 19.8,
-      "unknown": 0.0,
+      "unknown": 0,
       "n": 164874
     },
     {
       "group": "other 8-Ks",
       "night": 71.2,
       "day": 28.8,
-      "unknown": 0.0,
+      "unknown": 0,
       "n": 375638
     }
   ],
@@ -26,125 +26,149 @@
     "With dividends": [
       {
         "sample": "All covered",
-        "gap (%)": 8.420000076293945,
+        "gap (%)": 8.42,
         "CI low": 1.03,
         "CI high": 16.64,
-        "stock-days": 9053042,
+        "stock-days": 9053082,
         "dates": 4342,
-        "change (pp)": 0.0,
-        "coverage (%)": 100.0
+        "change (pp)": 0,
+        "coverage (%)": 100,
+        "change CI low": 0,
+        "change CI high": 0
       },
       {
         "sample": "Quiet ±1",
-        "gap (%)": 7.199999809265137,
-        "CI low": 0.1,
+        "gap (%)": 7.2,
+        "CI low": 0.11,
         "CI high": 15.24,
-        "stock-days": 7864692,
+        "stock-days": 7864721,
         "dates": 4342,
-        "change (pp)": -1.2200000286102295,
-        "coverage (%)": 86.87
+        "change (pp)": -1.22,
+        "coverage (%)": 86.87,
+        "change CI low": -1.58,
+        "change CI high": -0.84
       },
       {
         "sample": "Quiet ±2",
-        "gap (%)": 6.860000133514404,
+        "gap (%)": 6.86,
         "CI low": -0.01,
         "CI high": 14.94,
-        "stock-days": 7186643,
+        "stock-days": 7186664,
         "dates": 4342,
-        "change (pp)": -1.5499999523162842,
-        "coverage (%)": 79.38
+        "change (pp)": -1.55,
+        "coverage (%)": 79.38,
+        "change CI low": -1.98,
+        "change CI high": -1.05
       },
       {
         "sample": "Quiet ±5",
-        "gap (%)": 6.449999809265137,
+        "gap (%)": 6.45,
         "CI low": -0.31,
         "CI high": 14.56,
-        "stock-days": 5538217,
+        "stock-days": 5538226,
         "dates": 4342,
-        "change (pp)": -1.9600000381469727,
-        "coverage (%)": 61.18
+        "change (pp)": -1.96,
+        "coverage (%)": 61.18,
+        "change CI low": -2.69,
+        "change CI high": -1.1
       },
       {
         "sample": "Exclude macro",
-        "gap (%)": 13.279999732971191,
+        "gap (%)": 13.28,
         "CI low": 3.92,
         "CI high": 23.43,
-        "stock-days": 6819641,
+        "stock-days": 6819674,
         "dates": 3269,
-        "change (pp)": 4.860000133514404,
-        "coverage (%)": 75.33
+        "change (pp)": 4.86,
+        "coverage (%)": 75.33,
+        "change CI low": -1.34,
+        "change CI high": 9.91
       },
       {
         "sample": "Exclude both",
-        "gap (%)": 11.550000190734863,
+        "gap (%)": 11.55,
         "CI low": 2.63,
         "CI high": 21.52,
-        "stock-days": 5418962,
+        "stock-days": 5418981,
         "dates": 3269,
-        "change (pp)": 3.130000114440918,
-        "coverage (%)": 59.86
+        "change (pp)": 3.13,
+        "coverage (%)": 59.86,
+        "change CI low": -2.78,
+        "change CI high": 7.94
       }
     ],
     "Price only": [
       {
         "sample": "All covered",
-        "gap (%)": 5.920000076293945,
+        "gap (%)": 5.92,
         "CI low": -1.47,
         "CI high": 14.15,
-        "stock-days": 9053042,
+        "stock-days": 9053082,
         "dates": 4342,
-        "change (pp)": 0.0,
-        "coverage (%)": 100.0
+        "change (pp)": 0,
+        "coverage (%)": 100,
+        "change CI low": 0,
+        "change CI high": 0
       },
       {
         "sample": "Quiet ±1",
-        "gap (%)": 4.639999866485596,
+        "gap (%)": 4.64,
         "CI low": -2.42,
         "CI high": 12.72,
-        "stock-days": 7864692,
+        "stock-days": 7864721,
         "dates": 4342,
-        "change (pp)": -1.2799999713897705,
-        "coverage (%)": 86.87
+        "change (pp)": -1.28,
+        "coverage (%)": 86.87,
+        "change CI low": -1.63,
+        "change CI high": -0.9
       },
       {
         "sample": "Quiet ±2",
-        "gap (%)": 4.289999961853027,
+        "gap (%)": 4.29,
         "CI low": -2.59,
         "CI high": 12.35,
-        "stock-days": 7186643,
+        "stock-days": 7186664,
         "dates": 4342,
-        "change (pp)": -1.6299999952316284,
-        "coverage (%)": 79.38
+        "change (pp)": -1.63,
+        "coverage (%)": 79.38,
+        "change CI low": -2.06,
+        "change CI high": -1.13
       },
       {
         "sample": "Quiet ±5",
-        "gap (%)": 3.880000114440918,
+        "gap (%)": 3.89,
         "CI low": -2.85,
-        "CI high": 12.0,
-        "stock-days": 5538217,
+        "CI high": 12,
+        "stock-days": 5538226,
         "dates": 4342,
-        "change (pp)": -2.0399999618530273,
-        "coverage (%)": 61.18
+        "change (pp)": -2.04,
+        "coverage (%)": 61.18,
+        "change CI low": -2.78,
+        "change CI high": -1.17
       },
       {
         "sample": "Exclude macro",
-        "gap (%)": 10.930000305175781,
+        "gap (%)": 10.93,
         "CI low": 1.52,
         "CI high": 21.02,
-        "stock-days": 6819641,
+        "stock-days": 6819674,
         "dates": 3269,
-        "change (pp)": 5.010000228881836,
-        "coverage (%)": 75.33
+        "change (pp)": 5.01,
+        "coverage (%)": 75.33,
+        "change CI low": -1.18,
+        "change CI high": 10.03
       },
       {
         "sample": "Exclude both",
-        "gap (%)": 9.140000343322754,
+        "gap (%)": 9.14,
         "CI low": 0.16,
         "CI high": 19.06,
-        "stock-days": 5418962,
+        "stock-days": 5418981,
         "dates": 3269,
-        "change (pp)": 3.2200000286102295,
-        "coverage (%)": 59.86
+        "change (pp)": 3.22,
+        "coverage (%)": 59.86,
+        "change CI low": -2.68,
+        "change CI high": 8.05
       }
     ]
   },
@@ -236,7 +260,7 @@
     {
       "type": "New debt + Material agreement",
       "filings": 23201,
-      "night_share": 76.0,
+      "night_share": 76,
       "abs_night": 21.55,
       "abs_night_low": 17.99,
       "abs_night_high": 25.1,
@@ -272,67 +296,67 @@
   ],
   "clock": [
     {
-      "hour": 0.0,
-      "earnings": 0.0,
-      "other": 0.0
+      "hour": 0,
+      "earnings": 0,
+      "other": 0
     },
     {
       "hour": 0.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     },
     {
-      "hour": 1.0,
-      "earnings": 0.0,
-      "other": 0.0
+      "hour": 1,
+      "earnings": 0,
+      "other": 0
     },
     {
       "hour": 1.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     },
     {
-      "hour": 2.0,
-      "earnings": 0.0,
-      "other": 0.0
+      "hour": 2,
+      "earnings": 0,
+      "other": 0
     },
     {
       "hour": 2.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     },
     {
-      "hour": 3.0,
-      "earnings": 0.0,
-      "other": 0.0
+      "hour": 3,
+      "earnings": 0,
+      "other": 0
     },
     {
       "hour": 3.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     },
     {
-      "hour": 4.0,
-      "earnings": 0.0,
-      "other": 0.0
+      "hour": 4,
+      "earnings": 0,
+      "other": 0
     },
     {
       "hour": 4.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     },
     {
-      "hour": 5.0,
-      "earnings": 0.0,
-      "other": 0.0
+      "hour": 5,
+      "earnings": 0,
+      "other": 0
     },
     {
       "hour": 5.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     },
     {
-      "hour": 6.0,
+      "hour": 6,
       "earnings": 3.13,
       "other": 2.43
     },
@@ -342,7 +366,7 @@
       "other": 0.82
     },
     {
-      "hour": 7.0,
+      "hour": 7,
       "earnings": 5.45,
       "other": 1.64
     },
@@ -352,7 +376,7 @@
       "other": 1.61
     },
     {
-      "hour": 8.0,
+      "hour": 8,
       "earnings": 6.48,
       "other": 3.29
     },
@@ -362,7 +386,7 @@
       "other": 3.22
     },
     {
-      "hour": 9.0,
+      "hour": 9,
       "earnings": 4.54,
       "other": 3.82
     },
@@ -372,7 +396,7 @@
       "other": 1.88
     },
     {
-      "hour": 10.0,
+      "hour": 10,
       "earnings": 2.16,
       "other": 1.81
     },
@@ -382,17 +406,17 @@
       "other": 1.77
     },
     {
-      "hour": 11.0,
+      "hour": 11,
       "earnings": 1.48,
       "other": 1.99
     },
     {
       "hour": 11.5,
       "earnings": 1.43,
-      "other": 2.0
+      "other": 2
     },
     {
-      "hour": 12.0,
+      "hour": 12,
       "earnings": 1.34,
       "other": 2.12
     },
@@ -402,7 +426,7 @@
       "other": 1.89
     },
     {
-      "hour": 13.0,
+      "hour": 13,
       "earnings": 1.09,
       "other": 1.98
     },
@@ -412,7 +436,7 @@
       "other": 2.06
     },
     {
-      "hour": 14.0,
+      "hour": 14,
       "earnings": 1.24,
       "other": 2.53
     },
@@ -422,7 +446,7 @@
       "other": 2.69
     },
     {
-      "hour": 15.0,
+      "hour": 15,
       "earnings": 1.49,
       "other": 3.09
     },
@@ -432,7 +456,7 @@
       "other": 3.23
     },
     {
-      "hour": 16.0,
+      "hour": 16,
       "earnings": 23.86,
       "other": 16.78
     },
@@ -442,7 +466,7 @@
       "other": 14.04
     },
     {
-      "hour": 17.0,
+      "hour": 17,
       "earnings": 8.07,
       "other": 15.61
     },
@@ -452,7 +476,7 @@
       "other": 2.17
     },
     {
-      "hour": 18.0,
+      "hour": 18,
       "earnings": 1.15,
       "other": 1.23
     },
@@ -462,7 +486,7 @@
       "other": 0.92
     },
     {
-      "hour": 19.0,
+      "hour": 19,
       "earnings": 0.71,
       "other": 0.75
     },
@@ -472,7 +496,7 @@
       "other": 0.63
     },
     {
-      "hour": 20.0,
+      "hour": 20,
       "earnings": 0.52,
       "other": 0.56
     },
@@ -482,7 +506,7 @@
       "other": 0.46
     },
     {
-      "hour": 21.0,
+      "hour": 21,
       "earnings": 0.41,
       "other": 0.44
     },
@@ -492,24 +516,24 @@
       "other": 0.54
     },
     {
-      "hour": 22.0,
-      "earnings": 0.0,
+      "hour": 22,
+      "earnings": 0,
       "other": 0.01
     },
     {
       "hour": 22.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     },
     {
-      "hour": 23.0,
-      "earnings": 0.0,
-      "other": 0.0
+      "hour": 23,
+      "earnings": 0,
+      "other": 0
     },
     {
       "hour": 23.5,
-      "earnings": 0.0,
-      "other": 0.0
+      "earnings": 0,
+      "other": 0
     }
   ]
 }
