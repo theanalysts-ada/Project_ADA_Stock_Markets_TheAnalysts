@@ -49,7 +49,7 @@ Numbers come from docs/_data/verdict.json, written by scripts/export_verdict_sto
     <p class="exhibit-label">Exhibit M · 08:00 · The verdict · The witness's record</p>
     <div class="big-stat">
       <p class="value">15 / 15</p>
-      <p>years in which the witness beats a coin toss. One night, it is often wrong, as you may have seen. But over {{ v.n_nights }} nights it ranks the right stock first {{ v.auc_right }}% of the time [{{ v.auc_low | times: 100 | round: 1 }}; {{ v.auc_high | times: 100 | round: 1 }}], and it beats the coin on {{ v.nights_above }}% of the nights. If it were guessing, 15 good years in a row would happen once in about 33,000 tries. The first witness, a logistic regression, barely beat the coin ({{ v.auc_logit }}).</p>
+      <p>years in which the witness beats a coin toss. One night, it is often wrong, as you may have seen. But over {{ v.n_nights }} nights it ranks the right stock first {{ v.auc_right }}% of the time [{{ v.auc_low | times: 100 | round: 1 }}; {{ v.auc_high | times: 100 | round: 1 }}], and it beats the coin on {{ v.nights_above }}% of the nights. If it were guessing, 15 good years in a row would happen once in about 33,000 tries (we tried 13 models on these same years, which flatters it a little). The first witness, a logistic regression, barely beat the coin ({{ v.auc_logit }}).</p>
     </div>
   </div>
 
