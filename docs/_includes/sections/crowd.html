@@ -9,7 +9,7 @@ forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
   <h2 id="crowd-title">Is there a hangover after the party?</h2>
   <p class="prose"><span class="tag">Motive ·</span> Many people do not watch the market during the day. When a company is in the news, they place their orders in the evening, and all these orders arrive together at the 9:30 open, pushing the price up. During the day, professional traders sell and the price falls back. If the crowd did it, a burst of attention should be followed by a high night and a low day: a hangover.</p>
 
-  <p class="prose">We cannot see who reads about a company, but we can see how much it trades. We call a day an attention spike when a stock trades more than three times its usual volume (the average of the 20 sessions before). There are {{ crowd.events }} such spikes between {{ crowd.start }} and {{ crowd.end }}. Switch between the samples to see how the nights and days around a spike change.</p>
+  <p class="prose">We cannot see who reads about a company, but we can see how much it trades. We call a day an attention spike when a stock or ETF trades more than three times its usual volume (the average of the 20 sessions before). There are {{ crowd.events }} such spikes between {{ crowd.start }} and {{ crowd.end }}. Switch between the samples to see how the nights and days around a spike change.</p>
   <div class="btn-row" id="crowd-sample" role="group" aria-label="Spikes shown in the chart">
     <button type="button" class="btn" data-sample="all spikes" aria-pressed="true">All spikes</button>
     <button type="button" class="btn" data-sample="market-adjusted" aria-pressed="false">Minus the market (SPY)</button>
@@ -19,7 +19,7 @@ forensics lab. 300 to 500 words, 2 or 3 charts. See docs/CONTRIBUTING.md.
   {% include exhibit.html id="chart-crowd-spikes" label="Exhibit H · 06:00 · The morning after"
      title="After a spike, the next night earns more than usual"
      aria="Mean overnight and intraday returns from five sessions before to five sessions after an attention spike, with 95 percent intervals."
-     height=360 caption="Mean returns around attention spikes, stocks of the shared sample. Day 0 is the spike; the night of day +1 runs from the spike's close to the next open. Bars are 95% intervals clustered by date." %}
+     height=360 caption="Mean returns around attention spikes, stocks and ETFs of the shared sample (the 8-K split uses stocks only). Day 0 is the spike; the night of day +1 runs from the spike's close to the next open. Bars are 95% intervals clustered by date." %}
   <p class="prose" id="crowd-selection" aria-live="polite"></p>
   <p class="prose">Before a spike, a night earns {{ crowd.night_before }}% on average. The night right after it earns {{ crowd.night_plus1 }}%, {{ crowd.night_excess }} percentage points more. Part of this is the whole market moving: once SPY's return of the same night is subtracted, {{ crowd.market_excess }} points remain. The day after does fall, but on average the drop stays within its error bars.</p>
 
